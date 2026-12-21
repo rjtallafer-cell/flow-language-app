@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flow 2.2</title>
+<meta name="claude:search" content="A Spanish reading and listening app prototype in one place. It opens on a start screen with a Start button; scroll a little and the screen behind it comes alive with a set of sentences. Start steps into a card view where sentences come and go, with check, meanings and known-word marking, and a Shorts-style feed of sets lies below. A speaker on the card turns sound on: the words dissolve into listening shapes and the whole app turns night blue; turn it off and everything is text on paper again. Nearby or random picking, stats and search sit behind two header icons. On sets you mostly know, a small say mark inside the card's depth label starts reading aloud: each sentence runs a phrase at a time at speaking pace and leaves a faint echo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, focused, unhurried. IDEA: two rooms of one house, a reading room on paper and a listening room at night.
+   PICTURE: the load screen's two live doors; the single large sentence in the flow. COLOUR: paper, ink, sage for Read; night blue, pale ink, sea-glass for Listen; marker yellow only when you check.
+   TYPE: Literata for sentences, Inter for controls. LAYOUT: one calm column; the flow takes the whole screen. */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f1,#16140f);--ink:light-dark(#1d1b16,#ece6d8);--mute:light-dark(#6f685a,#a59d8c);--line:light-dark(#e6dfcf,#2e2a21);--known:light-dark(#d7eadf,#1f3a2e);--knownInk:light-dark(#1f5a44,#a9dcc3);--learn:light-dark(#ffd54a,#e8b923);--learnInk:#1d1b16;--gloss:light-dark(#8a5a12,#e5c27a);--card:light-dark(#fff,#1d1a14);--veil:light-dark(rgba(251,248,241,.86),rgba(22,20,15,.86))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-place=listen],.pl-listen{color-scheme:dark;--bg:#13212c;--ink:#e4edf2;--mute:#93a8b6;--line:#28404f;--known:#1d4a4c;--knownInk:#a8e0d6;--learn:#e8b923;--gloss:#e5c27a;--card:#182b39;--veil:rgba(19,33,44,.86)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;transition:background .4s}
+body.inflow{overflow:hidden}
+button{font:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,.w:focus-visible{outline:2px solid var(--knownInk);outline-offset:2px}
+.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.bars{display:inline-flex;gap:3px;vertical-align:middle;margin-inline-end:8px}.bars i{width:14px;height:6px;border-radius:2px;background:var(--line)}.bars i.on{background:var(--knownInk)}
+.w{border-radius:5px;padding:1px 3px;margin:0 -3px;cursor:pointer;transition:background .3s,color .3s;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.w.k{background:var(--known);color:var(--knownInk)}
+rt{font:500 13px/1 Inter,sans-serif;color:var(--gloss);display:none}
+.tok{display:inline-flex;align-items:center;justify-content:center;min-width:calc(var(--n)*.4em + .9em);height:1.5em;border-radius:999px;background:var(--line);color:var(--mute);font:500 .62em/1 Inter,sans-serif;margin:.3em .15em;vertical-align:middle;padding:0}
+.tok.k{background:var(--known);color:var(--knownInk)}
+.tok.now{box-shadow:0 0 0 2px var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.load{position:fixed;inset:0;z-index:30;background:var(--bg);display:grid;align-content:center;justify-items:center;gap:18px;padding:24px max(4vw,14px)}
+.lg{font:600 34px/1 Literata,serif;margin:0}
+.lq{font-size:14px;color:var(--mute);margin:-8px 0 4px}
+.lchs{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(720px,100%)}
+.lc{position:relative;overflow:hidden;min-height:clamp(240px,46dvh,400px);height:auto;border-radius:18px;background:var(--card);color:var(--ink);border:1px solid var(--line);display:grid;align-content:center;justify-items:center;gap:14px;padding:18px 12px;transition:transform .25s}
+.lc:hover{transform:translateY(-2px)}
+.ln{font:600 26px/1 Literata,serif}
+.ll{font:400 clamp(15px,2.6vw,20px)/1.55 Literata,serif;color:var(--mute);text-align:center;text-wrap:balance;min-height:4.7em;display:grid;place-items:center;transition:opacity .35s}
+.ll.out{opacity:0}
+.lr{font-size:12px;color:var(--mute);min-height:16px}
+.lc i{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--knownInk)}
+.lc.last i{animation:fillw 2.6s linear forwards}
+@keyframes fillw{to{width:100%}}
+</style>
+<div class="load" id="load" hidden>
+  <p class="lg">Flow</p>
+  <p class="lq">Reading or listening today?</p>
+  <div class="lchs">
+    <button class="lc" data-v="text"><span class="ln">Read</span><span class="ll"></span><span class="lr"></span><i></i></button>
+    <button class="lc pl-listen" data-v="audio"><span class="ln">Listen</span><span class="ll"></span><span class="lr"></span><i></i></button>
+  </div>
+</div>
+
+<style>
+.dash{max-width:680px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,14px) 0}
+.pg0{height:126dvh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;z-index:2}
+.dh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;position:relative;z-index:3}
+.dh h1{font:600 34px/1.05 Literata,serif;margin:0}
+.dh span{font-size:13px;color:var(--mute)}
+.dhr{display:flex;align-items:center;gap:6px}
+.sbtn{width:44px;padding:0;border-radius:12px;border-color:transparent;background:none;color:var(--mute);display:grid;place-items:center}
+.sbtn:hover{background:var(--card);color:var(--ink)}
+.feed.alive{background:var(--card)}
+.bk{position:absolute;left:max(4vw,14px);right:max(4vw,14px);top:30dvh;height:40dvh;display:grid;align-content:center;justify-items:center;gap:14px;text-align:center;opacity:0;transition:opacity .5s;pointer-events:none}
+.feed.alive .bk{opacity:1}
+.bkt{font:italic 400 14px/1.3 Literata,serif;color:var(--mute)}
+.pvs{font:400 clamp(22px,4.4vw,34px)/1.6 Literata,serif;text-wrap:balance;max-width:28ch;transition:opacity .35s}
+.pvs.out{opacity:0}
+.stz{position:absolute;left:0;right:0;top:calc(76dvh - 48px);height:96px;display:grid;align-content:center;justify-items:center;gap:8px;scroll-snap-align:center}
+.strow{display:flex;align-items:center;gap:8px}
+.go{min-height:54px;border-radius:999px;padding:0 30px;background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:500;display:inline-flex;align-items:center;gap:8px;transition:transform .2s}
+.go:hover{transform:translateY(-1px)}
+.snd{width:44px;padding:0;border-radius:999px;border-color:transparent;background:none;color:var(--mute);display:grid;place-items:center}
+.snd:hover,.snd[aria-pressed=true]{color:var(--ink);background:var(--card)}
+.sthint{font-size:13px;color:var(--mute);transition:opacity .3s}
+.feed.alive .sthint{opacity:0}
+.handle{position:absolute;left:0;right:0;top:calc(126dvh - 60px);display:grid;justify-items:center;gap:6px;color:var(--mute);font-size:13px;cursor:pointer;animation:nudge 4.5s ease-in-out infinite}
+.handle i{display:block;width:40px;height:4px;border-radius:2px;background:var(--line)}
+.handle:hover{color:var(--ink)}
+@keyframes nudge{0%,80%,100%{transform:translateY(0)}88%{transform:translateY(-5px)}}
+</style>
+<div class="feed" id="feed">
+<main class="dash pg0" id="dash">
+  <div class="dh"><h1 id="pname">Flow</h1><div class="dhr"><span>Spanish · sample sets</span><button class="sbtn" id="gbtn" aria-label="Settings, mode options and stats"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="sbtn" id="sbtn" aria-label="Find by what you remember"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></div>
+  <div class="bk" id="bk" aria-hidden="true"><span class="bkt" id="bkt"></span><div class="pvs" id="pvs"></div></div>
+  <div class="stz" id="stz"><div class="strow"><button class="go" id="go"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Start</button><button class="snd" id="snd" aria-label="Turn sound on" aria-pressed="false" hidden></button></div><div class="sthint" id="sthint">scroll a little</div></div>
+  <div class="handle" id="handle" role="button" tabindex="0" aria-label="Show more sets"><i></i><span id="hlab">scroll for more sets</span></div>
+</main>
+</div>
+
+<style>
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:3px;background:var(--card)}
+.seg button{border:0;background:none;min-height:40px;border-radius:9px;color:var(--mute);padding:0 16px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg.col{display:grid;gap:2px}.seg.col button{text-align:start}
+.sheet{position:fixed;inset:0;z-index:9;background:var(--veil);backdrop-filter:blur(3px);padding:max(14px,4vh) max(4vw,14px)}
+.sbox{max-width:680px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 20px 50px -30px rgba(0,0,0,.5);max-height:calc(100dvh - 8vh);overflow:auto}
+.sbox label{display:block;font:600 16px/1.3 Literata,serif;margin:0 0 10px}
+.sbox .note{margin-top:10px}
+.rh{font:500 13px/1 Inter,sans-serif;color:var(--mute);margin:8px 0 0}
+.gbox{display:grid;gap:12px;min-height:min(560px,calc(100dvh - 8vh));align-content:start}
+.gtop{display:flex;justify-content:space-between;align-items:center}
+.tabs{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:3px;background:var(--bg)}
+.tabs button{border:0;background:none;min-height:38px;border-radius:9px;color:var(--mute);padding:0 16px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.gx{width:44px;padding:0;border-color:transparent;background:none;color:var(--mute);font-size:24px}
+#pset{display:grid;gap:12px}
+.grp{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.grp h3{font:600 16px/1.3 Literata,serif;margin:0}
+.grp .sub{font-size:13px;color:var(--mute);margin:6px 0 0}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px}
+.line>span:last-child{color:var(--mute);text-align:end}
+.swp{justify-self:start}
+.pacev{display:flex;align-items:center;gap:8px}.pacev b{font-weight:500;min-width:3ch;color:var(--ink)}
+#pace{width:130px;accent-color:var(--knownInk)}
+.confirm{background:var(--bg);border-radius:10px;padding:10px 12px}.confirm p{margin:0 0 8px;font-size:15px}
+.stw{display:grid;gap:10px}
+.bl{transition:filter .5s}
+#pstats.veiled .bl{filter:blur(6px);cursor:pointer;user-select:none}
+.vhint{font-size:13px;color:var(--mute);margin:0}
+#pstats{position:relative}
+.ddlg{position:sticky;top:8px;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 18px 44px -20px rgba(0,0,0,.45);display:grid;gap:14px;font:italic 400 18px/1.5 Literata,serif}
+.ddlg .btns{font:normal 400 15px/1 Inter,sans-serif}
+.dline{font:italic 400 13px/1.5 Literata,serif}
+.stw h3{font:600 16px/1.3 Literata,serif;margin:4px 0 0}.stw h3+.note{margin:0}
+.st{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:6px;text-align:start;background:var(--card);min-height:0;height:auto}
+.st .t{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.st .t b{font:italic 400 16px/1.3 Literata,serif}.st .t span{color:var(--mute);white-space:nowrap}
+.sbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.sbar i{display:block;height:100%;background:var(--knownInk);border-radius:3px}
+.near{font-size:12px;color:var(--knownInk)}
+.fs2 .t b{font:600 16px/1.3 Literata,serif;font-style:normal}
+.sx{font:400 15px/1.5 Literata,serif;color:var(--mute)}.sx mark{background:var(--learn);color:var(--learnInk);border-radius:4px;padding:0 3px}
+.stw h3:not(:first-child){margin-top:14px}
+.more{justify-self:start;border:0;background:none;color:var(--knownInk);font-weight:500;padding:0 6px}
+input[type=search]{width:100%;font:16px Inter,sans-serif;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.hits{display:grid;gap:8px;margin-top:10px}
+.hit{text-align:start;font:400 17px/1.6 Literata,serif;padding:10px 14px;min-height:48px;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+</style>
+<div class="sheet" id="gsheet" hidden>
+  <div class="sbox gbox" role="dialog" aria-label="Settings and stats">
+    <div class="gtop"><div class="tabs" id="gtabs"><button data-t="set" aria-pressed="true">Settings</button><button data-t="stats" aria-pressed="false">Stats</button></div><button class="gx" id="gx" aria-label="Close">×</button></div>
+    <div id="pset">
+      <section class="grp"><h3>Sets</h3>
+        <div class="line"><span>Sound</span><span id="mnow"></span></div>
+        <p class="sub">How sets are picked</p>
+        <div><div class="seg" id="segPick"><button data-v="near">Nearby</button><button data-v="rand">Random</button></div></div></section>
+      <section class="grp"><h3>Known words</h3><p class="note" id="kc"></p>
+        <div class="btns" id="kbtns"><button id="starter">Add common words</button><button id="reset">Clear all</button></div>
+        <div class="confirm" id="kconf" hidden><p id="kq"></p><div class="btns"><button id="kno">Cancel</button><button class="pri" id="kyes"></button></div></div></section>
+      <section class="grp"><h3>Reading</h3>
+        <div class="line"><span>Language</span><span>Spanish</span></div>
+        <div class="line"><span>Voice</span><span>Your device's Spanish voice</span></div>
+        <div class="line"><label for="pace">Pace</label><span class="pacev"><input type="range" id="pace" min="0.6" max="1.6" step="0.1"><b id="pacev"></b></span></div>
+        <p class="note">Higher pace means sentences stay a little less long, everywhere.</p></section>
+      <section class="grp"><h3>Reading aloud</h3>
+        <div class="line"><label for="rdth">Offer it once</label><span class="pacev"><input type="range" id="rdth" min="60" max="100" step="5"><b id="rdthv"></b></span></div>
+        <p class="note">…of a set's words are marked known. Then a small say mark appears inside the card's depth label.</p>
+        <label class="line"><span>In order</span><input type="checkbox" class="cbx" id="rdord"></label>
+        <label class="line"><span>Head start</span><input type="checkbox" class="cbx" id="rdahead"></label>
+        <p class="note">In order plays a set's sentences in their written order and loops. Head start moves the echo of what you just said up, and the next sentence starts right below it.</p></section>
+      <section class="grp"><h3>How it works</h3><p class="note">Six sample sets written for this prototype. Everything is one place. The speaker on the card turns sound on: the words dissolve into their listening shapes, sentences are spoken, and the whole app (card, feed and start screen) turns to listening; turn it off and everything is text again (S on a keyboard). The app opens the way you left it. Known words, pace and stats are shared. On each start screen, scroll a little and the set behind Start comes alive. On the card: tap a word to mark it known, Check shows ready words and meanings (long-press for a word's meaning); in Listen, Check is Sound: the yellow shape is left to your ear, other new words show their meaning and spelling above, the small speaker under a shape plays it, and you can replay the whole sentence or slowly; ← → under the card step between sentences and Pause holds the card on one sentence (P on a keyboard), tap outside the card for more sets. Hover over or tap the top edge to see a set's title. Reading aloud: on a set where enough words are marked known (see Reading aloud above), the depth label at the top of the card gets a small say mark. Tap the label and, after three soft beats, each sentence arrives a phrase at a time at speaking pace for you to read aloud, then leaves only a faint echo. Check shows the whole sentence, with Hear it. Tap the label again, or leave the card, to stop.</p></section>
+    </div>
+    <div id="pstats" hidden></div>
+  </div>
+</div>
+<div class="sheet" id="sheet" hidden>
+  <div class="sbox" role="dialog" aria-label="Find by what you remember">
+    <label for="q">Find by what you remember</label>
+    <input id="q" type="search" placeholder="A word or bit of a phrase, Spanish or English" autocomplete="off">
+    <div class="hits" id="res"></div>
+    <p class="note">Tap outside to close.</p>
+  </div>
+</div>
+
+<style>
+.flow{position:fixed;inset:0;z-index:5;background:var(--bg);overflow:hidden}
+.home{position:absolute;top:8px;left:10px;z-index:7;width:44px;padding:0;border-radius:12px;font-size:18px;background:none;border-color:transparent;color:var(--ink)}
+.tt{position:absolute;top:13px;left:50%;transform:translateX(-50%);z-index:6;font:italic 400 14px/1.3 Literata,serif;color:var(--mute);white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none}
+.tt.show{opacity:1}
+.stage{position:absolute;inset:0;display:grid;align-content:center;padding:46px clamp(14px,4vw,40px) calc(46px + env(safe-area-inset-bottom));touch-action:manipulation}
+.cardv{position:relative;width:100%;max-width:880px;height:min(66dvh,580px);margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 9px 0 -4px var(--card),0 9px 0 -3px var(--line),0 18px 0 -9px var(--card),0 18px 0 -8px var(--line),0 26px 40px -26px rgba(0,0,0,.5);display:grid;grid-template-rows:auto 1fr auto;padding:14px clamp(16px,4vw,40px) 0;transition:transform .35s,opacity .35s,background .4s,border-color .4s}
+.stage.sink .cardv{transform:scale(.95);opacity:0}
+.stage.rise .cardv{transform:scale(.95);opacity:0;transition:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+.spk{width:44px;min-height:40px;padding:0;border:0;background:none;color:var(--mute);border-radius:12px;display:grid;place-items:center;margin-right:-10px}
+.spk:hover{background:var(--bg);color:var(--ink)}.spk[aria-pressed=true]{color:var(--knownInk)}
+.s .w{transition:background .3s,color .3s,opacity .25s,filter .25s,transform .25s}
+.s .w.gone{opacity:0;filter:blur(6px);transform:scale(.85)}
+.mid{display:grid;place-items:center;padding:24px 0}
+.s{font:400 clamp(24px,4.8vw,38px)/1.6 Literata,serif;text-align:center;text-wrap:balance;max-width:28ch;transition:opacity .45s,transform .45s}
+.s.out{opacity:0;transform:translateY(-10px)}.s.in{opacity:0;transform:translateY(10px)}
+.s.xl{opacity:0;transform:translateX(-40px)}.s.xr{opacity:0;transform:translateX(40px)}
+.s.leaving{opacity:.3!important;transition:opacity 1.4s}
+.cardv.on .s{line-height:2.4;opacity:1}
+.cardv.on .w.t{background:var(--learn);color:var(--learnInk);font-weight:600}
+.cardv.on rt{display:ruby-text}
+/* Listen's check is Sound, as in Flow Listener: shapes stay; the yellow one is left to the ear; other new words show meaning and spelling above; a notch under each plays it */
+.cardv.snd .s{line-height:1.6;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:8px 6px;max-width:34ch}
+.pw{display:inline-flex;flex-direction:column;align-items:center;gap:3px}
+.lb{font:500 15px/1.2 Literata,serif;color:var(--gloss);min-height:36px;white-space:nowrap;text-align:center;display:grid;align-content:end}
+.lb small{display:block;font:500 12px/1.3 Inter,sans-serif;color:var(--mute)}
+.cardv.snd .tok{font-size:18px;margin:0}
+.cardv.snd .tok.t{background:var(--learn);color:var(--learnInk)}
+.nt{min-height:26px;height:26px;width:40px;padding:0;border:1px solid var(--line);background:var(--bg);color:var(--mute);border-radius:999px;display:grid;place-items:center;transition:background .2s,color .2s,border-color .2s}
+.nt:hover{color:var(--ink);border-color:var(--mute)}
+.nt.now,.nt:active{background:var(--learn);border-color:var(--learn);color:var(--learnInk)}
+.sndb{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.sndb button{border-radius:999px;font-size:14px;color:var(--mute);background:none;min-height:40px}
+.ch.lp{border-bottom:2.5px solid var(--gloss)}
+.hint{color:var(--mute);font-size:14px;margin-top:14px;text-align:center;min-height:22px}
+.foot{display:flex;justify-content:center;align-items:center;gap:18px;padding:0 0 18px}
+.chk{border-radius:999px;color:var(--mute);background:none;min-width:120px}
+.cardv.on .chk{border-color:var(--learn);color:var(--ink)}
+.ctl{width:100%;max-width:880px;margin:24px auto 0;display:flex;align-items:center;gap:8px 10px}
+.ctl .pri{background:var(--ink);color:var(--bg);border-color:var(--ink);min-width:110px}
+.mid{position:relative}
+.dbtn{display:inline-flex;align-items:center;min-height:36px;padding:0 4px 0 6px;margin-left:-6px;border:0;background:none;color:var(--mute);font-size:13px;border-radius:10px}
+.dbtn:hover{background:var(--bg)}
+.dbtn .sg{display:grid;place-items:center;width:26px;height:26px;margin-left:6px;border-radius:50%;color:var(--knownInk);opacity:.75;animation:sgin .5s}
+@keyframes sgin{from{opacity:0}}
+.dbtn[aria-pressed=true] .sg{opacity:1;background:var(--knownInk);color:var(--card)}
+.al{position:absolute;inset:0;pointer-events:none;display:none}
+.flow.aloud .al{display:block}.flow.aloud.achk .al{display:none}
+.flow.aloud:not(.achk) #sent,.flow.aloud #hint,.flow.aloud #sndb{visibility:hidden}
+.ser{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:400 clamp(26px,5.4vw,42px)/1.3 Literata,serif;text-wrap:balance;transition:top .5s,opacity .25s}
+.ser.out{opacity:0}.ser.low{top:66%}
+.ser .u{display:inline-block;animation:pop .22s ease-out}@keyframes pop{from{opacity:0;transform:translateY(4px)}}
+.ser .k{background:var(--known);color:var(--knownInk);border-radius:5px;padding:0 3px}
+.echo{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:14px 20px;opacity:0;transition:opacity .6s,top .5s}
+.echo.on{opacity:1}.echo.leaving{opacity:.15;transition:opacity 1.6s,top .5s}.echo.up{top:24%}
+.eg{display:flex;gap:6px}.eg i{display:block;height:10px;border-radius:5px;background:color-mix(in srgb,var(--knownInk) 26%,var(--line));animation:eb 2.8s ease-in-out infinite}
+@keyframes eb{50%{opacity:.45}}
+.cnt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:14px;opacity:0}
+.cnt i{width:11px;height:11px;border-radius:50%;background:var(--knownInk);opacity:.2}
+.cnt.go{opacity:1}.cnt.go i{animation:beat .45s ease-out forwards}.cnt.go i:nth-child(1){animation-delay:.25s}.cnt.go i:nth-child(2){animation-delay:.7s}.cnt.go i:nth-child(3){animation-delay:1.15s}
+@keyframes beat{0%{opacity:.2;transform:scale(1)}40%{opacity:1;transform:scale(1.5)}100%{opacity:.9;transform:scale(1)}}
+.chk[disabled]{opacity:.35;cursor:default}
+.chk[aria-pressed=true]{border-color:var(--learn);color:var(--ink)}
+.ahear{border-radius:999px;background:none;color:var(--knownInk);border-color:var(--knownInk);margin-left:8px}
+.cbx{width:22px;height:22px;accent-color:var(--knownInk)}
+.tip{position:absolute;z-index:4;transform:translate(-50%,-100%);background:var(--ink);color:var(--bg);font:500 14px/1.35 Inter,sans-serif;padding:8px 12px;border-radius:10px;max-width:min(260px,80%);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.tip.show{opacity:1}.tip small{display:block;opacity:.75;font-size:12px;margin-top:2px}
+.feed{position:fixed;inset:0;z-index:1;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;background:var(--bg);transition:background .5s}
+.feed::-webkit-scrollbar{display:none}
+.pg{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;background:var(--card);display:grid;place-items:center;padding:48px 24px;cursor:pointer}
+.fs{font:400 clamp(24px,4.8vw,38px)/1.6 Literata,serif;text-align:center;text-wrap:balance;max-width:28ch;transition:opacity .3s}
+.fs.out{opacity:0}
+.fs .w{cursor:pointer;-webkit-touch-callout:none}
+.tt2{position:absolute;top:13px;left:0;right:0;text-align:center;font:italic 400 14px/1.3 Literata,serif;color:var(--mute);opacity:0;transition:opacity .4s;pointer-events:none}
+.pg.show .tt2{opacity:1}
+.fhint{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:13px;color:var(--mute);opacity:.8}
+.veil{position:absolute;inset:0;z-index:8;background:var(--veil);display:grid;place-items:center;backdrop-filter:blur(3px)}
+.vbox{text-align:center;padding:24px}
+.vbox .big{font:600 30px/1.1 Literata,serif;margin:0 0 6px}
+.vbox p{color:var(--mute);margin:0 0 22px}
+.vbox .row{display:flex;gap:10px;justify-content:center}
+</style>
+<div class="flow" id="flow" hidden>
+  <button class="home" id="home" aria-label="Back to the start screen">⌂</button>
+  <div class="tt" id="tt"></div>
+  <div class="stage" id="stage">
+    <div class="cardv" id="cardv">
+      <div class="top"><span id="depth"></span><button class="spk" id="spk" aria-label="Turn sound on" aria-pressed="false"></button></div>
+      <div class="mid"><div><div class="s" id="sent"></div><div class="sndb" id="sndb" hidden><button id="sFull">▶ Whole sentence</button><button id="sSlow">▶ Slowly</button></div><div class="hint" id="hint"></div></div><div class="al" aria-hidden="true"><div class="ser" id="ser"></div><div class="echo" id="echo"></div><div class="cnt" id="cnt"><i></i><i></i><i></i></div></div></div>
+      <div class="foot"><button class="chk" id="chk">Check</button><button class="ahear" id="aHear" hidden>▶ Hear it</button></div>
+    </div>
+    <div class="ctl" id="ctl"><button id="prevS" aria-label="Previous sentence">←</button><button class="pri" id="pp" aria-pressed="false">Pause</button><button id="nextS" aria-label="Another sentence">→</button></div>
+    <div class="tip" id="tip" role="status"></div>
+  </div>
+  <div class="veil" id="idle" hidden><div class="vbox"><p class="big">Paused</p><p>Tap anywhere to continue</p><button id="idleDash">Start screen</button></div></div>
+  <div class="veil" id="conf" hidden><div class="vbox"><p class="big">Back to the start screen?</p><p>The set you're on will be waiting there.</p><div class="row"><button id="cStay">Stay</button><button class="pri" id="cGo">Go</button></div></div></div>
+</div>
+
+<script>
+{
+const RAW=[
+["Esta tarde llueve y no tengo ganas de salir.","Mi amigo Carlos me llama por teléfono.","Dice que acaba de abrir una cafetería cerca de su casa.","Quiere que vaya a probar el café, porque necesita saber qué piensa la gente.","Le digo que hoy no puedo, pero a lo mejor mañana.","Después de colgar, miro por la ventana otra vez.","De repente sale el sol y la calle se llena de luz.","Por eso me pongo la chaqueta y salgo."],
+["Hoy llueve mucho en la ciudad.","La gente camina rápido por la calle.","Yo espero el autobús con mi paraguas.","Un perro mojado se sienta a mi lado.","Cuando llega el autobús, el perro sube también.","Nadie dice nada y todos sonríen."],
+["Los domingos voy al mercado con mi madre.","Ella compra fruta y pan para toda la semana.","Yo prefiero mirar los puestos de flores.","Un señor nos regala dos naranjas.","Mi madre le da las gracias y sigue caminando.","Al final siempre compramos más de lo que necesitamos."],
+["Esta noche hay un partido importante.","Mis amigos vienen a mi casa para verlo.","Preparamos comida y abrimos unas bebidas.","En el primer tiempo nadie marca un gol.","De repente, nuestro equipo marca y todos gritan.","Los vecinos golpean la pared, pero no nos importa."],
+["Mi abuela cocina mejor que nadie.","Cada sábado hacemos una sopa juntos.","Ella me dice qué verduras tengo que cortar.","Nunca usa recetas, todo está en su cabeza.","La casa huele a ajo y a cebolla.","Después comemos despacio y hablamos de la familia."],
+["Mañana salgo de viaje en tren.","Tengo que levantarme muy temprano.","Me gusta mirar por la ventana mientras el tren avanza.","Veo campos, pueblos pequeños y montañas.","Una mujer a mi lado lee un libro sobre el mar.","Cuando llegamos, el sol ya está alto."]];
+const TITLES=["La cafetería nueva","Un día de lluvia","El mercado del domingo","Noche de partido","La sopa de la abuela","En el tren"];
+const GW={esta:"this",tarde:"afternoon",llueve:"it's raining",y:"and",no:"not",tengo:"I have",ganas:"desire",de:"of",salir:"to go out",mi:"my",amigo:"friend",carlos:"Carlos (name)",me:"me",llama:"calls",por:"by",teléfono:"phone",dice:"says",que:"that",acaba:"finishes",abrir:"to open",una:"a",cafetería:"café",cerca:"near",su:"his / her",casa:"house",quiere:"wants",vaya:"(that) I go",a:"to",probar:"to try",el:"the",café:"coffee",porque:"because",necesita:"needs",saber:"to know",qué:"what",piensa:"thinks",la:"the",gente:"people",le:"(to) him / her",digo:"I say",hoy:"today",puedo:"I can",pero:"but",lo:"the",mejor:"best / better",mañana:"tomorrow",después:"after",colgar:"hanging up",miro:"I look",ventana:"window",otra:"another",vez:"time",repente:"sudden",sale:"comes out",sol:"sun",calle:"street",se:"itself",llena:"fills",luz:"light",eso:"that",pongo:"I put",chaqueta:"jacket",salgo:"I go out / I leave",mucho:"a lot",en:"in",ciudad:"city",camina:"walks",rápido:"fast",yo:"I",espero:"I wait for",autobús:"bus",con:"with",paraguas:"umbrella",un:"a",perro:"dog",mojado:"wet",sienta:"sits",lado:"side",cuando:"when",llega:"arrives",sube:"gets on",también:"too",nadie:"nobody",nada:"nothing",todos:"everyone",sonríen:"smile",los:"the",domingos:"Sundays",voy:"I go",al:"to the",mercado:"market",madre:"mother",ella:"she",compra:"buys",fruta:"fruit",pan:"bread",para:"for",toda:"all",semana:"week",prefiero:"I prefer",mirar:"to look at",puestos:"stalls",flores:"flowers",señor:"man",nos:"us",regala:"gives (as a gift)",dos:"two",naranjas:"oranges",da:"gives",las:"the",gracias:"thanks",sigue:"keeps on",caminando:"walking",final:"end",siempre:"always",compramos:"we buy",más:"more",necesitamos:"we need",noche:"night",hay:"there is",partido:"match",importante:"important",mis:"my",amigos:"friends",vienen:"come",verlo:"to watch it",preparamos:"we prepare",comida:"food",abrimos:"we open",unas:"some",bebidas:"drinks",primer:"first",tiempo:"half / time",marca:"scores",gol:"goal",nuestro:"our",equipo:"team",gritan:"shout",vecinos:"neighbours",golpean:"bang on",pared:"wall",importa:"matters",abuela:"grandmother",cocina:"cooks",cada:"each",sábado:"Saturday",hacemos:"we make",sopa:"soup",juntos:"together",verduras:"vegetables",cortar:"to cut",nunca:"never",usa:"uses",recetas:"recipes",todo:"everything",está:"is",cabeza:"head",huele:"smells",ajo:"garlic",cebolla:"onion",comemos:"we eat",despacio:"slowly",hablamos:"we talk",familia:"family",viaje:"trip",tren:"train",levantarme:"to get up",muy:"very",temprano:"early",gusta:"pleases",mientras:"while",avanza:"moves along",veo:"I see",campos:"fields",pueblos:"towns",pequeños:"small",montañas:"mountains",mujer:"woman",lee:"reads",libro:"book",sobre:"about",mar:"sea",llegamos:"we arrive",ya:"already",alto:"high"};
+const GP={"tengo ganas de":"I feel like","esta tarde":"this afternoon","por teléfono":"on the phone","acaba de":"has just","cerca de":"near","quiere que vaya":"wants me to go","a lo mejor":"maybe","después de":"after","por la ventana":"out the window","otra vez":"again","de repente":"suddenly","se llena de":"fills with","por eso":"that's why","me pongo":"I put on","le digo":"I tell him","a mi lado":"next to me","los domingos":"on Sundays","toda la semana":"all week","nos regala":"gives us","da las gracias":"says thanks","al final":"in the end","más de lo que":"more than","esta noche":"tonight","primer tiempo":"first half","marca un gol":"scores a goal","no nos importa":"we don't care","mejor que nadie":"better than anyone","tengo que":"I have to","huele a":"smells of","de viaje":"on a trip","me gusta":"I like","sobre el mar":"about the sea"};
+const GLUE=new Set("el la los las un una unos unas lo al del a de en por para con sin sobre desde hasta entre hacia y o e ni que pero porque si como cuando me te se nos le les mi mis tu tus su sus nuestro no muy más este esta estos estas ese esa otro otra mucho cada todo toda todos dos".split(" "));
+const UNITS=Object.keys(GP).sort((a,b)=>b.split(" ").length-a.split(" ").length).map(p=>({w:p.split(" "),g:GP[p]}));
+const STARTER="de la que el en y a los se del las un por con no una su para es al lo como más pero sus le ya o este sí porque esta entre cuando muy sin sobre también me hasta hay donde quien desde todo nos todos uno les ni otros ese eso ellos esto mí antes unos yo otro otras otra él tanto esa estos mucho nada muchos poco ella estar estas algo nosotros mi mis tú te tu tus ellas son está están era fue ser tiene tener hace hacer hoy día días casa vamos voy va ir quiere querer dice decir sé saber puedo puede bien aquí ahora siempre bueno buena grande año años vez veces tiempo cosa hombre mujer mundo vida mañana noche agua comer comida dos tres primero así solo después entonces mejor gracias hola qué cómo dónde cuándo amigo amiga padre madre hermano hermana familia calle ciudad gente pan sol".split(/\s+/);
+const LVN=[null,"Catch one word","Gist + targets","Close read","Read it all"],CAP=[0,1,2,3,3];
+const BASE=1800,PERW=420,JIT=[.7,1.45],LEAVE=1400,CHECK_MS=7000,LINGER=2500,ENGAGE_MS=4500,IDLE_MS=90000,LOAD_MS=2600;
+const SHAPES="● ▲ ■ ◆ ★ ✦ ✚ ◐".split(" ");
+const PLACE={text:"Read",audio:"Listen"};
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let met=store.get("fl.met",{}),pace=store.get("fl.pace2",0.9),known=new Set(store.get("fl.known",[])),mode=store.get("fl.mode","text"),pick=store.get("fl.pick","near"),seen=store.get("fl.seen",{});
+let openWith=store.get("fl.open","ask");
+// each place keeps its own trail of sets; Flow 2.0's single trail becomes Read's
+let trails=store.get("fl.trails",null);if(!trails){trails={text:store.get("fl.trail",[]),audio:[]}}
+const T=()=>trails.text; // one place, one trail
+const save=()=>{store.set("fl.pace2",pace);store.set("fl.met",met);store.set("fl.known",[...known]);store.set("fl.mode",mode);store.set("fl.pick",pick);store.set("fl.trails",trails);store.set("fl.seen",seen);store.set("fl.open",openWith)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const WRE=/(\p{L}+)/u,norm=w=>w.toLocaleLowerCase("es"),deacc=s=>norm(s).normalize("NFD").replace(/\p{M}/gu,"");
+const level=c=>c>=.95?4:c>=.85?3:c>=.65?2:1;
+const bars=l=>`<span class="bars">${[1,2,3,4].map(i=>`<i class="${i<=l?"on":""}"></i>`).join("")}</span>`;
+const hash=w=>[...w].reduce((h,c)=>(h*31+c.codePointAt(0))>>>0,7);
+const SETS=RAW.map((s,id)=>{const words=new Set();s.forEach(x=>x.split(WRE).forEach((t,k)=>{if(k%2)words.add(norm(t))}));return{id,s,words,content:new Set([...words].filter(w=>!GLUE.has(w)))}});
+const freq={};SETS.forEach(S=>S.s.forEach(x=>x.split(WRE).forEach((t,k)=>{if(k%2){const w=norm(t);freq[w]=(freq[w]||0)+1}})));
+
+function analyse(s){
+  const parts=s.split(WRE),ws=parts.filter((_,k)=>k%2).map(norm);
+  const kn=ws.filter(w=>known.has(w)).length,lv=level(ws.length?kn/ws.length:1);
+  const unk=[...new Set(ws.filter(w=>!known.has(w)))].sort((a,b)=>(freq[b]-freq[a])||(a.length-b.length));
+  const ready=new Set(unk.slice(0,CAP[lv]));
+  const uAt=new Array(ws.length).fill(null),used=new Array(ws.length).fill(false);
+  UNITS.forEach(p=>{for(let a=0;a+p.w.length<=ws.length;a++){if(p.w.every((x,j)=>ws[a+j]===x&&!used[a+j])){p.w.forEach((_,j)=>used[a+j]=true);uAt[a]={a,b:a+p.w.length-1,g:p.g}}}});
+  const units=[];for(let k=0;k<ws.length;){const u=uAt[k]||{a:k,b:k};units.push(u);k=u.b+1}
+  const brk=k=>/[,;:()—–"«»]/.test(parts[2*k+2]||"");
+  const ch=[];let start=null;
+  units.forEach((u,n)=>{if(start===null)start=u.a;const lone=u.a===u.b&&!u.g&&GLUE.has(ws[u.a]);if(lone&&n<units.length-1&&!brk(u.b))return;ch.push({a:start,b:u.b});start=null});
+  if(start!==null)ch.push({a:start,b:ws.length-1});
+  return {parts,ws,lv,ready,ph:units.filter(u=>u.g),ch};
+}
+function html(s){
+  const out=[esc(s.parts[0])],needs=w=>!known.has(w)&&!s.ready.has(w);
+  s.ch.forEach(c=>{
+    out.push(`<span class="ch">`);
+    for(let wi=c.a;wi<=c.b;wi++){
+      const t=s.parts[2*wi+1],w=norm(t),p=s.ph.find(x=>x.a===wi),inP=s.ph.find(x=>wi>=x.a&&wi<=x.b),pe=s.ph.find(x=>x.b===wi);
+      if(p)out.push(s.ws.slice(p.a,p.b+1).some(needs)?"<ruby>":"<span>");
+      const cl=known.has(w)?"k":s.ready.has(w)?"t":"",dp=inP?` data-p="${esc(inP.g)}"`:"";
+      const tok=`<span class="w ${cl}" data-w="${esc(w)}"${dp} tabindex="0" role="button">${esc(t)}</span>`;
+      out.push(!inP&&needs(w)&&GW[w]?`<ruby>${tok}<rt>${esc(GW[w])}</rt></ruby>`:tok);
+      if(pe)out.push(s.ws.slice(pe.a,pe.b+1).some(needs)?`<rt>${esc(pe.g)}</rt></ruby>`:"</span>");
+      if(wi<c.b)out.push(esc(s.parts[2*wi+2]));
+    }
+    out.push("</span>",esc(s.parts[2*c.b+2]||""));
+  });
+  return out.join("");
+}
+// listening: words hidden behind shapes, sized by length; tap still marks known
+const tokHTML=s=>s.ws.map((w,k)=>`<span class="w tok${known.has(w)?" k":""}" data-w="${esc(w)}" data-i="${k}" tabindex="0" role="button" style="--n:${Math.min(w.length,10)}">${SHAPES[hash(w)%SHAPES.length]}</span>`).join(" ");
+// Sound, Listen's check (as in Flow Listener): the ready word stays a yellow shape for your ear; every other new word shows its meaning and spelling above; a notch under each shape plays that word
+function sndHTML(s){
+  const unk=[...new Set(s.ws.filter(w=>!known.has(w)))].sort((a,b)=>(freq[b]-freq[a])||(a.length-b.length));
+  const rd=s.ready.size?s.ready:new Set(unk.slice(0,1)); // always at least one word left to the ear
+  return s.ws.map((w,k)=>{const kn=known.has(w),r=!kn&&rd.has(w),sp=!kn&&!r;
+    return `<span class="pw"><span class="lb">${sp?`<small>${esc(GW[w]||"")}</small>${esc(s.parts[2*k+1])}`:""}</span><span class="w tok${kn?" k":r?" t":""}" data-w="${esc(w)}" data-i="${k}" tabindex="0" role="button" aria-label="Word ${k+1}${sp?": "+esc(s.parts[2*k+1]):""}" style="--n:${Math.min(w.length,10)}">${SHAPES[hash(w)%SHAPES.length]}</span><button class="nt" data-i="${k}" aria-label="Hear word ${k+1}">${NT_ICON}</button></span>`}).join("");
+}
+const body=s=>mode==="audio"?tokHTML(s):html(s);
+const SAY='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 14.5c0-3.2 1.6-5.6 4.4-6.9l.8 1.4C7.6 10 6.9 11.2 6.8 12.6H9v5.4H4z" fill="currentColor"/><path d="M14.3 9.2a5 5 0 0 1 0 5.6M17 7a8.4 8.4 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
+const NT_ICON='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
+// picking sets: nearby = shared content words + a fit to what you know, loosening the longer you drift
+const cover=k=>{const ws=[...SETS[k].words];return ws.filter(w=>known.has(w)).length/ws.length};
+const prox=(a,b)=>{const A=SETS[a].content,B=SETS[b].content;let n=0;A.forEach(w=>{if(B.has(w))n++});return n/((A.size+B.size-n)||1)};
+const fit=k=>Math.max(0,1-Math.abs(cover(k)-.8)*2);
+function pickSet(from,close){
+  const recent=shist.slice(-2);let c=SETS.map(x=>x.id).filter(k=>k!==from&&!recent.includes(k));
+  if(!c.length)c=SETS.map(x=>x.id).filter(k=>k!==from);
+  if(pick==="rand")return c[Math.random()*c.length|0];
+  return c.map(k=>({k,v:(from==null?0:prox(from,k)*3*close)+fit(k)*.5+Math.random()*(1.2-close)})).sort((a,b)=>b.v-a.v)[0].k;
+}
+
+// ---------- card view ----------
+let cs=0,bag=[],i=0,hist=[],clock=0,lastAct=0,shist=[],view="card",reveal=0;
+let playing=false,checking=false,elapsed=0,dur=1e9,last=0,checkEnd=0,cur=null,wasPlaying=false;
+let lp=null,lpFired=false,tipT=null,pages=[],ai=-1,ft=0,fdur=1e9;
+const inFlow=()=>!$("flow").hidden;
+function draw(){const n=SETS[cs].s.length;if(!bag.length){bag=[...Array(n).keys()].sort(()=>Math.random()-.5);if(n>1&&bag[0]===i)bag.push(bag.shift())}return bag.shift()}
+function paint(){
+  if(!checking)$("tip").classList.remove("show");
+  const s=analyse(SETS[cs].s[i]||"");
+  const snd=checking&&mode==="audio";
+  $("sent").innerHTML=checking?(snd?sndHTML(s):html(s)):body(s);
+  $("cardv").className="cardv d"+s.lv+(checking?" on":"")+(snd?" snd":"");
+  $("sndb").hidden=!snd;$("chk").textContent=mode==="audio"?"Sound":"Check";
+  $("hint").textContent=snd?"Catch the yellow word by ear · tap the speaker under any shape to hear that word":(playing?"":"Paused");
+  $("depth").innerHTML=(aloud||rdReady(cs))?`<button class="dbtn" id="dbtn" aria-pressed="${aloud}" aria-label="${aloud?"Stop reading aloud":"Read this set aloud"}">${bars(s.lv)}${LVN[s.lv]}<span class="sg">${SAY}</span></button>`:bars(s.lv)+LVN[s.lv];
+  return s;
+}
+const meet=txt=>{(txt.match(/\p{L}+/gu)||[]).forEach(w=>{w=norm(w);met[w]=(met[w]||0)+1})};
+const stayMs=txt=>{const n=(txt.match(/\p{L}+/gu)||[]).length;return (BASE+PERW*n+(mode==="audio"?1200:0))*(JIT[0]+Math.random()*(JIT[1]-JIT[0]))/pace};
+const voice=()=>{try{return speechSynthesis.getVoices().find(v=>/^es/i.test(v.lang))}catch(e){return null}};
+let spId=0,spTimer=0;
+function hush(){spId++;clearInterval(spTimer);document.querySelectorAll(".tok.now").forEach(x=>x.classList.remove("now"));try{speechSynthesis.cancel()}catch(e){}}
+// mark: true = the card's tokens, or any element holding .tok shapes; each shape lights as its word is spoken
+function speak(text,mark,rate){
+  if(!("speechSynthesis" in window))return;
+  const root=mark===true?$("sent"):mark||null;
+  try{hush();const id=spId,u=new SpeechSynthesisUtterance(text);u.lang="es-ES";u.rate=rate||.92;const v=voice();if(v)u.voice=v;
+    if(root){const offs=[],syl=[];text.replace(/\p{L}+/gu,(m,o)=>{offs.push(o);syl.push(Math.max(1,(m.match(/[aeiouáéíóúü]+/giu)||[]).length));return m});
+      let bd=0,at=-1;const per=230/u.rate;
+      const setK=k=>{if(id!==spId||k<=at)return;at=k;root.querySelectorAll(".tok").forEach(x=>x.classList.toggle("now",+x.dataset.i===k))};
+      u.onstart=()=>{if(id!==spId)return;const t0=performance.now();clearInterval(spTimer);
+        spTimer=setInterval(()=>{if(id!==spId||performance.now()-bd<700)return;let acc=0,k=0;const el=performance.now()-t0;for(;k<syl.length-1;k++){acc+=syl[k]*per;if(acc>el)break}setK(k)},60)};
+      u.onboundary=e=>{if(e.name&&e.name!=="word")return;bd=performance.now();let k=0;while(k<offs.length-1&&offs[k+1]<=e.charIndex)k++;setK(k)};
+      const clr=()=>{if(id===spId)root.querySelectorAll(".tok.now").forEach(x=>x.classList.remove("now"))};
+      u.onerror=()=>{if(id!==spId)return;clearInterval(spTimer);clr()};
+      u.onend=()=>{if(id!==spId)return;clearInterval(spTimer);const end=syl.length-1;if(at>=end){clr();return}let k=at;const step=()=>{if(id!==spId)return;k++;setK(k);spTimer=k<end?setTimeout(step,Math.min(260,syl[k]*per*.6)):setTimeout(clr,400)};step()};
+    }
+    speechSynthesis.speak(u)}catch(e){}
+}
+function show(n,how){
+  i=n;checking=false;elapsed=0;dur=1e9;seen[cs]=n;save();
+  const el=$("sent");
+  const go=()=>{
+    cur=paint();meet(SETS[cs].s[i]);
+    dur=stayMs(SETS[cs].s[i]);elapsed=0;
+    $("hint").textContent=playing?"":"Paused";el.classList.remove("leaving");
+    if(mode==="audio"&&playing&&view==="card")speak(SETS[cs].s[i],true);
+  };
+  if(!how){go();return}
+  const a=how==="back"?"xr":"xl",b=how==="back"?"xl":"xr";
+  el.classList.remove("leaving");el.classList.add(a);
+  setTimeout(()=>{el.style.transition="none";el.classList.remove(a,"leaving");el.classList.add(b);go();
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.transition="";el.classList.remove(b)}))},300);
+}
+function nextSent(){if(aloud){closeAChk(true);aPrev=null;aStep();return}hist.push(i);show(draw(),"fwd")}
+function prevSent(){if(aloud){closeAChk(true);aPrev=null;if(hist.length)i=hist.pop();aRun();return}if(hist.length)show(hist.pop(),"back")}
+function enterCard(k,n){
+  stopAloud();pvLive(false);
+  cs=k;bag=[];hist=[];i=-1;view="card";
+  shist=[...shist.filter(x=>x!==k),k].slice(-6);
+  trails.text=[k,...T().filter(x=>x!==k)].slice(0,20);
+  $("tt").textContent=TITLES[k];
+  $("flow").hidden=false;$("stage").hidden=false;
+  const st=$("stage");st.classList.add("rise");st.classList.remove("sink");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>st.classList.remove("rise")));
+  playing=true;lastAct=clock;show(n!=null&&n>=0?n:draw(),false);
+}
+function act(){lastAct=clock}
+function engage(ms){dur=Math.max(dur,elapsed+ms);$("sent").classList.remove("leaving")}
+// when a check or Sound closes, the sentence gets a full fresh stay before the card moves on
+function endCheck(){checking=false;cur=paint();engage(stayMs(SETS[cs].s[i]))}
+function check(){
+  if(aloud){aCheck();return}
+  act();
+  if(checking){endCheck();return}
+  const ms=mode==="audio"?10000:CHECK_MS; // Sound stays a little longer, like Flow Listener's
+  checking=true;checkEnd=elapsed+ms;engage(ms+LINGER);paint();
+}
+function showTip(el){
+  const w=el.dataset.w,g=GW[w],p=el.dataset.p,st=$("stage").getBoundingClientRect(),r=el.getBoundingClientRect(),tip=$("tip");
+  const chEl=el.closest(".ch"),multi=chEl&&chEl.querySelectorAll(".w").length>1,gw=chEl?[...chEl.querySelectorAll(".w")].map(x=>x.textContent).join(" "):"";
+  document.querySelectorAll(".ch.lp").forEach(x=>x.classList.remove("lp"));if(multi)chEl.classList.add("lp");
+  tip.innerHTML=`${esc(w)} — ${esc(g||"no meaning saved")}${multi?`<small>likely grouping: ${esc(gw)}${p?` = ${esc(p)}`:""}</small>`:p?`<small>in this phrase: ${esc(p)}</small>`:""}`;
+  const half=Math.min(130,st.width*.4);
+  tip.style.left=Math.max(half,Math.min(st.width-half,r.left-st.left+r.width/2))+"px";tip.style.top=(r.top-st.top-6)+"px";tip.classList.add("show");
+  clearTimeout(tipT);tipT=setTimeout(()=>{tip.classList.remove("show");document.querySelectorAll(".ch.lp").forEach(x=>x.classList.remove("lp"))},3000);
+  checkEnd=Math.max(checkEnd,elapsed+3000);engage(5000);
+}
+const topZone=e=>e.clientY<44;
+const inCardv=e=>{const r=$("cardv").getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom};
+const stg=$("stage");
+stg.addEventListener("pointerdown",e=>{
+  if(e.target.closest("button"))return;
+  lpFired=false;clearTimeout(lp);
+  const el=e.target.closest(".w");
+  if(el&&checking)lp=setTimeout(()=>{lpFired=true;showTip(el)},480);
+});
+["pointerup","pointerleave","pointercancel"].forEach(t=>stg.addEventListener(t,()=>clearTimeout(lp)));
+stg.addEventListener("contextmenu",e=>{if(e.target.closest(".w"))e.preventDefault()});
+$("flow").addEventListener("pointermove",e=>{if(topZone(e))reveal=performance.now()+1500});
+stg.addEventListener("click",e=>{
+  if(e.target.closest("button,.ctl"))return;
+  if(topZone(e)){reveal=performance.now()+3000;return}
+  if(!inCardv(e)){goFeed();return}
+  act();engage(ENGAGE_MS);
+  if(lpFired){lpFired=false;return}
+  const el=e.target.closest(".w");if(!el)return;
+  const w=el.dataset.w;known.has(w)?known.delete(w):known.add(w);save();cur=paint();
+});
+$("chk").onclick=check;
+const keepSnd=ms=>{act();engage(ms);checkEnd=Math.max(checkEnd,elapsed+ms)};
+$("sent").addEventListener("click",e=>{ // the notch under a shape plays that word, slowly
+  const n=e.target.closest(".nt");if(!n)return;keepSnd(5000);
+  const k=+n.dataset.i;n.classList.add("now");speak(analyse(SETS[cs].s[i]).parts[2*k+1],false,.7);setTimeout(()=>n.classList.remove("now"),900);
+});
+$("sndb").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;keepSnd(6000);speak(SETS[cs].s[i],true,b.id==="sSlow"?.65:.92)});
+$("nextS").onclick=()=>{act();nextSent()};
+$("prevS").onclick=()=>{act();prevSent()};
+let ppShown=null;
+function ppUI(){if(ppShown===playing)return;ppShown=playing;const b=$("pp");b.textContent=playing?"Pause":"Play";b.setAttribute("aria-label",playing?"Pause":"Play");b.setAttribute("aria-pressed",String(!playing))}
+function togglePlay(){
+  if(!$("idle").hidden){resume();return}
+  act();
+  if(aloud){if(playing){playing=false;aHalt()}else{playing=true;aRun()}ppUI();return}
+  if(playing){playing=false;hush();$("sent").classList.remove("leaving");$("hint").textContent="Paused"}
+  else{playing=true;$("hint").textContent="";if(mode==="audio"&&dur-elapsed>800)speak(SETS[cs].s[i],true)}
+  ppUI();
+}
+$("pp").onclick=togglePlay;
+
+// ---------- sound: the card's speaker switches the whole app between reading and listening ----------
+function spkUI(){const b=$("spk"),on=mode==="audio";b.innerHTML=on?SPK_ON:SPK_OFF;b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?"Turn sound off":"Turn sound on")}
+function toggleSound(){
+  act();checking=false;hush();
+  const old=[...$("sent").querySelectorAll(".w")];
+  old.forEach((w,j)=>setTimeout(()=>w.classList.add("gone"),j*40)); // the words dissolve one by one
+  mode=mode==="audio"?"text":"audio";save();setPlace();spkUI();
+  setTimeout(()=>{
+    cur=paint();const nw=[...$("sent").querySelectorAll(".w")];nw.forEach(w=>w.classList.add("gone"));
+    requestAnimationFrame(()=>requestAnimationFrame(()=>nw.forEach((w,j)=>setTimeout(()=>w.classList.remove("gone"),j*40))));
+    engage(stayMs(SETS[cs].s[i]));
+    if(mode==="audio"&&playing)setTimeout(()=>speak(SETS[cs].s[i],true),nw.length*40+150);
+  },old.length*40+260);
+}
+$("spk").onclick=e=>{e.stopPropagation();spkTap()};
+
+// ---------- feed (on demand) ----------
+const h0=()=>$("dash").offsetHeight; // the start screen is a little taller than the window, so Start can come to the middle
+function feedIndex(){const f=$("feed");if(f.scrollTop<h0()-f.clientHeight*.5)return -1;return Math.round((f.scrollTop-h0())/f.clientHeight)}
+function pageHTML(P){return `<div class="tt2">${esc(TITLES[P.k])}</div><div class="fs">${body(analyse(SETS[P.k].s[P.n]))}</div><div class="fhint">Tap a word you know · tap elsewhere to step in</div>`}
+function addPages(n){
+  const f=$("feed");
+  for(let j=0;j<n;j++){
+    const from=pages.length?pages[pages.length-1].k:cs,k=pickSet(from,pick==="near"?.7:0);
+    shist=[...shist,k].slice(-6);
+    const P={k,n:Math.random()*SETS[k].s.length|0,el:document.createElement("section")};P.el.className="pg";P.el.innerHTML=pageHTML(P);
+    pages.push(P);f.appendChild(P.el);
+  }
+}
+function fillFeed(k,n){
+  pages.forEach(P=>P.el.remove());pages=[];
+  if(k!=null){const P={k,n,el:document.createElement("section")};P.el.className="pg";P.el.innerHTML=pageHTML(P);pages.push(P);$("feed").appendChild(P.el)}
+  addPages(4);
+}
+function goFeed(){
+  stopAloud();hush();act();checking=false;
+  const st=$("stage");st.classList.add("sink");
+  setTimeout(()=>{st.classList.remove("sink");$("flow").hidden=true;fillFeed(cs,Math.max(i,0));
+    const f=$("feed");f.scrollTop=h0();ai=0;view="feed";ft=0;fdur=stayMs(SETS[cs].s[Math.max(i,0)]);playing=true;lastAct=clock;feedSay()},330);
+}
+$("feed").addEventListener("scroll",()=>{
+  const k=feedIndex();
+  if(k<0&&!inFlow())checkAlive();
+  if(k!==ai){ai=k;ft=0;const P=pages[k];if(P)fdur=stayMs(SETS[P.k].s[P.n]);act();if(!inFlow()){view=k<0?"home":"feed";playing=true;if(k>=0){pvLive(false);feedSay()}}}
+  if(k>=pages.length-2)addPages(3);
+},{passive:true});
+$("feed").addEventListener("pointermove",e=>{if(topZone(e)&&ai>=0)reveal=performance.now()+1500});
+$("feed").addEventListener("click",e=>{
+  const el=e.target.closest(".pg");if(!el)return;
+  if(topZone(e)){reveal=performance.now()+3000;return}
+  const P=pages.find(x=>x.el===el);
+  const w=e.target.closest(".w");
+  if(w){const k=w.dataset.w;known.has(k)?known.delete(k):known.add(k);save();act();ft=Math.min(ft,Math.max(0,fdur-4500));
+    P.el.querySelector(".fs").innerHTML=body(analyse(SETS[P.k].s[P.n]));return}
+  enterCard(P.k,P.n);
+});
+$("handle").addEventListener("click",()=>{$("feed").scrollTo({top:h0(),behavior:"smooth"})});
+$("handle").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("handle").click()}});
+function feedSay(){const P=pages[ai];if(mode==="audio"&&view==="feed"&&P)speak(SETS[P.k].s[P.n],P.el.querySelector(".fs"))}
+function feedStep(){
+  const P=pages[ai];if(!P)return;const S=SETS[P.k].s;let n;do{n=Math.random()*S.length|0}while(n===P.n&&S.length>1);P.n=n;fdur=stayMs(S[n]);meet(S[n]);save();
+  const fs=P.el.querySelector(".fs");fs.classList.add("out");
+  setTimeout(()=>{fs.innerHTML=body(analyse(S[n]));fs.classList.remove("out");feedSay()},300);
+}
+
+// ---------- shared ----------
+function tick(t){
+  const dt=last?Math.min(t-last,100):0;last=t;
+  const on=reveal>performance.now();
+  $("tt").classList.toggle("show",on&&view==="card");
+  pages.forEach((P,j)=>P.el.classList.toggle("show",on&&view==="feed"&&j===ai));
+  if(playing){
+    clock+=dt;
+    if(view==="card"&&inFlow()&&cur&&!aloud){
+      elapsed+=dt;
+      if(checking&&elapsed>=checkEnd)endCheck();
+      const left=dur-elapsed;
+      $("sent").classList.toggle("leaving",left<LEAVE&&!checking);
+      if(left<=0)nextSent();
+    }else if(view==="feed"&&clock-lastAct<IDLE_MS){ft+=dt;if(ft>=fdur){ft=0;feedStep()}}
+    if(view==="card"&&inFlow()&&clock-lastAct>(aloud?300000:IDLE_MS))goIdle();
+  }
+  ppUI();
+  requestAnimationFrame(tick);
+}
+function goIdle(){playing=false;hush();if(aloud){aHalt()}$("idle").hidden=false}
+function resume(){$("idle").hidden=true;lastAct=clock;playing=true;if(aloud){aRun();return}if(view==="card"&&mode==="audio"&&dur-elapsed>800)speak(SETS[cs].s[i],true)}
+$("idle").addEventListener("click",e=>{if(!e.target.closest("#idleDash"))resume()});
+function ask(){wasPlaying=playing;playing=false;hush();if(aloud){aHalt()}$("conf").hidden=false}
+$("idleDash").onclick=ask;$("home").onclick=ask;
+$("cStay").onclick=()=>{$("conf").hidden=true;playing=wasPlaying&&$("idle").hidden;if(aloud&&playing)aRun()};
+$("cGo").onclick=()=>{$("conf").hidden=true;$("idle").hidden=true;toDash()};
+document.addEventListener("keydown",e=>{
+  if(!$("load").hidden)return;
+  if(!inFlow()){if(view==="feed"&&e.key==="Enter"&&$("sheet").hidden&&$("gsheet").hidden){const P=pages[ai];if(P)enterCard(P.k,P.n)}return}
+  if(!$("conf").hidden)return;
+  if(!$("idle").hidden){if(e.key===" "||e.key==="Enter"){e.preventDefault();resume()}return}
+  if(e.key==="Escape"){ask();return}
+  if(view==="card"){
+    if(e.key==="ArrowRight"){act();nextSent()}else if(e.key==="ArrowLeft"){act();prevSent()}
+    else if(e.key===" "&&!e.target.closest("button")){e.preventDefault();check()}
+    else if(e.key==="p"){togglePlay()}
+    else if(e.key==="f"){goFeed()}
+    else if(e.key==="s"){spkTap()}
+  }else if(e.key==="Enter"){const P=pages[ai];if(P)enterCard(P.k,P.n)}
+});
+
+// ---------- start screen: Start below the middle; scroll it up and the set behind comes alive ----------
+let pvSet=null,pvN=-1,pvT=null,pvOn=false;
+let pvSound=false; // quiet every time the app opens; the speaker turns it on (Listen only)
+const SPK_ON='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',SPK_OFF='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function sndUI(){const b=$("snd");b.hidden=true; /* the only sound switch is the card's speaker */b.innerHTML=pvSound?SPK_ON:SPK_OFF;b.setAttribute("aria-pressed",pvSound);b.setAttribute("aria-label",pvSound?"Turn sound off":"Turn sound on")}
+const onHome=()=>!inFlow()&&ai<0&&$("sheet").hidden&&$("gsheet").hidden&&$("load").hidden;
+function pvRender(n){pvN=n;$("pvs").innerHTML="<div>"+body(analyse(SETS[pvSet].s[n]))+"</div>"}
+function pvShow(){ // only runs while the screen is alive
+  if(!pvOn)return;
+  const S=SETS[pvSet];let n;do{n=Math.random()*S.s.length|0}while(n===pvN&&S.s.length>1);
+  const el=$("pvs");el.classList.add("out");
+  setTimeout(()=>{if(!pvOn)return;pvRender(n);el.classList.remove("out");if(mode==="audio"&&pvSound&&onHome())speak(S.s[n],$("pvs"))},350);
+  clearTimeout(pvT);pvT=setTimeout(pvShow,350+stayMs(S.s[n]));
+}
+function pvLive(on){
+  if(on===pvOn)return;pvOn=on;$("feed").classList.toggle("alive",on);clearTimeout(pvT);
+  if(on){if(mode==="audio"&&pvSound)speak(SETS[pvSet].s[Math.max(pvN,0)],$("pvs"));pvT=setTimeout(pvShow,stayMs(SETS[pvSet].s[Math.max(pvN,0)]))}
+  else if(!inFlow())hush();
+}
+function checkAlive(){ // as soon as Start reaches the middle of the screen
+  if(!onHome()){pvLive(false);return}
+  const r=$("go").getBoundingClientRect(),y=(r.top+r.bottom)/2,H=innerHeight;
+  pvLive(y>H*.3&&y<H*.72);
+}
+function startPv(){pvN=-1;$("bkt").textContent=TITLES[pvSet];pvRender(seen[pvSet]??0);sndUI();checkAlive()}
+$("snd").addEventListener("click",e=>{e.stopPropagation();pvSound=!pvSound;sndUI();if(pvSound&&pvOn)speak(SETS[pvSet].s[Math.max(pvN,0)],$("pvs"));else if(!pvSound)hush()});
+function enter(k,n){ // the set slides up into the feed, then steps forward as the card
+  if(n==null||n<0)n=Math.random()*SETS[k].s.length|0;
+  pvLive(false);fillFeed(k,n);const f=$("feed");f.scrollTo({top:h0(),behavior:"smooth"});
+  setTimeout(()=>enterCard(k,n),650);
+}
+$("go").onclick=()=>enter(pvSet,pvN>=0?pvN:null);
+function toDash(){ // back to the top of this place: its start screen, with the set you left waiting behind Start
+  stopAloud();playing=false;hush();view="home";
+  $("flow").hidden=true;$("stage").hidden=false;
+  pvSet=cs;fillFeed(null);$("feed").scrollTop=0;ai=-1;renderDash();startPv();
+}
+
+// ---------- places ----------
+function firstSet(){return T().length?T()[0]:SETS.map(x=>x.id).sort((a,b)=>fit(b)-fit(a)||Math.random()-.5)[mode==="audio"?1:0]}
+function setPlace(){
+  document.documentElement.dataset.place=mode==="audio"?"listen":"read";
+}
+function goPlace(m){ // into a place: its start screen, nothing playing until you scroll or Start
+  clearTimeout(loadT);clearTimeout(loadTick);
+  hush();pvLive(false);mode=m;save();setPlace();spkUI();$("load").hidden=true;
+  pvSet=firstSet();cs=pvSet;view="home";ai=-1;playing=false;
+  fillFeed(null);$("feed").scrollTop=0;renderDash();startPv();
+}
+let loadT=null,loadTick=null;
+function showLoad(){ // opening: both places, the last one carries on by itself
+  $("load").hidden=false;
+  const cards=[...document.querySelectorAll(".lc")],sets={text:trails.text[0]??0,audio:trails.audio[0]??3};
+  const line=(c,first)=>{const m=c.dataset.v,S=SETS[sets[m]].s,x=S[first?(seen[sets[m]]??0):Math.random()*S.length|0],el=c.querySelector(".ll"),s=analyse(x);
+    const put=()=>{el.innerHTML="<div>"+(m==="audio"?tokHTML(s):html(s))+"</div>"};
+    if(first)put();else{el.classList.add("out");setTimeout(()=>{put();el.classList.remove("out")},350)}};
+  cards.forEach(c=>{const isLast=c.dataset.v===mode;c.classList.toggle("last",isLast);c.querySelector(".lr").textContent=isLast?"last time":"";line(c,true)});
+  loadTick=setTimeout(()=>cards.forEach(c=>line(c,false)),1300);
+  loadT=setTimeout(()=>goPlace(mode),LOAD_MS);
+  cards.find(c=>c.dataset.v===mode).focus({preventScroll:true});
+}
+document.querySelectorAll(".lc").forEach(c=>c.onclick=()=>goPlace(c.dataset.v));
+
+// ---------- settings, mode options and search ----------
+function segs(){
+  document.querySelectorAll("#segPick button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===pick));
+  $("mnow").textContent=mode==="audio"?"On · switch it on the card":"Off · switch it on the card";
+}
+$("segPick").onclick=e=>{const b=e.target.closest("button");if(!b)return;pick=b.dataset.v;save();segs();pvSet=pickSet(pvSet,pick==="near"?.35:0);fillFeed(null);startPv()};
+function search(){
+  const q=deacc($("q").value.trim()),out=[];
+  if(q.length>=2)SETS.forEach(S=>S.s.forEach((t,n)=>{
+    if(out.length>=6)return;
+    const en=q.length>=3&&t.split(WRE).some((p,k)=>k%2&&GW[norm(p)]&&deacc(GW[norm(p)]).split(/[^a-z']+/).some(x=>x.startsWith(q)));
+    if(deacc(t).includes(q)||en)out.push({k:S.id,n});
+  }));
+  $("res").innerHTML=q.length<2?recentHTML():out.length?out.map(o=>`<button class="hit" data-k="${o.k}" data-n="${o.n}">${html(analyse(SETS[o.k].s[o.n]))}</button>`).join(""):`<p class="note">Nothing matches that yet.</p>`;
+}
+$("q").oninput=search;
+const hitClick=e=>{const b=e.target.closest("button[data-k]");if(b)enter(+b.dataset.k,+b.dataset.n)};
+$("res").onclick=e=>{if(e.target.closest("#moreR")){recentN+=8;search();return}if(e.target.closest("button[data-k]"))closeSearch();hitClick(e)};
+function openSearch(){pvLive(false);$("q").value="";recentN=4;search();$("sheet").hidden=false;$("q").focus()}
+function closeSearch(){$("sheet").hidden=true;$("sbtn").focus({preventScroll:true});checkAlive()}
+$("sbtn").onclick=openSearch;
+$("sheet").addEventListener("click",e=>{if(!e.target.closest(".sbox"))closeSearch()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("sheet").hidden)closeSearch()});
+let recentN=4;
+function recentHTML(){ // this place's recent sets, like a search engine's recent list
+  const trail=T();if(!trail.length)return "";
+  const list=trail.slice(0,recentN);
+  return `<h3 class="rh">Recent sets</h3>${list.map((k,j)=>{const n=seen[k]??0;return `<button class="hit" data-k="${k}" data-n="${n}" style="opacity:${Math.max(.5,1-j*.15)}">${html(analyse(SETS[k].s[n]))}</button>`}).join("")}${trail.length>recentN?`<button class="more" id="moreR">See more</button>`:""}`;
+}
+function renderDash(){segs();search();$("kc").textContent=`${known.size} words marked known.`}
+let kAct=null;
+function askK(q,yes,fn){kAct=fn;$("kq").textContent=q;$("kyes").textContent=yes;$("kbtns").hidden=true;$("kconf").hidden=false;$("kno").focus()}
+function doneK(){kAct=null;$("kconf").hidden=true;$("kbtns").hidden=false}
+$("starter").onclick=()=>{const add=STARTER.map(norm).filter(w=>!known.has(w)).length;askK(add?`Mark ${add} common words as known?`:"All the common words are already marked known.",add?"Add them":"OK",()=>{STARTER.forEach(w=>known.add(norm(w)));save();renderDash();startPv()})};
+$("reset").onclick=()=>askK(`Clear all ${known.size} known words? This can't be undone.`,"Clear all",()=>{known.clear();save();renderDash();startPv()});
+$("kno").onclick=doneK;$("kyes").onclick=()=>{if(kAct)kAct();doneK()};
+function statsHTML(){
+  const rows=SETS.map(S=>{const ws=[...S.words],kn=ws.filter(w=>known.has(w)).length;return{k:S.id,pct:Math.round(kn/ws.length*100),left:ws.length-kn}}).sort((a,b)=>b.pct-a.pct);
+  const fresh=SETS.map(S=>({k:S.id,left:[...S.words].filter(w=>!known.has(w)).length})).filter(x=>x.left>0).sort((a,b)=>a.left-b.left);
+  const ready=fresh.filter(x=>x.left<=2).length?fresh.filter(x=>x.left<=2):fresh.slice(0,2);
+  const strangers=Object.keys(freq).filter(w=>!known.has(w)).sort((a,b)=>((met[b]||0)-(met[a]||0))||(freq[b]-freq[a])).map(w=>{
+    let at=null;SETS.some(S=>S.s.some((t,n)=>{if(t.split(WRE).some((x,j)=>j%2&&norm(x)===w)){at={k:S.id,n,t};return true}return false}));return{w,at}}).filter(x=>x.at)
+    .filter((x,_,arr)=>{const key=x.at.k+":"+x.at.n;if(arr._u?.has(key))return false;(arr._u||=new Set()).add(key);return true}).slice(0,6);
+  const mark=(t,w)=>t.split(WRE).map((x,j)=>j%2?(norm(x)===w?`<mark>${esc(x)}</mark>`:esc(x)):esc(x)).join("");
+  const readyHTML=`<h3>Ready to read</h3><p class="note">${ready.length&&ready[0].left<=2?"Sets where only a word or two are new to you.":"The sets closest to what you know."}</p>
+  ${ready.map(x=>`<button class="st" data-k="${x.k}" data-n="${seen[x.k]??0}"><span class="t"><b>${esc(TITLES[x.k])}</b><span class="bl">${x.left} new word${x.left===1?"":"s"}</span></span></button>`).join("")||`<p class="note">You’ve marked every word in these sets.</p>`}`;
+  const strHTML=strangers.length?`<h3>Familiar strangers</h3><p class="note">Words you’ve met most that you haven’t marked known, each where it appears.</p>
+  ${strangers.map(x=>`<button class="st fs2" data-k="${x.at.k}" data-n="${x.at.n}"><span class="t"><b>${esc(x.w)}</b><span class="bl">${met[x.w]?`met ${met[x.w]}×`:""}</span></span><span class="sx">${mark(x.at.t,x.w)}</span></button>`).join("")}`:"";
+  return `<p class="vhint" id="vhint">The numbers are blurred. Tap one to see them.</p>
+  <div class="ddlg" id="ddlg" role="dialog" aria-label="About these numbers" hidden><span>These numbers aren’t certain evidence of progress in language learning, and they in no way determine what you’ve learned. They’re only here to help you find sets that suit the words you know. Real change shows when you understand or use Spanish outside the app.</span><div class="btns"><button id="dno">Not now</button><button class="pri" id="dok">I understand</button></div></div>
+  <div class="stw">${readyHTML}${strHTML}<h3>Known words per set</h3><p class="note">How much of each set’s words you’ve marked known.</p>
+  ${rows.map(r=>`<button class="st" data-k="${r.k}" data-n="${seen[r.k]??0}"><span class="t"><b>${esc(TITLES[r.k])}</b><span class="bl">${r.pct}% known</span></span><span class="sbar bl"><i style="width:${r.pct}%"></i></span>${r.left>0&&r.left<=4?`<span class="near bl">Only ${r.left} word${r.left===1?"":"s"} left you haven’t marked</span>`:""}</button>`).join("")}</div>`;
+}
+function gTab(t){
+  document.querySelectorAll("#gtabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));
+  $("pset").hidden=t!=="set";$("pstats").hidden=t!=="stats";
+  if(t==="stats"){$("pstats").innerHTML=statsHTML();$("pstats").classList.add("veiled")}
+}
+function openG(){pvLive(false);doneK();renderDash();$("pace").value=pace;$("pacev").textContent=pace.toFixed(1)+"×";$("rdth").value=rd.th;$("rdthv").textContent=rd.th+"%";$("rdord").checked=rd.order;$("rdahead").checked=rd.ahead;gTab("set");$("gsheet").hidden=false}
+function closeG(){$("gsheet").hidden=true;$("gbtn").focus({preventScroll:true});checkAlive()}
+$("gbtn").onclick=openG;$("gx").onclick=closeG;
+$("gtabs").onclick=e=>{const b=e.target.closest("button");if(b)gTab(b.dataset.t)};
+$("gsheet").addEventListener("click",e=>{if(e.target===e.currentTarget)closeG()});
+$("pstats").addEventListener("click",e=>{
+  const ps=$("pstats");
+  if(e.target.closest("#dok")){ps.classList.remove("veiled");$("ddlg").hidden=true;$("vhint").innerHTML=$("ddlg").querySelector("span").innerHTML;$("vhint").className="vhint dline";return}
+  if(e.target.closest("#dno")){$("ddlg").hidden=true;return}
+  if(ps.classList.contains("veiled")&&e.target.closest(".bl")){$("ddlg").hidden=false;$("dok").focus({preventScroll:true});return}
+  const b=e.target.closest(".st");if(b){closeG();enter(+b.dataset.k,+b.dataset.n)}
+});
+$("pace").oninput=e=>{pace=+e.target.value;$("pacev").textContent=pace.toFixed(1)+"×";save()};
+$("rdth").oninput=e=>{rd.th=+e.target.value;$("rdthv").textContent=rd.th+"%";store.set("fl.rd",rd)};
+$("rdord").onchange=e=>{rd.order=e.target.checked;store.set("fl.rd",rd)};
+$("rdahead").onchange=e=>{rd.ahead=e.target.checked;store.set("fl.rd",rd)};
+// ---------- reading aloud (shikan rōdoku): a set you know well runs phrase by phrase at speaking pace, then leaves a fading echo ----------
+let rd=store.get("fl.rd",{th:90,order:false,ahead:false});
+let aloud=false,aT=[],aPrev=null,aPh="",aChkT=null,aWasRun=false,aCi=0,aSaveI=0;
+const aClr=()=>{aT.forEach(clearTimeout);aT=[]};
+const aLater=(f,ms)=>aT.push(setTimeout(f,ms));
+const rdReady=k=>cover(k)>=rd.th/100;
+const aChecking=()=>$("flow").classList.contains("achk");
+function aHalt(){aClr();closeAChk(true);$("ser").classList.add("out");$("cnt").classList.remove("go")} // pause: the sentence runs again from its start on resume
+// breath groups from the sentence's own groupings: up to about four words, always broken at punctuation
+function phrases(s){
+  const a=analyse(s),gs=[];let g=null;
+  a.ch.forEach(c=>{if(g&&c.b-g.a+1>4){gs.push(g);g=null}g=g?{a:g.a,b:c.b}:{a:c.a,b:c.b};if(/[,;:.!?]/.test(a.parts[2*c.b+2]||"")){gs.push(g);g=null}});
+  if(g)gs.push(g);
+  return gs.map(g=>{let h="",ms=0;const lens=[];
+    for(let k=g.a;k<=g.b;k++){const t=a.parts[2*k+1],w=norm(t),tail=a.parts[2*k+2]||"";lens.push(w.length);
+      h+=`<span class="${known.has(w)?"k":""}">${esc(t)}</span>`+esc(k<g.b?tail:tail.trim());ms+=(340+30*w.length)*(.92+Math.random()*.16)/pace}
+    return{h,ms,lens}});
+}
+const aNext=()=>rd.order?(i+1)%SETS[cs].s.length:draw();
+function aCount(){aClr();aPh="count";$("chk").disabled=true;const c=$("cnt");c.classList.remove("go");void c.offsetWidth;c.classList.add("go");aLater(()=>{c.classList.remove("go");aRun()},1700)}
+function aRun(){
+  aClr();aPh="run";closeAChk(true);const fl=rd.ahead&&aPrev!=null,e=$("echo"),sr=$("ser");
+  if(!fl){e.classList.remove("on","leaving","up");sr.classList.remove("low")}
+  $("chk").disabled=!fl;seen[cs]=i;meet(SETS[cs].s[i]);save();cur=paint();
+  let t=250;phrases(SETS[cs].s[i]).forEach(p=>{aLater(()=>{sr.innerHTML=`<span class="u">${p.h}</span>`;sr.classList.remove("out")},t);t+=p.ms+160});
+  aLater(()=>sr.classList.add("out"),t);aLater(aRest,t+300);
+}
+function aStep(){hist.push(i);i=aNext();aRun()}
+function aRest(){
+  aPh="rest";$("ser").innerHTML="";const e=$("echo");
+  e.innerHTML=phrases(SETS[cs].s[i]).map(p=>`<span class="eg">${p.lens.map(n=>`<i style="width:${n*6+10}px"></i>`).join("")}</span>`).join("");
+  e.classList.remove("leaving");e.classList.add("on");$("chk").disabled=false;
+  if(rd.ahead){aPrev=i;e.classList.add("up");$("ser").classList.add("low");aLater(aStep,450);return}
+  aPrev=null;e.classList.remove("up");$("ser").classList.remove("low");aFade(stayMs(SETS[cs].s[i]));
+}
+function aFade(d){const e=$("echo");aLater(()=>e.classList.add("leaving"),Math.max(0,d-LEAVE));aLater(()=>{e.classList.remove("on","leaving");aLater(aStep,500)},d)}
+function startAloud(){
+  if(aloud)return;if(mode==="audio")toggleSound();
+  hush();checking=false;aloud=true;aPrev=null;playing=true;lastAct=clock;$("flow").classList.add("aloud");cur=paint();aCount();
+}
+function stopAloud(){
+  if(!aloud)return;closeAChk(true);aloud=false;aClr();aPrev=null;$("flow").classList.remove("aloud","achk");
+  ["ser","echo"].forEach(x=>$(x).classList.remove("on","leaving","up","low","out"));$("ser").innerHTML="";$("chk").disabled=false;
+}
+function toggleAloud(){act();if(aloud){stopAloud();show(i)}else startAloud()}
+// Check while reading aloud: the whole sentence appears, with the usual check, and Hear it
+function aArm(){clearTimeout(aChkT);aChkT=setTimeout(()=>closeAChk(),7000)}
+function aCheck(){
+  act();if(aChecking()){closeAChk();return}
+  if(!(aPh==="rest"||(aPh==="run"&&rd.ahead&&aPrev!=null)))return;
+  aWasRun=aPh==="run";aCi=aWasRun?aPrev:i;aClr();
+  $("echo").classList.remove("on","leaving");$("ser").classList.add("out");
+  aSaveI=i;i=aCi;checking=true;cur=paint();$("flow").classList.add("achk");$("aHear").hidden=false;$("chk").setAttribute("aria-pressed","true");aArm();
+}
+function closeAChk(silent){
+  if(!aChecking())return;clearTimeout(aChkT);$("flow").classList.remove("achk");$("aHear").hidden=true;$("chk").setAttribute("aria-pressed","false");
+  checking=false;i=aSaveI;cur=paint();$("tip").classList.remove("show");
+  if(silent)return;
+  const e=$("echo");e.classList.add("on");
+  if(aWasRun){aRun();return}
+  if(rd.ahead){aPrev=i;e.classList.add("up");aLater(aStep,450);return}
+  aFade(stayMs(SETS[cs].s[i])*.6);
+}
+$("aHear").onclick=e=>{e.stopPropagation();aArm();speak(SETS[cs].s[i],false,.85)};
+$("depth").addEventListener("click",e=>{if(e.target.closest("#dbtn")){e.stopPropagation();toggleAloud()}});
+function spkTap(){if(aloud){stopAloud();show(i)}toggleSound()}
+
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("gsheet").hidden)closeG()});
+addEventListener("resize",()=>{if(onHome())checkAlive()});
+
+$("hlab").textContent=matchMedia("(hover:none)").matches?"swipe up for more sets":"scroll for more sets";
+goPlace(mode); // no load screen: open the way you left it
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

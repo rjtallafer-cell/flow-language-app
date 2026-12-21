@@ -29,6 +29,12 @@ Rules:
 5. When a decision is made, Robert or the plan chat updates the plan; keep `docs/check-and-proof-plan.md` in step with what he tells you.
 6. Saved user data (known words, history, settings) must survive every update. Any change that touches stored data needs a test that upgrades real saved data from the previous version.
 
+"Build the next feature" means the next step in the plan's "Build order" section that isn't blocked by an open decision. If every remaining step is blocked, say which decisions are needed and stop.
+
+## Reference prototypes
+
+`docs/reference/` holds the Flow 2.2 and Flow Listener prototypes. Read its README before building anything with a screen. Use them for look, feel, motion and wording only; the plan wins wherever they differ, and their timings and thresholds are not decisions.
+
 ## Build report (end every piece of work with this)
 
 1. **What changed**: one or two plain sentences.

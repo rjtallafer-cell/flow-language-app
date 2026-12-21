@@ -66,6 +66,24 @@ If a choice later feels wrong in real use, it comes back here as a new compare r
 
 The options listed are starting points. Add a row any time you hit something you aren’t sure about, and it gets a compare.
 
+## Build order
+
+Features are built one at a time in this order, each starting only once its decisions are made and its checks are written. Step 0 is done.
+
+0. **App shell**: installable app, offline start, test setup, automatic checks and publishing. Done Dec 20, 2026.
+1. **Content pipeline**, with 2–3 real Spanish sets. Needs from Robert: the sentences for those first sets, and a pick of the Spanish voice (a listening compare).
+2. **Set engine and card view**, text only. Waits on: auto-advance timing, when the idle pause appears, when a quiet staying set goes idle.
+3. **Known words, meanings and history**: marking words known, long-press meanings, and the record of what you did that the feed models will use. Waits on nothing.
+4. **Sound and listening mode**. Waits on: phone locking during listening, the iPhone silent switch.
+5. **Feed and start screen**. Waits on nothing.
+6. **Feed models**. Waits on: which models and their promises, how the feed handles few sets.
+7. **Read-aloud**. Waits on: the say mark's default percent, phrase pace, what stays on screen after a run.
+8. **Settings, stats, offline, data safety and a short tutorial**. Waits on: which non-performance stats, how backup works. The export backup must be in the first release Robert relies on.
+
+When a step is blocked, the next unblocked step can go first. Steps 3 and 5 can start any time after step 2.
+
+The Flow 2.2 prototype and Flow Listener are kept in `docs/reference/` as references for look and feel. Where a prototype and this plan differ, this plan wins.
+
 ## App shell
 
 The empty app the features are built into. These checks prove it installs, opens and works offline, and give one working example of each kind of proof.
