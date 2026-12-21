@@ -1,0 +1,231 @@
+# Flow app check and proof plan
+
+Dec 20, 2026 · @Robert
+
+## How proof works
+
+Every feature is written as plain-English checks before any code exists, and each check is proven three ways so you never have to read code to know it works.
+
+Each check is written as one sentence: **when** something happens, **then** something you can see or hear happens. Example: when you tap a word in the feed, then it turns known, and it shows as known in every other set too.
+
+The three kinds of proof:
+
+- **Auto:** a small test program Claude writes for that exact sentence. It runs automatically on every change and reports in words: “PASS: tapping a word marks it known everywhere.” It catches things breaking later without anyone noticing.
+- **Video:** Claude runs the app in a real browser at phone size, performs the check, and records a short screen video or screenshots. You watch it happen instead of trusting a report.
+- **You:** you do the check yourself on your phone from a short checklist. Feel matters in this app (gestures, timing, fades), and only you can sign that off.
+
+The working loop for each feature:
+
+1. Agree the checks in this doc, in words, before building.
+2. Claude builds the feature and writes the Auto tests for it.
+3. Claude runs all Auto tests, old and new, and records the Video proofs.
+4. You get a short build report (see the last section) and do the You checks on your phone.
+5. Anything that fails or feels wrong becomes a new check, so it can never quietly come back.
+
+## Definition of done
+
+A feature is done only when every one of its checks passes all the proof it is marked for, and you have signed it off on your phone.
+
+Ground rules:
+
+- **No check, no feature.** If something can’t be put into a when/then sentence, the design isn’t settled yet, and we settle it before building.
+- **Everything runs every time.** Every change re-runs every Auto test in the app, not just the new ones. A report that says 140 of 141 passed means something broke, and it gets fixed before moving on.
+- **Claude never marks its own work done.** A separate review pass that didn’t write the code checks the tests against these sentences, so a test can’t quietly check something easier than what was promised.
+- **Proof is shown, not claimed.** “It works” is not proof. A PASS line, a video or your own tap is.
+- **Real devices.** Gesture and timing checks are proven on your phone, plus at least one iPhone and one Android if the app is shared with others.
+- **Your data is sacred.** Any change that touches saved data (known words, history) must prove nothing is lost when updating from the previous version.
+
+## Decisions to compare
+
+Any behavior that isn’t decided yet gets a compare before it gets a check: you choose between working options, and the checks are written from your choice.
+
+How a compare works:
+
+1. The undecided behavior is listed in the table below, with the options the compare will show.
+2. Claude builds the compare: 2 to 4 working options side by side, using the same sentences in each, so only the behavior differs. Gestures and timing are always live and tryable on your phone, never just pictures.
+3. Each option carries one plain line on how it behaves, what it trades off, and the check it would turn into, so you can see what you’re agreeing to.
+4. You pick one, combine parts, or ask for more variants. Nothing is chosen for you.
+5. Your choice goes in the Chosen column. Claude then writes its when/then checks into that feature’s table, and only then does building start.
+
+If a choice later feels wrong in real use, it comes back here as a new compare rather than being changed quietly.
+
+| Undecided behavior | Options the compare will show | Checks go into | Chosen |
+| --- | --- | --- | --- |
+| How long a sentence stays before auto-advance | Calm (8–14 s), medium (5–9 s), brisk (3–6 s), or scaled to sentence length | Set engine |  |
+| When the idle pause appears | After 2, 3 or 5 sets with no interaction, or after a set amount of time | Set engine |  |
+| When a set you’re staying on goes quiet into the idle pause | After a number of full cycles, or after a set amount of time | Set engine |  |
+| What happens when the phone locks during listening | Pause everything, or keep audio playing like a podcast | Sound and listening mode |  |
+| iPhone silent switch on while listening | Play anyway, or show a small notice | Sound and listening mode |  |
+| Which feed models exist, and each one’s one-line promise | Candidates such as Fresh, Return, Revisit, Random, each shown running on a simulated history | Feed models |  |
+| How the feed handles having only a few sets | Repeat freely, space repeats out, or show a gentle “that’s all for now” | Feed models |  |
+| Default known-percent for the say mark | 70%, 80% or 90% known, tried on real sets | Card view; Read-aloud |  |
+| Read-aloud phrase pace | Fixed time per phrase, scaled by phrase length, or next phrase on tap | Read-aloud |  |
+| What stays on screen after a read-aloud run | A small icon, a faded outline of the run, or a soft marker | Read-aloud |  |
+| Which non-performance stats to show | Candidates such as time spent with a set, sets returned to, first and latest visit | Settings and stats |  |
+| How your data gets backed up before syncing exists | Manual export button only, or export plus an occasional reminder | Data safety |  |
+
+The options listed are starting points. Add a row any time you hit something you aren’t sure about, and it gets a compare.
+
+## Content pipeline
+
+The pipeline is proven by feeding it a small, known test set and checking every output against what a person expects, before any real content goes in.
+
+| Check (when … then …) | Proof |
+| --- | --- |
+| When a text is imported, then every sentence comes out whole, none missing, none split mid-sentence | Auto: count matches the source; You: skim the sentence list for one set |
+| When a sentence is processed, then every word links to its dictionary form, and the same word in two sets links to the same entry | Auto |
+| When phrase breaks are made, then they fall at natural spoken pauses | You: read 10 random sentences’ phrase splits and mark any that feel wrong |
+| When audio is generated, then every sentence has a file, it plays, and it says that sentence | Auto: no missing or silent files; You: listen to 10 random ones |
+| When a word’s meaning is shown, then it fits the word in that sentence | You: spot-check 20 random words |
+| When a set has a description, then it is in the target language | Auto |
+| When the pipeline runs twice on the same text, then the output is identical, so your known words never get reshuffled | Auto |
+| When content is updated, then words you already marked known stay known | Auto |
+
+Pass bar for spot checks: no more than 1 bad item in 20. More than that means the pipeline step is fixed and the sample is redone.
+
+## Set engine
+
+The set engine is the heart of the app, so it is proven mostly by Auto tests that run it thousands of times at high speed, where a person could only try it a few times.
+
+| Check (when … then …) | Proof |
+| --- | --- |
+| When a set plays, then its sentences come in random order, and over many runs every sentence appears roughly equally | Auto: 1,000 simulated runs |
+| When a set plays, then the same sentence never shows twice in a row | Auto |
+| When “in order” is on in settings, then sentences play first to last, every time | Auto |
+| When nothing is touched, then sentences advance on random timing, never faster or slower than the agreed range | Auto: timing measured; You: does the pace feel natural? |
+| When you interact with a set, then it stays on that set and cycles it indefinitely until you move on | Auto; Video |
+| When a few sets pass with no interaction, then the idle pause screen appears, and only a tap resumes | Auto; Video |
+| When a set you were staying on goes quiet long enough, then it also falls into the idle pause | Auto |
+| When the phone locks or you switch apps, then playback pauses and resumes where it left off | You |
+
+Auto-advance timing and the idle pause trigger are still undecided; their checks come from the compares in Decisions to compare.
+
+## Card view, known words and meanings
+
+The card view is proven on two fronts: Auto tests for what it shows and saves, and your hands-on checks for how its gestures and fades feel.
+
+| Check (when … then …) | Proof |
+| --- | --- |
+| When a set starts, then its title plays first, then shrinks to small text at the top | Video; You |
+| When you interact and start staying on a set, then the title fades out right away, and comes back on tap or hover | Video; You |
+| When you press the sentence buttons, then the sentence changes within the same set, never to another set | Auto; You |
+| When you look at the card, then nothing shows position (no dots) and the upcoming sentence’s text is never visible | Auto; Video |
+| When you long-press a word, then its meaning appears, and letting go hides it | Auto; You |
+| When you mark a word known, then it shows as known in every set and after closing and reopening the app | Auto |
+| When you tap outside the set, then you return to the set feed | Auto; You |
+| When a set’s known percent passes the threshold, then the say mark appears in the “Read it all” depth label, whatever the label reads | Auto |
+| When a set is below the threshold, then the say mark is absent | Auto |
+| When you tap the set title, then a panel shows facts and a target-language description, with no stats | Auto; Video |
+
+## Sound and listening mode
+
+Sound mode is proven by checking that one tap on the card’s speaker changes the whole app, and one mute changes it all back, with no screen left behind in the wrong mode.
+
+| Check (when … then …) | Proof |
+| --- | --- |
+| When you tap the speaker on the card, then audio starts and the card, feed and start screen all switch to listening | Auto: every screen checked; Video |
+| When you mute, then every screen returns to text | Auto; Video |
+| When listening is on, then each sentence’s audio plays fully before the next one, never overlapping | Auto; You |
+| When you close and reopen the app, then it opens in the mode you left it in | Auto |
+| When Check is used in listening, then it works as Sound check did in Flow Listener | You: side by side with Flow Listener |
+| When the phone is on silent or headphones are unplugged, then the app behaves sensibly and says so | You: iPhone and Android |
+| When the network is off, then audio for already-loaded sets still plays | Auto; You: airplane mode |
+
+The first-tap rule matters: phones block sound until you tap something, so the speaker tap itself must be what starts audio. This is proven on a real iPhone, where it most often fails.
+
+## Feed and start screen
+
+The feed and start screen are proven mainly by video and by your thumb, because their value is in how scrolling and the Start reveal feel.
+
+| Check (when … then …) | Proof |
+| --- | --- |
+| When you open the app, then a minimal start screen appears and nothing plays without your permission | Auto; Video |
+| When the Start button scrolls to the middle, then the screen behind it comes alive playing the set, with no card | Video; You |
+| When you tap Start, then you go to the single-set card view | Auto |
+| When you scroll up from the start screen, then the set feed appears above it | Auto; You |
+| When you scroll the feed, then it moves only when you scroll, one set per swipe, and snaps cleanly | Video; You |
+| When you tap a word in the feed, then it toggles known or unknown, and the change shows everywhere | Auto |
+| When you long-press white space in the feed, then the mode-switch gesture works, and does nothing unwanted elsewhere | Auto; You |
+| When you open search, then recent sets show first, with “see more” | Auto; Video |
+| When the idle screen shows its dashboard button, then going to the dashboard asks for confirmation, and tapping elsewhere continues | Auto; You |
+| When scrolling fast on an older phone, then it stays smooth | You: your phone; Auto: frame-rate measure in the test browser |
+
+## Feed models
+
+Feed models are proven with made-up usage histories: we describe a learner in words, feed that history to the model, and check the feed it produces matches what the model promises.
+
+| Check (when … then …) | Proof |
+| --- | --- |
+| When a set has been interacted with often and recently, then it comes back more often in models that favor returning sets | Auto: simulated history |
+| When the Revisit model is chosen, then well-known sets suitable for read-aloud show up more | Auto: simulated history |
+| When “fully random” is chosen, then every set has an equal chance | Auto: 1,000 draws |
+| When you switch models, then the feed changes on the next sets, and your history is untouched | Auto |
+| When there are only a few sets, then the feed still never repeats the same set back to back | Auto |
+| When a model is chosen in settings, then there are no sliders or tweaks, only the choice of model | Auto; Video |
+| When you use a model for a week, then the feed feels like the model’s description | You: one-week diary note per model |
+
+Which models exist and their one-sentence promises are decided by a compare (see Decisions to compare); each promise is what that model’s tests check.
+
+## Read-aloud
+
+Read-aloud is proven by checking the phrase-by-phrase run never shows the whole sentence, and by you reading aloud through real sets to judge whether the pacing works.
+
+| Check (when … then …) | Proof |
+| --- | --- |
+| When you tap the say mark, then read-aloud starts on that set | Auto; Video |
+| When a sentence runs, then it appears phrase by phrase, and the whole sentence never shows at the end | Auto: every frame of a run checked; Video |
+| When a run ends, then the visual left on screen stays, not a blank screen | Video |
+| When you click the finished run, then that sentence replays | Auto; You |
+| When you open the check, then “hear it” and word meanings are there, and not on the main view | Auto; Video |
+| When known words appear, then they stay highlighted, and the known/unknown toggle visibly can’t be changed here | Auto; You |
+| When “in order” is on, then sentences run first to last | Auto |
+| When “head start” is on, then the previous sentence’s icon stays while the next run starts below it | Video; You |
+| When the threshold is changed in start-screen settings, then the say mark appears or disappears to match | Auto |
+| When you read aloud through 3 real sets, then the phrase pace leaves time to speak but doesn’t drag | You |
+
+No microphone or speech recognition is used, so there is nothing to prove there. If that changes, it gets its own checks first.
+
+## Settings, stats, offline and data safety
+
+These are the checks that protect you as a user: settings that stick, honest stats, an app that works without signal, and known words that are never lost.
+
+| Check (when … then …) | Proof |
+| --- | --- |
+| When you change any setting, then it is still set after closing and reopening the app | Auto: every setting |
+| When you open stats, then the disclaimer shows first: stats aren’t evidence of progress, actual change is | Auto; Video |
+| When you add common words as known, then a confirmation step appears first | Auto |
+| When per-set known words are shown, then the counts match what you actually marked | Auto |
+| When you install the app to your home screen, then it opens full-screen like an app | You: iPhone and Android |
+| When you’re offline, then sets you’ve opened before still work, text and audio | Auto; You: airplane mode |
+| When the app updates, then your known words, history and settings survive | Auto: upgrade from the previous version with real saved data |
+| When you export your data, then you get a file, and importing it on another device restores everything | Auto; You: once |
+| When storage is cleared by the phone, then you are warned beforehand where possible, and an export backup exists | You |
+
+Until syncing exists, your known words live only on your phone. A one-tap export is part of the first release for that reason.
+
+## Your phone checklist and the build report
+
+After each build you get a one-screen report, then spend about 10 minutes on your phone with the checklist below. Tick only what you’ve done yourself.
+
+The build report always has the same five parts:
+
+1. **What changed**, in one or two plain sentences.
+2. **Auto result**: total passed out of total, e.g. “141 of 141 passed”. Any failure is listed by its plain-English sentence.
+3. **Videos and screenshots** of the new feature’s checks.
+4. **Reviewer note** from the separate review pass: any test that checks less than its sentence promises.
+5. **Your checks for this build**: only the You items for what changed, plus anything that failed before.
+
+Standing phone checklist (run before calling any version finished):
+
+- [ ] Open the app from the home screen; nothing plays until I choose
+- [ ] Start a set; the title plays, shrinks, then fades once I interact
+- [ ] Change sentences with the buttons; tap outside to reach the feed
+- [ ] Scroll the feed; it snaps cleanly and feels smooth
+- [ ] Tap a word known in the feed; it shows known in the card view too
+- [ ] Long-press a word; the meaning appears and hides
+- [ ] Turn sound on; every screen follows. Mute; every screen returns to text
+- [ ] Leave it untouched; the idle pause appears and only a tap resumes
+- [ ] Read one well-known set aloud via the say mark; the pace works
+- [ ] Turn on airplane mode; a set I’ve used before still plays
+- [ ] Close and reopen; my mode, settings and known words are all still there
+- [ ] Overall: it still feels simple, not high friction but not low effort
