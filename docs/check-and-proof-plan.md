@@ -66,6 +66,7 @@ If a choice later feels wrong in real use, it comes back here as a new compare r
 | What stays on screen after a read-aloud run | A small icon, a faded outline of the run, or a soft marker | Read-aloud |  |
 | Which non-performance stats to show | Candidates such as time spent with a set, sets returned to, first and latest visit | Settings and stats |  |
 | How your data gets backed up before syncing exists | Manual export button only, or export plus an occasional reminder | Data safety |  |
+| How you change sentences on the card (the arrow buttons distract from the card’s focus) | Arrow buttons as now; faint arrows that show only after a tap; no buttons, swipe the sentence left or right; tap the left or right side of the screen | Card view | |
 | Which Spanish voice reads the audio | 3–4 voices reading the same set | Content pipeline (audio) | |
 
 The options listed are starting points. Add a row any time you hit something you aren’t sure about, and it gets a compare.
@@ -196,6 +197,8 @@ The card view is proven on two fronts: Auto tests for what it shows and saves, a
 | When a set’s known percent passes the threshold, then the say mark appears in the “Read it all” depth label, whatever the label reads | Auto |
 | When a set is below the threshold, then the say mark is absent | Auto |
 | When you tap the set title, then a panel shows facts and a target-language description, with no stats | Auto; Video |
+
+How you change sentences is waiting on a compare (see Decisions to compare), because the arrow buttons distract from the card’s focus. The arrows stay until you choose; then the sentence-buttons check is rewritten from your choice.
 
 ## Sound and listening mode
 
