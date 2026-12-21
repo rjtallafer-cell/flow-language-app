@@ -56,8 +56,8 @@ If a choice later feels wrong in real use, it comes back here as a new compare r
 | When a set you’re staying on goes quiet into the idle pause | After a number of full cycles, or after a set amount of time | Set engine |  |
 | What happens when the phone locks during listening | Pause everything, or keep audio playing like a podcast | Sound and listening mode |  |
 | iPhone silent switch on while listening | Play anyway, or show a small notice | Sound and listening mode |  |
-| Which feed models exist, and each one’s one-line promise | Candidates such as Fresh, Return, Revisit, Random, each shown running on a simulated history | Feed models |  |
-| How the feed handles having only a few sets | Repeat freely, space repeats out, or show a gentle “that’s all for now” | Feed models |  |
+| Which feed models exist, and each one’s one-line promise (described by the objective it serves) | Candidates: Nearby (default; building your core), Wander (widening out), Revisit (practicing what you’ve taken in, e.g. read-aloud), Random (no steering), each shown running on a simulated history | Feed models |  |
+| How the feed handles having only a few sets | Repeat with a minimum gap before any set comes back, repeat freely, or show a gentle “that’s all for now” | Feed models |  |
 | Default known-percent for the say mark | 70%, 80% or 90% known, tried on real sets | Card view; Read-aloud |  |
 | Read-aloud phrase pace | Fixed time per phrase, scaled by phrase length, or next phrase on tap | Read-aloud |  |
 | What stays on screen after a read-aloud run | A small icon, a faded outline of the run, or a soft marker | Read-aloud |  |
@@ -229,15 +229,22 @@ Feed models are proven with made-up usage histories: we describe a learner in wo
 
 | Check (when … then …) | Proof |
 | --- | --- |
-| When a set has been interacted with often and recently, then it comes back more often in models that favor returning sets | Auto: simulated history |
+| When your interactions with a set rise compared with that set’s own past visits, then it comes back sooner; when they taper off, then the gap before it returns grows | Auto: simulated history |
+| When a set draws lots of interaction but you have little footing in it, then it does not come back sooner | Auto: simulated history |
+| When returning sets are due, then they never crowd out home sets beyond the agreed share | Auto: simulated history |
+| When you quickly skip a set, then its odds drop for a while and then recover | Auto: simulated history |
+| When the start screen picks a set, then it is always one you have good footing in | Auto: simulated history |
+| When the feed is choosing sets, then nothing in its choice rewards time spent or number of taps | Auto: simulated history |
 | When the Revisit model is chosen, then well-known sets suitable for read-aloud show up more | Auto: simulated history |
 | When “fully random” is chosen, then every set has an equal chance | Auto: 1,000 draws |
 | When you switch models, then the feed changes on the next sets, and your history is untouched | Auto |
+| When you have never chosen a model, then the default model is used | Auto |
+| When you use any model, then the app never suggests or reminds you to switch | Auto; Video |
 | When there are only a few sets, then the feed still never repeats the same set back to back | Auto |
 | When a model is chosen in settings, then there are no sliders or tweaks, only the choice of model | Auto; Video |
 | When you use a model for a week, then the feed feels like the model’s description | You: one-week diary note per model |
 
-Which models exist and their one-sentence promises are decided by a compare (see Decisions to compare); each promise is what that model’s tests check.
+A model is a phase you’re in, switched when your objectives change (for example, wanting more read-aloud practice), not a day-to-day pick. Which models exist and their one-sentence promises are decided by a compare (see Decisions to compare); each promise is what that model’s tests check.
 
 ## Read-aloud
 
