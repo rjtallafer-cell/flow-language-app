@@ -51,9 +51,9 @@ If a choice later feels wrong in real use, it comes back here as a new compare r
 
 | Undecided behavior | Options the compare will show | Checks go into | Chosen |
 | --- | --- | --- | --- |
-| How long a sentence stays before auto-advance | Calm (8–14 s), medium (5–9 s), brisk (3–6 s), or scaled to sentence length | Set engine |  |
-| When the idle pause appears | After 2, 3 or 5 sets with no interaction, or after a set amount of time | Set engine |  |
-| When a set you’re staying on goes quiet into the idle pause | After a number of full cycles, or after a set amount of time | Set engine |  |
+| How long a sentence stays before auto-advance | Calm (8–14 s), medium (5–9 s), brisk (3–6 s), or scaled to sentence length | Set engine | Scaled to length, as in Flow 2.2: (1.8 s + 0.42 s per word, + 1.2 s with sound on) × a random 0.7–1.45, divided by pace. A pace slider in settings, 0.6× to 1.6×, default 0.9×. Robert, Dec 21, 2026 |
+| When the idle pause appears | After 2, 3 or 5 sets with no interaction, or after a set amount of time | Set engine | After 90 seconds with no touch (5 minutes during a read-aloud run), as in Flow 2.2. An untouched set moves on once each of its sentences has shown once. Robert, Dec 21, 2026 |
+| When a set you’re staying on goes quiet into the idle pause | After a number of full cycles, or after a set amount of time | Set engine | The same 90 seconds with no touch. Robert, Dec 21, 2026 |
 | What happens when the phone locks during listening | Pause everything, or keep audio playing like a podcast | Sound and listening mode |  |
 | iPhone silent switch on while listening | Play anyway, or show a small notice | Sound and listening mode |  |
 | Which feed models exist, and each one’s one-line promise (described by the objective it serves) | Candidates: Nearby (default; building your core), Wander (widening out), Revisit (practicing what you’ve taken in, e.g. read-aloud), Random (no steering), each shown running on a simulated history | Feed models |  |
@@ -76,7 +76,7 @@ Features are built one at a time in this order, each starting only once its deci
 
 0. **App shell**: installable app, offline start, test setup, automatic checks and publishing. Done Dec 20, 2026.
 1. **Content pipeline**: topic queue, fresh draft, broad rewrite, concrete checks and fresh-eyes review, starting with 3 sets from starter topics. Text first; audio waits on the Spanish voice compare. Text part done Dec 21, 2026 (3 sets accepted, 2 tossed); audio still waits on the voice compare.
-2. **Set engine and card view**, text only. Waits on: auto-advance timing, when the idle pause appears, when a quiet staying set goes idle.
+2. **Set engine and card view**, text only. Decisions made Dec 21, 2026. Until the feed (step 5) exists, the hello screen gets a plain Start button and a settings icon (pace and in order only), and tapping outside the set returns to it. The say mark waits on its percent decision, and long-press meanings wait on step 3.
 3. **Known words, meanings and history**: marking words known, long-press meanings, and the record of what you did that the feed models will use. Waits on nothing.
 4. **Sound and listening mode**. Waits on: phone locking during listening, the iPhone silent switch.
 5. **Feed and start screen**. Waits on nothing.
@@ -168,13 +168,17 @@ The set engine is the heart of the app, so it is proven mostly by Auto tests tha
 | When a set plays, then its sentences come in random order, and over many runs every sentence appears roughly equally | Auto: 1,000 simulated runs |
 | When a set plays, then the same sentence never shows twice in a row | Auto |
 | When “in order” is on in settings, then sentences play first to last, every time | Auto |
-| When nothing is touched, then sentences advance on random timing, never faster or slower than the agreed range | Auto: timing measured; You: does the pace feel natural? |
+| When nothing is touched, then each sentence stays (1.8 s + 0.42 s per word) × a random 0.7–1.45, divided by pace, never outside that range | Auto: timing measured; You: does the pace feel natural? |
+| When sound is on, then each sentence stays 1.2 s longer before the random spread and pace are applied | Auto |
+| When you have never moved the pace slider, then pace is 0.9× | Auto |
+| When you move the pace slider (0.6× to 1.6×), then higher pace makes sentences stay less long and lower pace longer | Auto |
+| When an untouched set has shown each of its sentences once, then the next set starts, never the same set back to back | Auto |
 | When you interact with a set, then it stays on that set and cycles it indefinitely until you move on | Auto; Video |
-| When a few sets pass with no interaction, then the idle pause screen appears, and only a tap resumes | Auto; Video |
-| When a set you were staying on goes quiet long enough, then it also falls into the idle pause | Auto |
+| When 90 seconds pass with no touch, then the idle pause screen appears, and only a tap resumes | Auto; Video |
+| When a set you were staying on gets no touch for 90 seconds, then it also falls into the idle pause | Auto |
 | When the phone locks or you switch apps, then playback pauses and resumes where it left off | You |
 
-Auto-advance timing and the idle pause trigger are still undecided; their checks come from the compares in Decisions to compare.
+Timing, the pace slider and the idle pause follow Flow 2.2, chosen by Robert on Dec 21, 2026 (see Decisions to compare).
 
 ## Card view, known words and meanings
 
@@ -264,6 +268,7 @@ Read-aloud is proven by checking the phrase-by-phrase run never shows the whole 
 | When “in order” is on, then sentences run first to last | Auto |
 | When “head start” is on, then the previous sentence’s icon stays while the next run starts below it | Video; You |
 | When the threshold is changed in start-screen settings, then the say mark appears or disappears to match | Auto |
+| When a read-aloud run gets no touch for 5 minutes, then the idle pause appears | Auto |
 | When you read aloud through 3 real sets, then the phrase pace leaves time to speak but doesn’t drag | You |
 
 No microphone or speech recognition is used, so there is nothing to prove there. If that changes, it gets its own checks first.
