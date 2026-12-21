@@ -63,6 +63,7 @@ If a choice later feels wrong in real use, it comes back here as a new compare r
 | What stays on screen after a read-aloud run | A small icon, a faded outline of the run, or a soft marker | Read-aloud |  |
 | Which non-performance stats to show | Candidates such as time spent with a set, sets returned to, first and latest visit | Settings and stats |  |
 | How your data gets backed up before syncing exists | Manual export button only, or export plus an occasional reminder | Data safety |  |
+| Which Spanish voice reads the audio | 3–4 voices reading the same set | Content pipeline (audio) | |
 
 The options listed are starting points. Add a row any time you hit something you aren’t sure about, and it gets a compare.
 
@@ -71,7 +72,7 @@ The options listed are starting points. Add a row any time you hit something you
 Features are built one at a time in this order, each starting only once its decisions are made and its checks are written. Step 0 is done.
 
 0. **App shell**: installable app, offline start, test setup, automatic checks and publishing. Done Dec 20, 2026.
-1. **Content pipeline**, with 2–3 real Spanish sets. Needs from Robert: the sentences for those first sets, and a pick of the Spanish voice (a listening compare).
+1. **Content pipeline**: topic queue, fresh draft, broad rewrite, concrete checks and fresh-eyes review, starting with 3 sets from starter topics. Text first; audio waits on the Spanish voice compare.
 2. **Set engine and card view**, text only. Waits on: auto-advance timing, when the idle pause appears, when a quiet staying set goes idle.
 3. **Known words, meanings and history**: marking words known, long-press meanings, and the record of what you did that the feed models will use. Waits on nothing.
 4. **Sound and listening mode**. Waits on: phone locking during listening, the iPhone silent switch.
@@ -100,20 +101,51 @@ The hello screen is a placeholder: it is replaced by the start screen when that 
 
 ## Content pipeline
 
-The pipeline is proven by feeding it a small, known test set and checking every output against what a person expects, before any real content goes in.
+Claude writes each set from a topic, rewrites it broadly, and the result must pass concrete automatic checks on the Spanish. A set that still fails after rewriting is thrown away, never patched word by word.
+
+How a set is made:
+
+1. **Topic queue.** Robert names a topic in any chat and it is added to `content/topics.md`. That is all that is asked of him.
+2. **Fresh draft.** Claude writes the set from `pipeline/prompts/draft.md`, a deliberately short prompt with almost no rules, so the writing stays natural.
+3. **Broad rewrite.** A second pass, `pipeline/prompts/rewrite.md`, rewrites the whole set freely to the house rules below.
+4. **Concrete checks.** Automatic language tools test every sentence (table below).
+5. **One more chance, then out.** A failing set gets one more broad rewrite with the failure reasons. If it fails again, it is tossed and logged with why in `content/tossed.md`.
+6. **Fresh-eyes review.** A separate Claude pass that didn't write the set reads it with `pipeline/prompts/review.md` for naturalness, sense and correct meanings. It can reject a set, but can never pass one that failed a concrete check.
+7. **Audio** is made for accepted sets once the Spanish voice is chosen.
+
+Generation runs inside Claude Code, so it costs nothing beyond the Claude plan. No AI runs inside the app itself.
+
+House rules, applied in the rewrite, not the draft:
+
+- 6–8 sentences sharing one everyday scene or topic.
+- Each sentence makes sense on its own, since sentences play in random order.
+- 4–16 words per sentence, one idea each, natural to read aloud and easy to break into spoken phrases.
+- Mostly common everyday words; neutral Spanish understood in Spain and Latin America; no brands, rare names or slang.
+- A short Spanish title and a one-sentence Spanish description.
+- For every word, its dictionary form and a short English meaning as used in that sentence.
 
 | Check (when … then …) | Proof |
 | --- | --- |
-| When a text is imported, then every sentence comes out whole, none missing, none split mid-sentence | Auto: count matches the source; You: skim the sentence list for one set |
-| When a sentence is processed, then every word links to its dictionary form, and the same word in two sets links to the same entry | Auto |
-| When phrase breaks are made, then they fall at natural spoken pauses | You: read 10 random sentences’ phrase splits and mark any that feel wrong |
-| When audio is generated, then every sentence has a file, it plays, and it says that sentence | Auto: no missing or silent files; You: listen to 10 random ones |
-| When a word’s meaning is shown, then it fits the word in that sentence | You: spot-check 20 random words |
-| When a set has a description, then it is in the target language | Auto |
-| When the pipeline runs twice on the same text, then the output is identical, so your known words never get reshuffled | Auto |
-| When content is updated, then words you already marked known stay known | Auto |
+| When a set is checked, then every word is a real, correctly spelled Spanish word | Auto: Spanish spelling dictionary |
+| When a set is checked, then articles, nouns and adjectives agree in gender and number | Auto: grammar analyzer reads each word's gender and number |
+| When a set is checked, then every sentence has a conjugated verb and reads as one sentence | Auto: grammar analyzer |
+| When a set is checked, then sentence count and lengths are within the house rules | Auto |
+| When a set is checked, then at least 90% of its words are among the 5,000 most common Spanish words | Auto: word-frequency list |
+| When a set is checked, then no sentence repeats one already in the library | Auto |
+| When a set is checked, then its title and description are Spanish | Auto: spelling dictionary |
+| When a set is checked, then every word links to a dictionary form that exists | Auto |
+| When the checks run on planted bad sentences (misspellings, wrong gender, English words, no verb, too long), then every one is caught | Auto, on every change |
+| When the checks run on the prototype's sample sets, then all of them pass | Auto, on every change |
+| When a set passes the checks, then it still reads naturally and its meanings are right | Fresh-eyes review; You: spot checks |
+| When new sets are added, then words you already marked known stay known, and released sets never change unless you ask | Auto |
+| When audio is made, then every accepted sentence has a file that plays and says that sentence | Auto; You: listen to 10 |
 
-Pass bar for spot checks: no more than 1 bad item in 20. More than that means the pipeline step is fixed and the sample is redone.
+Your spot checks, the only content work for you:
+
+- After each generation run, the report shows 3 random accepted sets and 1 tossed set with its reasons. Skim them and flag anything off. Each flag becomes a new planted bad sentence, so the checks learn from it.
+- If you flag more than 1 of the 3 accepted sets in a run, generation pauses until the checks are improved.
+
+Claude Code picks the specific tools at setup and must prove each one with the planted-bad test before trusting it.
 
 ## Set engine
 
