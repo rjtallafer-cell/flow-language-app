@@ -1,0 +1,409 @@
+{
+ "id": "es-0002",
+ "language": "es",
+ "topic": "Going to the market with family",
+ "title": "Mañana de mercado",
+ "description": "Una familia va junta al mercado del barrio a comprar comida para la semana.",
+ "sentences": [
+  {
+   "text": "Los sábados toda la familia va al mercado del barrio.",
+   "words": [
+    {
+     "word": "Los",
+     "lemma": "el",
+     "meaning": "the (on)"
+    },
+    {
+     "word": "sábados",
+     "lemma": "sábado",
+     "meaning": "Saturdays"
+    },
+    {
+     "word": "toda",
+     "lemma": "todo",
+     "meaning": "the whole"
+    },
+    {
+     "word": "la",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "familia",
+     "lemma": "familia",
+     "meaning": "family"
+    },
+    {
+     "word": "va",
+     "lemma": "ir",
+     "meaning": "goes"
+    },
+    {
+     "word": "al",
+     "lemma": "al",
+     "meaning": "to the"
+    },
+    {
+     "word": "mercado",
+     "lemma": "mercado",
+     "meaning": "market"
+    },
+    {
+     "word": "del",
+     "lemma": "del",
+     "meaning": "of the"
+    },
+    {
+     "word": "barrio",
+     "lemma": "barrio",
+     "meaning": "neighborhood"
+    }
+   ]
+  },
+  {
+   "text": "A mi padre le gusta probar el queso antes de comprar.",
+   "words": [
+    {
+     "word": "A",
+     "lemma": "a",
+     "meaning": "to"
+    },
+    {
+     "word": "mi",
+     "lemma": "mi",
+     "meaning": "my"
+    },
+    {
+     "word": "padre",
+     "lemma": "padre",
+     "meaning": "father"
+    },
+    {
+     "word": "le",
+     "lemma": "le",
+     "meaning": "to him"
+    },
+    {
+     "word": "gusta",
+     "lemma": "gustar",
+     "meaning": "it pleases (he likes)"
+    },
+    {
+     "word": "probar",
+     "lemma": "probar",
+     "meaning": "to taste"
+    },
+    {
+     "word": "el",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "queso",
+     "lemma": "queso",
+     "meaning": "cheese"
+    },
+    {
+     "word": "antes",
+     "lemma": "antes",
+     "meaning": "before"
+    },
+    {
+     "word": "de",
+     "lemma": "de",
+     "meaning": "(before) -ing"
+    },
+    {
+     "word": "comprar",
+     "lemma": "comprar",
+     "meaning": "buying"
+    }
+   ]
+  },
+  {
+   "text": "Mi hermana pequeña quiere fresas en todos los puestos.",
+   "words": [
+    {
+     "word": "Mi",
+     "lemma": "mi",
+     "meaning": "my"
+    },
+    {
+     "word": "hermana",
+     "lemma": "hermana",
+     "meaning": "sister"
+    },
+    {
+     "word": "pequeña",
+     "lemma": "pequeño",
+     "meaning": "little"
+    },
+    {
+     "word": "quiere",
+     "lemma": "querer",
+     "meaning": "wants"
+    },
+    {
+     "word": "fresas",
+     "lemma": "fresa",
+     "meaning": "strawberries"
+    },
+    {
+     "word": "en",
+     "lemma": "en",
+     "meaning": "at"
+    },
+    {
+     "word": "todos",
+     "lemma": "todo",
+     "meaning": "all"
+    },
+    {
+     "word": "los",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "puestos",
+     "lemma": "puesto",
+     "meaning": "stalls"
+    }
+   ]
+  },
+  {
+   "text": "Mi madre saluda a la mujer que vende pescado desde hace años.",
+   "words": [
+    {
+     "word": "Mi",
+     "lemma": "mi",
+     "meaning": "my"
+    },
+    {
+     "word": "madre",
+     "lemma": "madre",
+     "meaning": "mother"
+    },
+    {
+     "word": "saluda",
+     "lemma": "saludar",
+     "meaning": "greets"
+    },
+    {
+     "word": "a",
+     "lemma": "a",
+     "meaning": "(marks a person)"
+    },
+    {
+     "word": "la",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "mujer",
+     "lemma": "mujer",
+     "meaning": "woman"
+    },
+    {
+     "word": "que",
+     "lemma": "que",
+     "meaning": "who"
+    },
+    {
+     "word": "vende",
+     "lemma": "vender",
+     "meaning": "sells"
+    },
+    {
+     "word": "pescado",
+     "lemma": "pescado",
+     "meaning": "fish"
+    },
+    {
+     "word": "desde",
+     "lemma": "desde",
+     "meaning": "since"
+    },
+    {
+     "word": "hace",
+     "lemma": "hacer",
+     "meaning": "ago (for)"
+    },
+    {
+     "word": "años",
+     "lemma": "año",
+     "meaning": "years"
+    }
+   ]
+  },
+  {
+   "text": "Siempre me toca a mí llevar las bolsas más pesadas.",
+   "words": [
+    {
+     "word": "Siempre",
+     "lemma": "siempre",
+     "meaning": "always"
+    },
+    {
+     "word": "me",
+     "lemma": "me",
+     "meaning": "me"
+    },
+    {
+     "word": "toca",
+     "lemma": "tocar",
+     "meaning": "it falls to"
+    },
+    {
+     "word": "a",
+     "lemma": "a",
+     "meaning": "to"
+    },
+    {
+     "word": "mí",
+     "lemma": "mí",
+     "meaning": "me"
+    },
+    {
+     "word": "llevar",
+     "lemma": "llevar",
+     "meaning": "to carry"
+    },
+    {
+     "word": "las",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "bolsas",
+     "lemma": "bolsa",
+     "meaning": "bags"
+    },
+    {
+     "word": "más",
+     "lemma": "más",
+     "meaning": "most"
+    },
+    {
+     "word": "pesadas",
+     "lemma": "pesado",
+     "meaning": "heavy"
+    }
+   ]
+  },
+  {
+   "text": "En el mercado huele a pan recién hecho y a fruta madura.",
+   "words": [
+    {
+     "word": "En",
+     "lemma": "en",
+     "meaning": "in"
+    },
+    {
+     "word": "el",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "mercado",
+     "lemma": "mercado",
+     "meaning": "market"
+    },
+    {
+     "word": "huele",
+     "lemma": "oler",
+     "meaning": "it smells"
+    },
+    {
+     "word": "a",
+     "lemma": "a",
+     "meaning": "of"
+    },
+    {
+     "word": "pan",
+     "lemma": "pan",
+     "meaning": "bread"
+    },
+    {
+     "word": "recién",
+     "lemma": "recién",
+     "meaning": "freshly"
+    },
+    {
+     "word": "hecho",
+     "lemma": "hecho",
+     "meaning": "made"
+    },
+    {
+     "word": "y",
+     "lemma": "y",
+     "meaning": "and"
+    },
+    {
+     "word": "a",
+     "lemma": "a",
+     "meaning": "of"
+    },
+    {
+     "word": "fruta",
+     "lemma": "fruta",
+     "meaning": "fruit"
+    },
+    {
+     "word": "madura",
+     "lemma": "maduro",
+     "meaning": "ripe"
+    }
+   ]
+  },
+  {
+   "text": "Volvemos a casa con comida para toda la semana.",
+   "words": [
+    {
+     "word": "Volvemos",
+     "lemma": "volver",
+     "meaning": "we go back"
+    },
+    {
+     "word": "a",
+     "lemma": "a",
+     "meaning": "to"
+    },
+    {
+     "word": "casa",
+     "lemma": "casa",
+     "meaning": "home"
+    },
+    {
+     "word": "con",
+     "lemma": "con",
+     "meaning": "with"
+    },
+    {
+     "word": "comida",
+     "lemma": "comida",
+     "meaning": "food"
+    },
+    {
+     "word": "para",
+     "lemma": "para",
+     "meaning": "for"
+    },
+    {
+     "word": "toda",
+     "lemma": "todo",
+     "meaning": "the whole"
+    },
+    {
+     "word": "la",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "semana",
+     "lemma": "semana",
+     "meaning": "week"
+    }
+   ]
+  }
+ ]
+}

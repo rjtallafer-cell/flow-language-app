@@ -1,0 +1,1762 @@
+{
+ "_about": "The six sample sets from the Flow 2.2 prototype (docs/reference/flow-2.2.html), with dictionary forms added and meanings taken from the prototype. They have no descriptions, so the description check does not apply to them.",
+ "sets": [
+  {
+   "title": "La cafetería nueva",
+   "sentences": [
+    {
+     "text": "Esta tarde llueve y no tengo ganas de salir.",
+     "words": [
+      {
+       "word": "Esta",
+       "lemma": "este",
+       "meaning": "this"
+      },
+      {
+       "word": "tarde",
+       "lemma": "tarde",
+       "meaning": "afternoon"
+      },
+      {
+       "word": "llueve",
+       "lemma": "llover",
+       "meaning": "it's raining"
+      },
+      {
+       "word": "y",
+       "lemma": "y",
+       "meaning": "and"
+      },
+      {
+       "word": "no",
+       "lemma": "no",
+       "meaning": "not"
+      },
+      {
+       "word": "tengo",
+       "lemma": "tener",
+       "meaning": "I have"
+      },
+      {
+       "word": "ganas",
+       "lemma": "gana",
+       "meaning": "desire"
+      },
+      {
+       "word": "de",
+       "lemma": "de",
+       "meaning": "of"
+      },
+      {
+       "word": "salir",
+       "lemma": "salir",
+       "meaning": "to go out"
+      }
+     ]
+    },
+    {
+     "text": "Mi amigo Carlos me llama por teléfono.",
+     "words": [
+      {
+       "word": "Mi",
+       "lemma": "mi",
+       "meaning": "my"
+      },
+      {
+       "word": "amigo",
+       "lemma": "amigo",
+       "meaning": "friend"
+      },
+      {
+       "word": "Carlos",
+       "lemma": "Carlos",
+       "meaning": "Carlos (name)"
+      },
+      {
+       "word": "me",
+       "lemma": "me",
+       "meaning": "me"
+      },
+      {
+       "word": "llama",
+       "lemma": "llamar",
+       "meaning": "calls"
+      },
+      {
+       "word": "por",
+       "lemma": "por",
+       "meaning": "by"
+      },
+      {
+       "word": "teléfono",
+       "lemma": "teléfono",
+       "meaning": "phone"
+      }
+     ]
+    },
+    {
+     "text": "Dice que acaba de abrir una cafetería cerca de su casa.",
+     "words": [
+      {
+       "word": "Dice",
+       "lemma": "decir",
+       "meaning": "says"
+      },
+      {
+       "word": "que",
+       "lemma": "que",
+       "meaning": "that"
+      },
+      {
+       "word": "acaba",
+       "lemma": "acabar",
+       "meaning": "finishes"
+      },
+      {
+       "word": "de",
+       "lemma": "de",
+       "meaning": "of"
+      },
+      {
+       "word": "abrir",
+       "lemma": "abrir",
+       "meaning": "to open"
+      },
+      {
+       "word": "una",
+       "lemma": "un",
+       "meaning": "a"
+      },
+      {
+       "word": "cafetería",
+       "lemma": "cafetería",
+       "meaning": "café"
+      },
+      {
+       "word": "cerca",
+       "lemma": "cerca",
+       "meaning": "near"
+      },
+      {
+       "word": "de",
+       "lemma": "de",
+       "meaning": "of"
+      },
+      {
+       "word": "su",
+       "lemma": "su",
+       "meaning": "his / her"
+      },
+      {
+       "word": "casa",
+       "lemma": "casa",
+       "meaning": "house"
+      }
+     ]
+    },
+    {
+     "text": "Quiere que vaya a probar el café, porque necesita saber qué piensa la gente.",
+     "words": [
+      {
+       "word": "Quiere",
+       "lemma": "querer",
+       "meaning": "wants"
+      },
+      {
+       "word": "que",
+       "lemma": "que",
+       "meaning": "that"
+      },
+      {
+       "word": "vaya",
+       "lemma": "ir",
+       "meaning": "(that) I go"
+      },
+      {
+       "word": "a",
+       "lemma": "a",
+       "meaning": "to"
+      },
+      {
+       "word": "probar",
+       "lemma": "probar",
+       "meaning": "to try"
+      },
+      {
+       "word": "el",
+       "lemma": "el",
+       "meaning": "the"
+      },
+      {
+       "word": "café",
+       "lemma": "café",
+       "meaning": "coffee"
+      },
+      {
+       "word": "porque",
+       "lemma": "porque",
+       "meaning": "because"
+      },
+      {
+       "word": "necesita",
+       "lemma": "necesitar",
+       "meaning": "needs"
+      },
+      {
+       "word": "saber",
+       "lemma": "saber",
+       "meaning": "to know"
+      },
+      {
+       "word": "qué",
+       "lemma": "qué",
+       "meaning": "what"
+      },
+      {
+       "word": "piensa",
+       "lemma": "pensar",
+       "meaning": "thinks"
+      },
+      {
+       "word": "la",
+       "lemma": "el",
+       "meaning": "the"
+      },
+      {
+       "word": "gente",
+       "lemma": "gente",
+       "meaning": "people"
+      }
+     ]
+    },
+    {
+     "text": "Le digo que hoy no puedo, pero a lo mejor mañana.",
+     "words": [
+      {
+       "word": "Le",
+       "lemma": "le",
+       "meaning": "(to) him / her"
+      },
+      {
+       "word": "digo",
+       "lemma": "decir",
+       "meaning": "I say"
+      },
+      {
+       "word": "que",
+       "lemma": "que",
+       "meaning": "that"
+      },
+      {
+       "word": "hoy",
+       "lemma": "hoy",
+       "meaning": "today"
+      },
+      {
+       "word": "no",
+       "lemma": "no",
+       "meaning": "not"
+      },
+      {
+       "word": "puedo",
+       "lemma": "poder",
+       "meaning": "I can"
+      },
+      {
+       "word": "pero",
+       "lemma": "pero",
+       "meaning": "but"
+      },
+      {
+       "word": "a",
+       "lemma": "a",
+       "meaning": "to"
+      },
+      {
+       "word": "lo",
+       "lemma": "lo",
+       "meaning": "it / the (in \"a lo mejor\")"
+      },
+      {
+       "word": "mejor",
+       "lemma": "mejor",
+       "meaning": "best / better"
+      },
+      {
+       "word": "mañana",
+       "lemma": "mañana",
+       "meaning": "tomorrow"
+      }
+     ]
+    },
+    {
+     "text": "Después de colgar, miro por la ventana otra vez.",
+     "words": [
+      {
+       "word": "Después",
+       "lemma": "después",
+       "meaning": "after"
+      },
+      {
+       "word": "de",
+       "lemma": "de",
+       "meaning": "of"
+      },
+      {
+       "word": "colgar",
+       "lemma": "colgar",
+       "meaning": "hanging up"
+      },
+      {
+       "word": "miro",
+       "lemma": "mirar",
+       "meaning": "I look"
+      },
+      {
+       "word": "por",
+       "lemma": "por",
+       "meaning": "by"
+      },
+      {
+       "word": "la",
+       "lemma": "el",
+       "meaning": "the"
+      },
+      {
+       "word": "ventana",
+       "lemma": "ventana",
+       "meaning": "window"
+      },
+      {
+       "word": "otra",
+       "lemma": "otro",
+       "meaning": "another"
+      },
+      {
+       "word": "vez",
+       "lemma": "vez",
+       "meaning": "time"
+      }
+     ]
+    },
+    {
+     "text": "De repente sale el sol y la calle se llena de luz.",
+     "words": [
+      {
+       "word": "De",
+       "lemma": "de",
+       "meaning": "of"
+      },
+      {
+       "word": "repente",
+       "lemma": "repente",
+       "meaning": "sudden"
+      },
+      {
+       "word": "sale",
+       "lemma": "salir",
+       "meaning": "comes out"
+      },
+      {
+       "word": "el",
+       "lemma": "el",
+       "meaning": "the"
+      },
+      {
+       "word": "sol",
+       "lemma": "sol",
+       "meaning": "sun"
+      },
+      {
+       "word": "y",
+       "lemma": "y",
+       "meaning": "and"
+      },
+      {
+       "word": "la",
+       "lemma": "el",
+       "meaning": "the"
+      },
+      {
+       "word": "calle",
+       "lemma": "calle",
+       "meaning": "street"
+      },
+      {
+       "word": "se",
+       "lemma": "se",
+       "meaning": "itself"
+      },
+      {
+       "word": "llena",
+       "lemma": "llenar",
+       "meaning": "fills"
+      },
+      {
+       "word": "de",
+       "lemma": "de",
+       "meaning": "of"
+      },
+      {
+       "word": "luz",
+       "lemma": "luz",
+       "meaning": "light"
+      }
+     ]
+    },
+    {
+     "text": "Por eso me pongo la chaqueta y salgo.",
+     "words": [
+      {
+       "word": "Por",
+       "lemma": "por",
+       "meaning": "by"
+      },
+      {
+       "word": "eso",
+       "lemma": "eso",
+       "meaning": "that"
+      },
+      {
+       "word": "me",
+       "lemma": "me",
+       "meaning": "me"
+      },
+      {
+       "word": "pongo",
+       "lemma": "poner",
+       "meaning": "I put"
+      },
+      {
+       "word": "la",
+       "lemma": "el",
+       "meaning": "the"
+      },
+      {
+       "word": "chaqueta",
+       "lemma": "chaqueta",
+       "meaning": "jacket"
+      },
+      {
+       "word": "y",
+       "lemma": "y",
+       "meaning": "and"
+      },
+      {
+       "word": "salgo",
+       "lemma": "salir",
+       "meaning": "I go out / I leave"
+      }
+     ]
+    }
+   ],
+   "id": "prototype-1",
+   "language": "es"
+  },
+  {
+   "title": "Un día de lluvia",
+   "sentences": [
+    {
+     "text": "Hoy llueve mucho en la ciudad.",
+     "words": [
+      {
+       "word": "Hoy",
+       "lemma": "hoy",
+       "meaning": "today"
+      },
+      {
+       "word": "llueve",
+       "lemma": "llover",
+       "meaning": "it's raining"
+      },
+      {
+       "word": "mucho",
+       "lemma": "mucho",
+       "meaning": "a lot"
+      },
+      {
+       "word": "en",
+       "lemma": "en",
+       "meaning": "in"
+      },
+      {
+       "word": "la",
+       "lemma": "el",
+       "meaning": "the"
+      },
+      {
+       "word": "ciudad",
+       "lemma": "ciudad",
+       "meaning": "city"
+      }
+     ]
+    },
+    {
+     "text": "La gente camina rápido por la calle.",
+     "words": [
+      {
+       "word": "La",
+       "lemma": "el",
+       "meaning": "the"
+      },
+      {
+       "word": "gente",
+       "lemma": "gente",
+       "meaning": "people"
+      },
+      {
+       "word": "camina",
+       "lemma": "caminar",
+       "meaning": "walks"
+      },
+      {
+       "word": "rápido",
+       "lemma": "rápido",
+       "meaning": "fast"
+      },
+      {
+       "word": "por",
+       "lemma": "por",
+       "meaning": "by"
+      },
+      {
+       "word": "la",
+       "lemma": "el",
+       "meaning": "the"
+      },
+      {
+       "word": "calle",
+       "lemma": "calle",
+       "meaning": "street"
+      }
+     ]
+    },
+    {
+     "text": "Yo espero el autobús con mi paraguas.",
+     "words": [
+      {
+       "word": "Yo",
+       "lemma": "yo",
+       "meaning": "I"
+      },
+      {
+       "word": "espero",
+       "lemma": "esperar",
+       "meaning": "I wait for"
+      },
+      {
+       "word": "el",
+       "lemma": "el",
+       "meaning": "the"
+      },
+      {
+       "word": "autobús",
+       "lemma": "autobús",
+       "meaning": "bus"
+      },
+      {
+       "word": "con",
+       "lemma": "con",
+       "meaning": "with"
+      },
+      {
+       "word": "mi",
+       "lemma": "mi",
+       "meaning": "my"
+      },
+      {
+       "word": "paraguas",
+       "lemma": "paraguas",
+       "meaning": "umbrella"
+      }
+     ]
+    },
+    {
+     "text": "Un perro mojado se sienta a mi lado.",
+     "words": [
+      {
+       "word": "Un",
+       "lemma": "uno",
+       "meaning": "a"
+      },
+      {
+       "word": "perro",
+       "lemma": "perro",
+       "meaning": "dog"
+      },
+      {
+       "word": "mojado",
+       "lemma": "mojado",
+       "meaning": "wet"
+      },
+      {
+       "word": "se",
+       "lemma": "se",
+       "meaning": "itself"
+      },
+      {
+       "word": "sienta",
+       "lemma": "sentar",
+       "meaning": "sits"
+      },
+      {
+       "word": "a",
+       "lemma": "a",
+       "meaning": "to"
+      },
+      {
+       "word": "mi",
+       "lemma": "mi",
+       "meaning": "my"
+      },
+      {
+       "word": "lado",
+       "lemma": "lado",
+       "meaning": "side"
+      }
+     ]
+    },
+    {
+     "text": "Cuando llega el autobús, el perro sube también.",
+     "words": [
+      {
+       "word": "Cuando",
+       "lemma": "cuando",
+       "meaning": "when"
+      },
+      {
+       "word": "llega",
+       "lemma": "llegar",
+       "meaning": "arrives"
+      },
+      {
+       "word": "el",
+       "lemma": "el",
+       "meaning": "the"
+      },
+      {
+       "word": "autobús",
+       "lemma": "autobús",
+       "meaning": "bus"
+      },
+      {
+       "word": "el",
+       "lemma": "el",
+       "meaning": "the"
+      },
+      {
+       "word": "perro",
+       "lemma": "perro",
+       "meaning": "dog"
+      },
+      {
+       "word": "sube",
+       "lemma": "subir",
+       "meaning": "gets on"
+      },
+      {
+       "word": "también",
+       "lemma": "también",
+       "meaning": "too"
+      }
+     ]
+    },
+    {
+     "text": "Nadie dice nada y todos sonríen.",
+     "words": [
+      {
+       "word": "Nadie",
+       "lemma": "nadie",
+       "meaning": "nobody"
+      },
+      {
+       "word": "dice",
+       "lemma": "decir",
+       "meaning": "says"
+      },
+      {
+       "word": "nada",
+       "lemma": "nada",
+       "meaning": "nothing"
+      },
+      {
+       "word": "y",
+       "lemma": "y",
+       "meaning": "and"
+      },
+      {
+       "word": "todos",
+       "lemma": "todo",
+       "meaning": "everyone"
+      },
+      {
+       "word": "sonríen",
+       "lemma": "sonreír",
+       "meaning": "smile"
+      }
+     ]
+    }
+   ],
+   "id": "prototype-2",
+   "language": "es"
+  },
+  {
+   "title": "El mercado del domingo",
+   "sentences": [
+    {
+     "text": "Los domingos voy al mercado con mi madre.",
+     "words": [
+      {
+       "word": "Los",
+       "lemma": "el",
+       "meaning": "the"
+      },
+      {
+       "word": "domingos",
+       "lemma": "domingo",
+       "meaning": "Sundays"
+      },
+      {
+       "word": "voy",
+       "lemma": "ir",
+       "meaning": "I go"
+      },
+      {
+       "word": "al",
+       "lemma": "al",
+       "meaning": "to the"
+      },
+      {
+       "word": "mercado",
+       "lemma": "mercado",
+       "meaning": "market"
+      },
+      {
+       "word": "con",
+       "lemma": "con",
+       "meaning": "with"
+      },
+      {
+       "word": "mi",
+       "lemma": "mi",
+       "meaning": "my"
+      },
+      {
+       "word": "madre",
+       "lemma": "madre",
+       "meaning": "mother"
+      }
+     ]
+    },
+    {
+     "text": "Ella compra fruta y pan para toda la semana.",
+     "words": [
+      {
+       "word": "Ella",
+       "lemma": "ella",
+       "meaning": "she"
+      },
+      {
+       "word": "compra",
+       "lemma": "comprar",
+       "meaning": "buys"
+      },
+      {
+       "word": "fruta",
+       "lemma": "fruta",
+       "meaning": "fruit"
+      },
+      {
+       "word": "y",
+       "lemma": "y",
+       "meaning": "and"
+      },
+      {
+       "word": "pan",
+       "lemma": "pan",
+       "meaning": "bread"
+      },
+      {
+       "word": "para",
+       "lemma": "para",
+       "meaning": "for"
+      },
+      {
+       "word": "toda",
+       "lemma": "todo",
+       "meaning": "all"
+      },
+      {
+       "word": "la",
+       "lemma": "el",
+       "meaning": "the"
+      },
+      {
+       "word": "semana",
+       "lemma": "semana",
+       "meaning": "week"
+      }
+     ]
+    },
+    {
+     "text": "Yo prefiero mirar los puestos de flores.",
+     "words": [
+      {
+       "word": "Yo",
+       "lemma": "yo",
+       "meaning": "I"
+      },
+      {
+       "word": "prefiero",
+       "lemma": "preferir",
+       "meaning": "I prefer"
+      },
+      {
+       "word": "mirar",
+       "lemma": "mirar",
+       "meaning": "to look at"
+      },
+      {
+       "word": "los",
+       "lemma": "el",
+       "meaning": "the"
+      },
+      {
+       "word": "puestos",
+       "lemma": "puesto",
+       "meaning": "stalls"
+      },
+      {
+       "word": "de",
+       "lemma": "de",
+       "meaning": "of"
+      },
+      {
+       "word": "flores",
+       "lemma": "flor",
+       "meaning": "flowers"
+      }
+     ]
+    },
+    {
+     "text": "Un señor nos regala dos naranjas.",
+     "words": [
+      {
+       "word": "Un",
+       "lemma": "uno",
+       "meaning": "a"
+      },
+      {
+       "word": "señor",
+       "lemma": "señor",
+       "meaning": "man"
+      },
+      {
+       "word": "nos",
+       "lemma": "nos",
+       "meaning": "us"
+      },
+      {
+       "word": "regala",
+       "lemma": "regalar",
+       "meaning": "gives (as a gift)"
+      },
+      {
+       "word": "dos",
+       "lemma": "dos",
+       "meaning": "two"
+      },
+      {
+       "word": "naranjas",
+       "lemma": "naranja",
+       "meaning": "oranges"
+      }
+     ]
+    },
+    {
+     "text": "Mi madre le da las gracias y sigue caminando.",
+     "words": [
+      {
+       "word": "Mi",
+       "lemma": "mi",
+       "meaning": "my"
+      },
+      {
+       "word": "madre",
+       "lemma": "madre",
+       "meaning": "mother"
+      },
+      {
+       "word": "le",
+       "lemma": "le",
+       "meaning": "(to) him / her"
+      },
+      {
+       "word": "da",
+       "lemma": "dar",
+       "meaning": "gives"
+      },
+      {
+       "word": "las",
+       "lemma": "el",
+       "meaning": "the"
+      },
+      {
+       "word": "gracias",
+       "lemma": "gracias",
+       "meaning": "thanks"
+      },
+      {
+       "word": "y",
+       "lemma": "y",
+       "meaning": "and"
+      },
+      {
+       "word": "sigue",
+       "lemma": "seguir",
+       "meaning": "keeps on"
+      },
+      {
+       "word": "caminando",
+       "lemma": "caminar",
+       "meaning": "walking"
+      }
+     ]
+    },
+    {
+     "text": "Al final siempre compramos más de lo que necesitamos.",
+     "words": [
+      {
+       "word": "Al",
+       "lemma": "al",
+       "meaning": "to the"
+      },
+      {
+       "word": "final",
+       "lemma": "final",
+       "meaning": "end"
+      },
+      {
+       "word": "siempre",
+       "lemma": "siempre",
+       "meaning": "always"
+      },
+      {
+       "word": "compramos",
+       "lemma": "comprar",
+       "meaning": "we buy"
+      },
+      {
+       "word": "más",
+       "lemma": "más",
+       "meaning": "more"
+      },
+      {
+       "word": "de",
+       "lemma": "de",
+       "meaning": "of"
+      },
+      {
+       "word": "lo",
+       "lemma": "lo",
+       "meaning": "it / the (in \"a lo mejor\")"
+      },
+      {
+       "word": "que",
+       "lemma": "que",
+       "meaning": "that"
+      },
+      {
+       "word": "necesitamos",
+       "lemma": "necesitar",
+       "meaning": "we need"
+      }
+     ]
+    }
+   ],
+   "id": "prototype-3",
+   "language": "es"
+  },
+  {
+   "title": "Noche de partido",
+   "sentences": [
+    {
+     "text": "Esta noche hay un partido importante.",
+     "words": [
+      {
+       "word": "Esta",
+       "lemma": "este",
+       "meaning": "this"
+      },
+      {
+       "word": "noche",
+       "lemma": "noche",
+       "meaning": "night"
+      },
+      {
+       "word": "hay",
+       "lemma": "haber",
+       "meaning": "there is"
+      },
+      {
+       "word": "un",
+       "lemma": "uno",
+       "meaning": "a"
+      },
+      {
+       "word": "partido",
+       "lemma": "partido",
+       "meaning": "match"
+      },
+      {
+       "word": "importante",
+       "lemma": "importante",
+       "meaning": "important"
+      }
+     ]
+    },
+    {
+     "text": "Mis amigos vienen a mi casa para verlo.",
+     "words": [
+      {
+       "word": "Mis",
+       "lemma": "mi",
+       "meaning": "my"
+      },
+      {
+       "word": "amigos",
+       "lemma": "amigo",
+       "meaning": "friends"
+      },
+      {
+       "word": "vienen",
+       "lemma": "venir",
+       "meaning": "come"
+      },
+      {
+       "word": "a",
+       "lemma": "a",
+       "meaning": "to"
+      },
+      {
+       "word": "mi",
+       "lemma": "mi",
+       "meaning": "my"
+      },
+      {
+       "word": "casa",
+       "lemma": "casa",
+       "meaning": "house"
+      },
+      {
+       "word": "para",
+       "lemma": "para",
+       "meaning": "for"
+      },
+      {
+       "word": "verlo",
+       "lemma": "ver",
+       "meaning": "to watch it"
+      }
+     ]
+    },
+    {
+     "text": "Preparamos comida y abrimos unas bebidas.",
+     "words": [
+      {
+       "word": "Preparamos",
+       "lemma": "preparar",
+       "meaning": "we prepare"
+      },
+      {
+       "word": "comida",
+       "lemma": "comida",
+       "meaning": "food"
+      },
+      {
+       "word": "y",
+       "lemma": "y",
+       "meaning": "and"
+      },
+      {
+       "word": "abrimos",
+       "lemma": "abrir",
+       "meaning": "we open"
+      },
+      {
+       "word": "unas",
+       "lemma": "un",
+       "meaning": "some"
+      },
+      {
+       "word": "bebidas",
+       "lemma": "bebida",
+       "meaning": "drinks"
+      }
+     ]
+    },
+    {
+     "text": "En el primer tiempo nadie marca un gol.",
+     "words": [
+      {
+       "word": "En",
+       "lemma": "en",
+       "meaning": "in"
+      },
+      {
+       "word": "el",
+       "lemma": "el",
+       "meaning": "the"
+      },
+      {
+       "word": "primer",
+       "lemma": "primero",
+       "meaning": "first"
+      },
+      {
+       "word": "tiempo",
+       "lemma": "tiempo",
+       "meaning": "half / time"
+      },
+      {
+       "word": "nadie",
+       "lemma": "nadie",
+       "meaning": "nobody"
+      },
+      {
+       "word": "marca",
+       "lemma": "marcar",
+       "meaning": "scores"
+      },
+      {
+       "word": "un",
+       "lemma": "uno",
+       "meaning": "a"
+      },
+      {
+       "word": "gol",
+       "lemma": "gol",
+       "meaning": "goal"
+      }
+     ]
+    },
+    {
+     "text": "De repente, nuestro equipo marca y todos gritan.",
+     "words": [
+      {
+       "word": "De",
+       "lemma": "de",
+       "meaning": "of"
+      },
+      {
+       "word": "repente",
+       "lemma": "repente",
+       "meaning": "sudden"
+      },
+      {
+       "word": "nuestro",
+       "lemma": "nuestro",
+       "meaning": "our"
+      },
+      {
+       "word": "equipo",
+       "lemma": "equipo",
+       "meaning": "team"
+      },
+      {
+       "word": "marca",
+       "lemma": "marcar",
+       "meaning": "scores"
+      },
+      {
+       "word": "y",
+       "lemma": "y",
+       "meaning": "and"
+      },
+      {
+       "word": "todos",
+       "lemma": "todo",
+       "meaning": "everyone"
+      },
+      {
+       "word": "gritan",
+       "lemma": "gritar",
+       "meaning": "shout"
+      }
+     ]
+    },
+    {
+     "text": "Los vecinos golpean la pared, pero no nos importa.",
+     "words": [
+      {
+       "word": "Los",
+       "lemma": "el",
+       "meaning": "the"
+      },
+      {
+       "word": "vecinos",
+       "lemma": "vecino",
+       "meaning": "neighbours"
+      },
+      {
+       "word": "golpean",
+       "lemma": "golpear",
+       "meaning": "bang on"
+      },
+      {
+       "word": "la",
+       "lemma": "el",
+       "meaning": "the"
+      },
+      {
+       "word": "pared",
+       "lemma": "pared",
+       "meaning": "wall"
+      },
+      {
+       "word": "pero",
+       "lemma": "pero",
+       "meaning": "but"
+      },
+      {
+       "word": "no",
+       "lemma": "no",
+       "meaning": "not"
+      },
+      {
+       "word": "nos",
+       "lemma": "nos",
+       "meaning": "us"
+      },
+      {
+       "word": "importa",
+       "lemma": "importar",
+       "meaning": "matters"
+      }
+     ]
+    }
+   ],
+   "id": "prototype-4",
+   "language": "es"
+  },
+  {
+   "title": "La sopa de la abuela",
+   "sentences": [
+    {
+     "text": "Mi abuela cocina mejor que nadie.",
+     "words": [
+      {
+       "word": "Mi",
+       "lemma": "mi",
+       "meaning": "my"
+      },
+      {
+       "word": "abuela",
+       "lemma": "abuela",
+       "meaning": "grandmother"
+      },
+      {
+       "word": "cocina",
+       "lemma": "cocinar",
+       "meaning": "cooks"
+      },
+      {
+       "word": "mejor",
+       "lemma": "mejor",
+       "meaning": "best / better"
+      },
+      {
+       "word": "que",
+       "lemma": "que",
+       "meaning": "that"
+      },
+      {
+       "word": "nadie",
+       "lemma": "nadie",
+       "meaning": "nobody"
+      }
+     ]
+    },
+    {
+     "text": "Cada sábado hacemos una sopa juntos.",
+     "words": [
+      {
+       "word": "Cada",
+       "lemma": "cada",
+       "meaning": "each"
+      },
+      {
+       "word": "sábado",
+       "lemma": "sábado",
+       "meaning": "Saturday"
+      },
+      {
+       "word": "hacemos",
+       "lemma": "hacer",
+       "meaning": "we make"
+      },
+      {
+       "word": "una",
+       "lemma": "un",
+       "meaning": "a"
+      },
+      {
+       "word": "sopa",
+       "lemma": "sopa",
+       "meaning": "soup"
+      },
+      {
+       "word": "juntos",
+       "lemma": "junto",
+       "meaning": "together"
+      }
+     ]
+    },
+    {
+     "text": "Ella me dice qué verduras tengo que cortar.",
+     "words": [
+      {
+       "word": "Ella",
+       "lemma": "ella",
+       "meaning": "she"
+      },
+      {
+       "word": "me",
+       "lemma": "me",
+       "meaning": "me"
+      },
+      {
+       "word": "dice",
+       "lemma": "decir",
+       "meaning": "says"
+      },
+      {
+       "word": "qué",
+       "lemma": "qué",
+       "meaning": "what"
+      },
+      {
+       "word": "verduras",
+       "lemma": "verdura",
+       "meaning": "vegetables"
+      },
+      {
+       "word": "tengo",
+       "lemma": "tener",
+       "meaning": "I have"
+      },
+      {
+       "word": "que",
+       "lemma": "que",
+       "meaning": "that"
+      },
+      {
+       "word": "cortar",
+       "lemma": "cortar",
+       "meaning": "to cut"
+      }
+     ]
+    },
+    {
+     "text": "Nunca usa recetas, todo está en su cabeza.",
+     "words": [
+      {
+       "word": "Nunca",
+       "lemma": "nunca",
+       "meaning": "never"
+      },
+      {
+       "word": "usa",
+       "lemma": "usar",
+       "meaning": "uses"
+      },
+      {
+       "word": "recetas",
+       "lemma": "receta",
+       "meaning": "recipes"
+      },
+      {
+       "word": "todo",
+       "lemma": "todo",
+       "meaning": "everything"
+      },
+      {
+       "word": "está",
+       "lemma": "estar",
+       "meaning": "is"
+      },
+      {
+       "word": "en",
+       "lemma": "en",
+       "meaning": "in"
+      },
+      {
+       "word": "su",
+       "lemma": "su",
+       "meaning": "his / her"
+      },
+      {
+       "word": "cabeza",
+       "lemma": "cabeza",
+       "meaning": "head"
+      }
+     ]
+    },
+    {
+     "text": "La casa huele a ajo y a cebolla.",
+     "words": [
+      {
+       "word": "La",
+       "lemma": "el",
+       "meaning": "the"
+      },
+      {
+       "word": "casa",
+       "lemma": "casa",
+       "meaning": "house"
+      },
+      {
+       "word": "huele",
+       "lemma": "oler",
+       "meaning": "smells"
+      },
+      {
+       "word": "a",
+       "lemma": "a",
+       "meaning": "to"
+      },
+      {
+       "word": "ajo",
+       "lemma": "ajo",
+       "meaning": "garlic"
+      },
+      {
+       "word": "y",
+       "lemma": "y",
+       "meaning": "and"
+      },
+      {
+       "word": "a",
+       "lemma": "a",
+       "meaning": "to"
+      },
+      {
+       "word": "cebolla",
+       "lemma": "cebolla",
+       "meaning": "onion"
+      }
+     ]
+    },
+    {
+     "text": "Después comemos despacio y hablamos de la familia.",
+     "words": [
+      {
+       "word": "Después",
+       "lemma": "después",
+       "meaning": "after"
+      },
+      {
+       "word": "comemos",
+       "lemma": "comer",
+       "meaning": "we eat"
+      },
+      {
+       "word": "despacio",
+       "lemma": "despacio",
+       "meaning": "slowly"
+      },
+      {
+       "word": "y",
+       "lemma": "y",
+       "meaning": "and"
+      },
+      {
+       "word": "hablamos",
+       "lemma": "hablar",
+       "meaning": "we talk"
+      },
+      {
+       "word": "de",
+       "lemma": "de",
+       "meaning": "of"
+      },
+      {
+       "word": "la",
+       "lemma": "el",
+       "meaning": "the"
+      },
+      {
+       "word": "familia",
+       "lemma": "familia",
+       "meaning": "family"
+      }
+     ]
+    }
+   ],
+   "id": "prototype-5",
+   "language": "es"
+  },
+  {
+   "title": "En el tren",
+   "sentences": [
+    {
+     "text": "Mañana salgo de viaje en tren.",
+     "words": [
+      {
+       "word": "Mañana",
+       "lemma": "mañana",
+       "meaning": "tomorrow"
+      },
+      {
+       "word": "salgo",
+       "lemma": "salir",
+       "meaning": "I go out / I leave"
+      },
+      {
+       "word": "de",
+       "lemma": "de",
+       "meaning": "of"
+      },
+      {
+       "word": "viaje",
+       "lemma": "viaje",
+       "meaning": "trip"
+      },
+      {
+       "word": "en",
+       "lemma": "en",
+       "meaning": "in"
+      },
+      {
+       "word": "tren",
+       "lemma": "tren",
+       "meaning": "train"
+      }
+     ]
+    },
+    {
+     "text": "Tengo que levantarme muy temprano.",
+     "words": [
+      {
+       "word": "Tengo",
+       "lemma": "tener",
+       "meaning": "I have"
+      },
+      {
+       "word": "que",
+       "lemma": "que",
+       "meaning": "that"
+      },
+      {
+       "word": "levantarme",
+       "lemma": "levantar",
+       "meaning": "to get up"
+      },
+      {
+       "word": "muy",
+       "lemma": "muy",
+       "meaning": "very"
+      },
+      {
+       "word": "temprano",
+       "lemma": "temprano",
+       "meaning": "early"
+      }
+     ]
+    },
+    {
+     "text": "Me gusta mirar por la ventana mientras el tren avanza.",
+     "words": [
+      {
+       "word": "Me",
+       "lemma": "me",
+       "meaning": "me"
+      },
+      {
+       "word": "gusta",
+       "lemma": "gustar",
+       "meaning": "pleases"
+      },
+      {
+       "word": "mirar",
+       "lemma": "mirar",
+       "meaning": "to look at"
+      },
+      {
+       "word": "por",
+       "lemma": "por",
+       "meaning": "by"
+      },
+      {
+       "word": "la",
+       "lemma": "el",
+       "meaning": "the"
+      },
+      {
+       "word": "ventana",
+       "lemma": "ventana",
+       "meaning": "window"
+      },
+      {
+       "word": "mientras",
+       "lemma": "mientras",
+       "meaning": "while"
+      },
+      {
+       "word": "el",
+       "lemma": "el",
+       "meaning": "the"
+      },
+      {
+       "word": "tren",
+       "lemma": "tren",
+       "meaning": "train"
+      },
+      {
+       "word": "avanza",
+       "lemma": "avanzar",
+       "meaning": "moves along"
+      }
+     ]
+    },
+    {
+     "text": "Veo campos, pueblos pequeños y montañas.",
+     "words": [
+      {
+       "word": "Veo",
+       "lemma": "ver",
+       "meaning": "I see"
+      },
+      {
+       "word": "campos",
+       "lemma": "campo",
+       "meaning": "fields"
+      },
+      {
+       "word": "pueblos",
+       "lemma": "pueblo",
+       "meaning": "towns"
+      },
+      {
+       "word": "pequeños",
+       "lemma": "pequeño",
+       "meaning": "small"
+      },
+      {
+       "word": "y",
+       "lemma": "y",
+       "meaning": "and"
+      },
+      {
+       "word": "montañas",
+       "lemma": "montaña",
+       "meaning": "mountains"
+      }
+     ]
+    },
+    {
+     "text": "Una mujer a mi lado lee un libro sobre el mar.",
+     "words": [
+      {
+       "word": "Una",
+       "lemma": "un",
+       "meaning": "a"
+      },
+      {
+       "word": "mujer",
+       "lemma": "mujer",
+       "meaning": "woman"
+      },
+      {
+       "word": "a",
+       "lemma": "a",
+       "meaning": "to"
+      },
+      {
+       "word": "mi",
+       "lemma": "mi",
+       "meaning": "my"
+      },
+      {
+       "word": "lado",
+       "lemma": "lado",
+       "meaning": "side"
+      },
+      {
+       "word": "lee",
+       "lemma": "leer",
+       "meaning": "reads"
+      },
+      {
+       "word": "un",
+       "lemma": "uno",
+       "meaning": "a"
+      },
+      {
+       "word": "libro",
+       "lemma": "libro",
+       "meaning": "book"
+      },
+      {
+       "word": "sobre",
+       "lemma": "sobre",
+       "meaning": "about"
+      },
+      {
+       "word": "el",
+       "lemma": "el",
+       "meaning": "the"
+      },
+      {
+       "word": "mar",
+       "lemma": "mar",
+       "meaning": "sea"
+      }
+     ]
+    },
+    {
+     "text": "Cuando llegamos, el sol ya está alto.",
+     "words": [
+      {
+       "word": "Cuando",
+       "lemma": "cuando",
+       "meaning": "when"
+      },
+      {
+       "word": "llegamos",
+       "lemma": "llegar",
+       "meaning": "we arrive"
+      },
+      {
+       "word": "el",
+       "lemma": "el",
+       "meaning": "the"
+      },
+      {
+       "word": "sol",
+       "lemma": "sol",
+       "meaning": "sun"
+      },
+      {
+       "word": "ya",
+       "lemma": "ya",
+       "meaning": "already"
+      },
+      {
+       "word": "está",
+       "lemma": "estar",
+       "meaning": "is"
+      },
+      {
+       "word": "alto",
+       "lemma": "alto",
+       "meaning": "high"
+      }
+     ]
+    }
+   ],
+   "id": "prototype-6",
+   "language": "es"
+  }
+ ]
+}

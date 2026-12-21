@@ -72,7 +72,7 @@ The options listed are starting points. Add a row any time you hit something you
 Features are built one at a time in this order, each starting only once its decisions are made and its checks are written. Step 0 is done.
 
 0. **App shell**: installable app, offline start, test setup, automatic checks and publishing. Done Dec 20, 2026.
-1. **Content pipeline**: topic queue, fresh draft, broad rewrite, concrete checks and fresh-eyes review, starting with 3 sets from starter topics. Text first; audio waits on the Spanish voice compare.
+1. **Content pipeline**: topic queue, fresh draft, broad rewrite, concrete checks and fresh-eyes review, starting with 3 sets from starter topics. Text first; audio waits on the Spanish voice compare. Text part done Dec 21, 2026 (3 sets accepted, 2 tossed); audio still waits on the voice compare.
 2. **Set engine and card view**, text only. Waits on: auto-advance timing, when the idle pause appears, when a quiet staying set goes idle.
 3. **Known words, meanings and history**: marking words known, long-press meanings, and the record of what you did that the feed models will use. Waits on nothing.
 4. **Sound and listening mode**. Waits on: phone locking during listening, the iPhone silent switch.
@@ -123,6 +123,7 @@ House rules, applied in the rewrite, not the draft:
 - Mostly common everyday words; neutral Spanish understood in Spain and Latin America; no brands, rare names or slang.
 - A short Spanish title and a one-sentence Spanish description.
 - For every word, its dictionary form and a short English meaning as used in that sentence.
+- A verb's dictionary form is always the plain infinitive, also with an attached or separate pronoun ("me siento" and "sentarse" both count as "sentar"), so a known verb is tracked once. Articles are "el"/"un"; pronouns and "al"/"del" are their own dictionary form. Added Dec 21, 2026 after a review found sets mixing the two; the dictionary-form check enforces it.
 
 | Check (when … then …) | Proof |
 | --- | --- |
@@ -146,6 +147,14 @@ Your spot checks, the only content work for you:
 - If you flag more than 1 of the 3 accepted sets in a run, generation pauses until the checks are improved.
 
 Claude Code picks the specific tools at setup and must prove each one with the planted-bad test before trusting it.
+
+Tools chosen (Dec 21, 2026), each proven by the planted-bad test:
+
+- Spelling: the Hunspell Spanish dictionary from LibreOffice.
+- Grammar (gender, number, verbs, sentence boundaries): the spaCy Spanish model (medium size).
+- Common words: the 5,000 most common Spanish dictionary forms, built once from the wordfreq word counts (subtitles, Wikipedia, books, web) and saved in the repository.
+
+Known weakness: the grammar analyzer sometimes reads a word describing a person or an action as describing the noun beside it ("Volvemos a casa cansados", "corta la cebolla muy rápido"), or a verb as an adjective ("pica"). These are false alarms: they can toss a good set, never pass a bad one. In the first run they tossed one set and cost two rewrites.
 
 ## Set engine
 

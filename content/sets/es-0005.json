@@ -1,0 +1,394 @@
+{
+ "id": "es-0005",
+ "language": "es",
+ "topic": "Packing for a trip",
+ "title": "Antes del viaje",
+ "description": "La noche antes de un viaje, una persona intenta preparar su maleta.",
+ "sentences": [
+  {
+   "text": "Mañana salgo de viaje y todavía no tengo la maleta lista.",
+   "words": [
+    {
+     "word": "Mañana",
+     "lemma": "mañana",
+     "meaning": "tomorrow"
+    },
+    {
+     "word": "salgo",
+     "lemma": "salir",
+     "meaning": "I leave"
+    },
+    {
+     "word": "de",
+     "lemma": "de",
+     "meaning": "on"
+    },
+    {
+     "word": "viaje",
+     "lemma": "viaje",
+     "meaning": "a trip"
+    },
+    {
+     "word": "y",
+     "lemma": "y",
+     "meaning": "and"
+    },
+    {
+     "word": "todavía",
+     "lemma": "todavía",
+     "meaning": "still"
+    },
+    {
+     "word": "no",
+     "lemma": "no",
+     "meaning": "not"
+    },
+    {
+     "word": "tengo",
+     "lemma": "tener",
+     "meaning": "I have"
+    },
+    {
+     "word": "la",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "maleta",
+     "lemma": "maleta",
+     "meaning": "suitcase"
+    },
+    {
+     "word": "lista",
+     "lemma": "listo",
+     "meaning": "ready"
+    }
+   ]
+  },
+  {
+   "text": "Pongo toda la ropa encima de la cama para elegir.",
+   "words": [
+    {
+     "word": "Pongo",
+     "lemma": "poner",
+     "meaning": "I put"
+    },
+    {
+     "word": "toda",
+     "lemma": "todo",
+     "meaning": "all"
+    },
+    {
+     "word": "la",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "ropa",
+     "lemma": "ropa",
+     "meaning": "clothes"
+    },
+    {
+     "word": "encima",
+     "lemma": "encima",
+     "meaning": "on top"
+    },
+    {
+     "word": "de",
+     "lemma": "de",
+     "meaning": "of"
+    },
+    {
+     "word": "la",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "cama",
+     "lemma": "cama",
+     "meaning": "bed"
+    },
+    {
+     "word": "para",
+     "lemma": "para",
+     "meaning": "to"
+    },
+    {
+     "word": "elegir",
+     "lemma": "elegir",
+     "meaning": "choose"
+    }
+   ]
+  },
+  {
+   "text": "Siempre llevo más camisetas de las que necesito.",
+   "words": [
+    {
+     "word": "Siempre",
+     "lemma": "siempre",
+     "meaning": "always"
+    },
+    {
+     "word": "llevo",
+     "lemma": "llevar",
+     "meaning": "I take"
+    },
+    {
+     "word": "más",
+     "lemma": "más",
+     "meaning": "more"
+    },
+    {
+     "word": "camisetas",
+     "lemma": "camiseta",
+     "meaning": "T-shirts"
+    },
+    {
+     "word": "de",
+     "lemma": "de",
+     "meaning": "than"
+    },
+    {
+     "word": "las",
+     "lemma": "el",
+     "meaning": "the ones"
+    },
+    {
+     "word": "que",
+     "lemma": "que",
+     "meaning": "that"
+    },
+    {
+     "word": "necesito",
+     "lemma": "necesitar",
+     "meaning": "I need"
+    }
+   ]
+  },
+  {
+   "text": "Mi hermana me llama para preguntar si tengo el pasaporte.",
+   "words": [
+    {
+     "word": "Mi",
+     "lemma": "mi",
+     "meaning": "my"
+    },
+    {
+     "word": "hermana",
+     "lemma": "hermana",
+     "meaning": "sister"
+    },
+    {
+     "word": "me",
+     "lemma": "me",
+     "meaning": "me"
+    },
+    {
+     "word": "llama",
+     "lemma": "llamar",
+     "meaning": "calls"
+    },
+    {
+     "word": "para",
+     "lemma": "para",
+     "meaning": "to"
+    },
+    {
+     "word": "preguntar",
+     "lemma": "preguntar",
+     "meaning": "ask"
+    },
+    {
+     "word": "si",
+     "lemma": "si",
+     "meaning": "if"
+    },
+    {
+     "word": "tengo",
+     "lemma": "tener",
+     "meaning": "I have"
+    },
+    {
+     "word": "el",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "pasaporte",
+     "lemma": "pasaporte",
+     "meaning": "passport"
+    }
+   ]
+  },
+  {
+   "text": "Meto los zapatos en una bolsa para no ensuciar la ropa.",
+   "words": [
+    {
+     "word": "Meto",
+     "lemma": "meter",
+     "meaning": "I put"
+    },
+    {
+     "word": "los",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "zapatos",
+     "lemma": "zapato",
+     "meaning": "shoes"
+    },
+    {
+     "word": "en",
+     "lemma": "en",
+     "meaning": "in"
+    },
+    {
+     "word": "una",
+     "lemma": "un",
+     "meaning": "a"
+    },
+    {
+     "word": "bolsa",
+     "lemma": "bolsa",
+     "meaning": "bag"
+    },
+    {
+     "word": "para",
+     "lemma": "para",
+     "meaning": "so as"
+    },
+    {
+     "word": "no",
+     "lemma": "no",
+     "meaning": "not"
+    },
+    {
+     "word": "ensuciar",
+     "lemma": "ensuciar",
+     "meaning": "to dirty"
+    },
+    {
+     "word": "la",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "ropa",
+     "lemma": "ropa",
+     "meaning": "clothes"
+    }
+   ]
+  },
+  {
+   "text": "La maleta está tan llena que no puedo cerrarla.",
+   "words": [
+    {
+     "word": "La",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "maleta",
+     "lemma": "maleta",
+     "meaning": "suitcase"
+    },
+    {
+     "word": "está",
+     "lemma": "estar",
+     "meaning": "is"
+    },
+    {
+     "word": "tan",
+     "lemma": "tan",
+     "meaning": "so"
+    },
+    {
+     "word": "llena",
+     "lemma": "lleno",
+     "meaning": "full"
+    },
+    {
+     "word": "que",
+     "lemma": "que",
+     "meaning": "that"
+    },
+    {
+     "word": "no",
+     "lemma": "no",
+     "meaning": "not"
+    },
+    {
+     "word": "puedo",
+     "lemma": "poder",
+     "meaning": "I can"
+    },
+    {
+     "word": "cerrarla",
+     "lemma": "cerrar",
+     "meaning": "close it"
+    }
+   ]
+  },
+  {
+   "text": "Al final saco la mitad de las cosas y todo cabe.",
+   "words": [
+    {
+     "word": "Al",
+     "lemma": "al",
+     "meaning": "in the"
+    },
+    {
+     "word": "final",
+     "lemma": "final",
+     "meaning": "end"
+    },
+    {
+     "word": "saco",
+     "lemma": "sacar",
+     "meaning": "I take out"
+    },
+    {
+     "word": "la",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "mitad",
+     "lemma": "mitad",
+     "meaning": "half"
+    },
+    {
+     "word": "de",
+     "lemma": "de",
+     "meaning": "of"
+    },
+    {
+     "word": "las",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "cosas",
+     "lemma": "cosa",
+     "meaning": "things"
+    },
+    {
+     "word": "y",
+     "lemma": "y",
+     "meaning": "and"
+    },
+    {
+     "word": "todo",
+     "lemma": "todo",
+     "meaning": "everything"
+    },
+    {
+     "word": "cabe",
+     "lemma": "caber",
+     "meaning": "fits"
+    }
+   ]
+  }
+ ]
+}

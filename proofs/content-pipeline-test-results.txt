@@ -1,0 +1,19 @@
+==== Results ====
+PASS (Auto): When the app is added to a home screen, then it is named Flow and opens full-screen with its own icon
+PASS (Auto): When a set is checked, then every word is a real, correctly spelled Spanish word
+PASS (Auto): When a set is checked, then articles, nouns and adjectives agree in gender and number
+PASS (Auto): When a set is checked, then every sentence has a conjugated verb and reads as one sentence
+PASS (Auto): When a set is checked, then sentence count and lengths are within the house rules
+PASS (Auto): When a set is checked, then at least 90% of its words are among the 5,000 most common Spanish words
+PASS (Auto): When a set is checked, then no sentence repeats one already in the library
+PASS (Auto): When a set is checked, then its title and description are Spanish
+PASS (Auto): When a set is checked, then every word links to a dictionary form that exists
+PASS (Auto): When the checks run on planted bad sentences (misspellings, wrong gender, English words, no verb, too long), then every one is caught
+PASS (Auto): When the checks run on the prototype's sample sets, then all of them pass
+PASS (Auto): When new sets are added, then words you already marked known stay known, and released sets never change unless you ask
+PASS (Auto): When you open the app, then the hello screen says Flow
+PASS (Auto): When you open the app, then the phone is offered everything it needs to install it and run it offline
+PASS (Auto): When the app has been opened once and the network goes off, then it still opens and says Flow
+PASS (Video): When you open the app on a phone-size screen, then Flow shows in the middle, with nothing cut off
+
+16 of 16 passed
