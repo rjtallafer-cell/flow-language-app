@@ -66,6 +66,20 @@ If a choice later feels wrong in real use, it comes back here as a new compare r
 
 The options listed are starting points. Add a row any time you hit something you aren’t sure about, and it gets a compare.
 
+## App shell
+
+The empty app the features are built into. These checks prove it installs, opens and works offline, and give one working example of each kind of proof.
+
+| Check (when … then …) | Proof |
+| --- | --- |
+| When the app is added to a home screen, then it is named Flow and opens full-screen with its own icon | Auto (logic); You: add it to your home screen and open it |
+| When you open the app, then the hello screen says Flow | Auto |
+| When you open the app, then the phone is offered everything it needs to install it and run it offline | Auto |
+| When the app has been opened once and the network goes off, then it still opens and says Flow | Auto; You: airplane mode |
+| When you open the app on a phone-size screen, then Flow shows in the middle, with nothing cut off | Video |
+
+The hello screen is a placeholder: it is replaced by the start screen when that feature is built.
+
 ## Content pipeline
 
 The pipeline is proven by feeding it a small, known test set and checking every output against what a person expects, before any real content goes in.
