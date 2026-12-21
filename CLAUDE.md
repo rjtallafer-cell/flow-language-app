@@ -38,6 +38,17 @@ Rules:
 5. **Your checks**: only the "You" items Robert should try on his phone for this change, plus anything that failed before.
 6. **Link**: where to open the latest version.
 
+## Progress issue (update at the end of every build)
+
+GitHub issue #2, titled "Progress", is Robert's one place to see where the app stands. After every build report, edit that issue's description (GitHub REST API: `PATCH /repos/rjtallafer-cell/flow-language-app/issues/2` with a new `body`). Keep its four sections, in plain words:
+
+1. **Your checks to do**: add this build's "You" checks as unticked boxes under a heading with the build name and date. Never untick or remove boxes Robert ticked; remove a build's group only when all its boxes are ticked and he has said it's done.
+2. **Decisions waiting on a compare**: mirror the plan's "Decisions to compare" table. Tick an item once its choice is recorded in the plan.
+3. **Feature status**: one row per feature in the plan: Not started, Blocked (and by which decisions), Building, Waiting on your phone checks, or Done.
+4. **Recent builds**: add a row (date, build, "X of Y passed", review pass done or not, link to the PR). Keep the newest 10.
+
+Read the issue first and keep everything Robert changed. If editing the issue fails, say so in the build report and include the updated text so he can paste it.
+
 ## Technical choices (already decided)
 
 - An installable web app (PWA), phone first. Touch gestures are a core part of the design.
