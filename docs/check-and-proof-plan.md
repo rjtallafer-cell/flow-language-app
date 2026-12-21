@@ -80,7 +80,7 @@ Features are built one at a time in this order, each starting only once its deci
 3. **Known words, meanings and history**: marking words known, long-press meanings, and the record of what you did that the feed models will use. Waits on nothing.
 4. **Sound and listening mode**. Waits on: phone locking during listening, the iPhone silent switch.
 5. **Feed and start screen**. Waits on nothing.
-6. **Feed models**. Waits on: which models and their promises, how the feed handles few sets.
+6. **Feed models**. Waits on: which models and their promises, how the feed handles few sets, the returning-set share, how a skipped set recovers, what counts as good footing.
 7. **Read-aloud**. Waits on: the say mark's default percent, phrase pace, what stays on screen after a run.
 8. **Settings, stats, offline, data safety and a short tutorial**. Waits on: which non-performance stats, how backup works. The export backup must be in the first release Robert relies on.
 
