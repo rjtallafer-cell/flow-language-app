@@ -58,6 +58,9 @@ If a choice later feels wrong in real use, it comes back here as a new compare r
 | iPhone silent switch on while listening | Play anyway, or show a small notice | Sound and listening mode |  |
 | Which feed models exist, and each one’s one-line promise (described by the objective it serves) | Candidates: Nearby (default; building your core), Wander (widening out), Revisit (practicing what you’ve taken in, e.g. read-aloud), Random (no steering), each shown running on a simulated history | Feed models |  |
 | How the feed handles having only a few sets | Repeat with a minimum gap before any set comes back, repeat freely, or show a gentle “that’s all for now” | Feed models |  |
+| How large a share of the feed returning sets may take | At most 1 in 5, 1 in 4 or 1 in 3 of the sets shown, each shown running on a simulated history | Feed models |  |
+| How long a quickly skipped set stays less likely, and how it recovers | For a day, for three days, or until a number of other sets have been shown; recovering all at once or gradually | Feed models |  |
+| What counts as good footing in a set | A share of its words marked known (for example 60%, 70% or 80%), or that share plus having stayed with the set before, tried on real sets | Feed models; Feed and start screen |  |
 | Default known-percent for the say mark | 70%, 80% or 90% known, tried on real sets | Card view; Read-aloud |  |
 | Read-aloud phrase pace | Fixed time per phrase, scaled by phrase length, or next phrase on tap | Read-aloud |  |
 | What stays on screen after a read-aloud run | A small icon, a faded outline of the run, or a soft marker | Read-aloud |  |
