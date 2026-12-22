@@ -1,7 +1,7 @@
 // The set engine: which set and sentence are showing, when they change, and when the idle pause comes.
 // Pure logic driven by advance(ms), so tests can run it for hours of simulated time in an instant.
 import { SentenceOrder } from './order';
-import { IDLE_MS, TITLE_MS, stayMs } from './timing';
+import { IDLE_MS, RESUME_MIN_MS, TITLE_MS, stayMs } from './timing';
 
 const EPS = 1e-6;
 
@@ -22,6 +22,7 @@ export interface Snapshot {
   sentence: number; // -1 while the title plays
   phase: Phase;
   engaged: boolean;
+  paused: boolean; // Pause pressed: the sentence stays until Play
   remainingMs: number; // time left in the current title or sentence
   shownCount: number; // how many sentences have been shown so far
   version: number;
@@ -32,6 +33,7 @@ export class Player {
   sentence = -1;
   phase: Phase = 'title';
   engaged = false;
+  paused = false;
   /** Every sentence shown so far, in order, as [set, sentence] (used by tests and later by history). */
   readonly shown: [number, number][] = [];
 
@@ -60,10 +62,16 @@ export class Player {
       sentence: this.sentence,
       phase: this.phase,
       engaged: this.engaged,
+      paused: this.paused,
       remainingMs: Math.max(0, this.dur - this.elapsed),
       shownCount: this.shown.length,
       version: this.version,
     };
+  }
+
+  /** Whether "back" has a sentence to return to. */
+  get canGoBack() {
+    return this.back.length > 0;
   }
 
   /** Duration of the sentence or title now showing (for tests). */
@@ -76,8 +84,9 @@ export class Player {
     if (s.inOrder !== undefined) this.order.setInOrder(s.inOrder);
   }
 
-  /** Let time pass. Nothing moves while the idle pause shows. */
+  /** Let time pass. Nothing moves while the idle pause shows or while paused. */
   advance(ms: number) {
+    if (this.paused) return;
     let left = ms;
     while (left > 0 && this.phase !== 'idle') {
       const toEnd = this.dur - this.elapsed;
@@ -117,6 +126,16 @@ export class Player {
     if (i === undefined) return;
     this.order.current(i);
     this.showSentence(i, false);
+  }
+
+  /** The Pause / Play button. Pausing holds the sentence (and the idle pause can't come);
+   *  on Play the sentence gets at least a few seconds more before it moves on. */
+  togglePause() {
+    if (this.phase !== 'sentence') return;
+    this.touch();
+    this.paused = !this.paused;
+    if (!this.paused) this.elapsed = Math.min(this.elapsed, Math.max(0, this.dur - RESUME_MIN_MS));
+    this.bump();
   }
 
   /** Only a tap resumes from the idle pause. */

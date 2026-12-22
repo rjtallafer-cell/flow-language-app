@@ -45,7 +45,7 @@ button.icon { width: 44px; padding: 0; border-color: transparent; background: no
 }
 .hello .gear { position: absolute; top: calc(8px + env(safe-area-inset-top)); right: calc(8px + env(safe-area-inset-right)); }
 
-/* Card view: a plain screen, not a card */
+/* Card view: the set sits on Flow 2.2's stacked card */
 .flow { position: fixed; inset: 0; background: var(--bg); overflow: hidden; }
 .titlezone { position: absolute; top: 0; left: 0; right: 0; height: calc(52px + env(safe-area-inset-top)); z-index: 3; }
 .tt {
@@ -56,25 +56,49 @@ button.icon { width: 44px; padding: 0; border-color: transparent; background: no
 .tt.small { top: calc(8px + env(safe-area-inset-top)); transform: translateX(-50%); font-size: 14px; }
 .tt.intro {
   top: 50vh; top: 50dvh; transform: translate(-50%, -50%); font-size: clamp(30px, 8vw, 46px);
-  font-style: normal; color: var(--ink); white-space: normal; text-align: center; width: 90vw;
+  font-style: normal; color: var(--ink); white-space: normal; text-align: center; width: 80vw; z-index: 4;
 }
 .tt.gone { opacity: 0; }
 .tt.shown { opacity: 1; }
 .stage {
   position: absolute; inset: 0; display: grid; align-content: center;
-  padding: calc(56px + env(safe-area-inset-top)) clamp(14px, 4vw, 40px) calc(40px + env(safe-area-inset-bottom));
-  touch-action: manipulation;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
-.set { width: 100%; max-width: 880px; margin: 0 auto; }
-.mid { display: grid; place-items: center; min-height: 46dvh; padding: 12px 0; }
+.card {
+  position: relative; display: grid; place-items: center; overflow: hidden; padding: 0 18px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+  box-shadow: 0 9px 0 -4px var(--card), 0 9px 0 -3px var(--line), 0 18px 0 -9px var(--card),
+    0 18px 0 -8px var(--line), 0 26px 40px -26px rgba(0, 0, 0, 0.5);
+}
 .s {
-  font: 400 clamp(24px, 6.4vw, 38px) / 1.6 Literata, Georgia, serif; text-align: center; text-wrap: balance;
-  max-width: 28ch; margin: 0; animation: sin 0.45s ease-out; transition: opacity 1.4s;
+  font: 400 clamp(23px, 7.4vw, 38px) / 1.6 Literata, Georgia, serif; text-align: center; text-wrap: balance;
+  max-width: 28ch; margin: 0; transition: opacity 1.4s;
 }
+.s.rise { animation: rise 0.45s ease-out; }
+.s.from-right { animation: from-right 0.28s ease-out; }
+.s.from-left { animation: from-left 0.28s ease-out; }
 .s.leaving { opacity: 0.3; }
-@keyframes sin { from { opacity: 0; transform: translateY(10px); } }
-.ctl { display: flex; justify-content: center; gap: 12px; margin-top: 24px; }
-.ctl button { min-width: 72px; border-radius: 999px; color: var(--mute); background: none; font-size: 20px; }
+.s.out-next, .s.out-back { transition: transform 0.22s ease-in, opacity 0.22s; opacity: 0; }
+.s.out-next { transform: translateX(-40px); }
+.s.out-back { transform: translateX(40px); }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes from-right { from { opacity: 0; transform: translateX(46px); } }
+@keyframes from-left { from { opacity: 0; transform: translateX(-46px); } }
+.ctl { display: flex; align-items: center; gap: 10px; transition: opacity 0.3s; }
+.ctl button { min-width: 48px; }
+.ctl .pp { background: var(--ink); color: var(--bg); border-color: var(--ink); min-width: 110px; }
+.ctl.dim { opacity: 0.35; }
+
+/* Phone: the card fills the middle; the buttons sit above it on the left, out of easy reach */
+.phone .stage { padding: 0 16px; }
+.phone .card { height: 66vh; height: 66dvh; }
+.phone .ctl { position: absolute; left: 0; right: 0; padding: 0 16px; height: 44px; top: calc(50vh - 33vh - 56px); top: calc(50dvh - 33dvh - 56px); }
+
+/* Computer: as in Flow 2.2, the buttons sit below the card on the left */
+.computer .stage { padding: 46px clamp(14px, 4vw, 40px); }
+.computer .card { width: 100%; max-width: 880px; height: min(66dvh, 580px); margin: 0 auto; box-sizing: border-box; }
+.computer .ctl { width: 100%; max-width: 880px; margin: 24px auto 0; }
+.computer .s { font-size: clamp(24px, 4.8vw, 38px); }
 
 /* Sheets and the idle pause */
 .sheet { position: fixed; inset: 0; z-index: 10; background: var(--veil); display: grid; align-items: end; justify-items: center; }
@@ -88,6 +112,9 @@ button.icon { width: 44px; padding: 0; border-color: transparent; background: no
 .line { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; }
 .pacev { display: inline-flex; align-items: center; gap: 10px; }
 .pacev b { font-weight: 500; min-width: 3ch; text-align: right; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; background: none; }
+.seg button[aria-checked='true'] { background: var(--ink); color: var(--bg); }
 .cbx { width: 22px; height: 22px; accent-color: var(--knownInk); }
 .about .desc { font: 400 19px/1.6 Literata, Georgia, serif; margin: 14px 0 8px; }
 .about .facts { color: var(--mute); font-size: 14px; margin: 0; }

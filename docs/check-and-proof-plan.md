@@ -77,7 +77,7 @@ Features are built one at a time in this order, each starting only once its deci
 
 0. **App shell**: installable app, offline start, test setup, automatic checks and publishing. Done Dec 20, 2026.
 1. **Content pipeline**: topic queue, fresh draft, broad rewrite, concrete checks and fresh-eyes review, starting with 3 sets from starter topics. Text first; audio waits on the Spanish voice compare. Text part done Dec 21, 2026 (3 sets accepted, 2 tossed); audio still waits on the voice compare.
-2. **Set engine and card view**, text only. Decisions made Dec 21, 2026. Still to build in this step: the stacked card and the new way to change sentences (buttons or swipe at the top on a phone, buttons below the card on a computer). Until the feed (step 5) exists, the hello screen gets a plain Start button and a settings icon (pace and in order only), and tapping outside the set returns to it. The say mark waits on its percent decision, and long-press meanings wait on step 3.
+2. **Set engine and card view**, text only. Decisions made Dec 21, 2026. The stacked card and the new way to change sentences were built Dec 22, 2026. The swipe hint (the first sentence leaning once) waits on Robert's OK. Until the feed (step 5) exists, the hello screen gets a plain Start button and a settings icon (pace and in order only), and tapping outside the set returns to it. The say mark waits on its percent decision, and long-press meanings wait on step 3.
 3. **Known words, meanings and history**: marking words known, long-press meanings, and the record of what you did that the feed models will use. Waits on nothing.
 4. **Sound and listening mode**. Waits on: phone locking during listening, the iPhone silent switch.
 5. **Feed and start screen**. Waits on nothing.
@@ -207,7 +207,7 @@ The card view is proven on two fronts: Auto tests for what it shows and saves, a
 | When a set is below the threshold, then the say mark is absent | Auto |
 | When you tap the set title, then a panel shows facts and a target-language description, with no stats | Auto; Video |
 
-Changing sentences takes a reach on purpose, chosen by Robert on Dec 21, 2026: easy switching pulls attention away from the sentence. Never add an easy way to switch near the thumb. “Phone” means a touch screen, and “computer” means a mouse or trackpad. Buttons is the default on a phone (Claude’s suggestion, because Swipe only shows no sign that sentences can be changed and has no pause; Robert can change it). The app still has the old arrows until this is built. A working sample and pictures are in `docs/reference/changing-sentences/`.
+Changing sentences takes a reach on purpose, chosen by Robert on Dec 21, 2026: easy switching pulls attention away from the sentence. Never add an easy way to switch near the thumb. “Phone” means a touch screen, and “computer” means a mouse or trackpad. Buttons is the default on a phone (Claude’s suggestion, because Swipe only shows no sign that sentences can be changed and has no pause; Robert can change it). A swipe may start on the buttons’ row, even on a button; a press that doesn’t move is still a press. The working sample’s swipe hint (the first sentence leans once) is not built until Robert confirms it. A working sample and pictures are in `docs/reference/changing-sentences/`.
 
 ## Sound and listening mode
 

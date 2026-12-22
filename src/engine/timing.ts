@@ -16,6 +16,8 @@ export const ALOUD_IDLE_MS = 300_000;
 export const TITLE_MS = 2500;
 export const LEAVE_MS = 1400;
 export const TITLE_PEEK_MS = 3000;
+// After Play, a sentence stays at least this long before moving on (as in the changing-sentences sample).
+export const RESUME_MIN_MS = LEAVE_MS + 1600;
 
 export interface StayOptions {
   pace: number;

@@ -77,25 +77,26 @@ test.describe('Set engine', () => {
 });
 
 test.describe('Card view', () => {
-  test('When you press the sentence buttons, then the sentence changes within the same set, never to another set', async ({ page }) => {
+  test('When you press next or back, then the sentence changes within the same set, never to another set, and back returns to the sentence you just saw', async ({ page }) => {
     await openCard(page);
     await waitForSentence(page);
     const set = await currentSet(page);
     const texts = set.sentences.map((s) => s.text);
-    const shown: string[] = [(await page.getByTestId('sentence').textContent())!];
+    const sentence = page.getByTestId('sentence');
+    const shown: string[] = [(await sentence.textContent())!];
     for (let k = 0; k < 25; k++) {
       await page.getByRole('button', { name: 'Another sentence' }).click();
-      const t = (await page.getByTestId('sentence').textContent())!;
+      await expect(sentence).not.toHaveText(shown.at(-1)!);
+      const t = (await sentence.textContent())!;
       expect(texts).toContain(t);
-      expect(t).not.toBe(shown.at(-1));
       shown.push(t);
       await expect(page.getByTestId('card-view')).toHaveAttribute('data-set', set.id);
     }
-    // The back button walks back through what was shown, still in the same set.
+    // Back walks back through exactly what was shown, still in the same set.
     for (let k = 0; k < 5; k++) {
       await page.getByRole('button', { name: 'Previous sentence' }).click();
       shown.pop();
-      await expect(page.getByTestId('sentence')).toHaveText(shown.at(-1)!);
+      await expect(sentence).toHaveText(shown.at(-1)!);
       await expect(page.getByTestId('card-view')).toHaveAttribute('data-set', set.id);
     }
   });
