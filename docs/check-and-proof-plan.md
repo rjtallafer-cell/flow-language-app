@@ -207,7 +207,7 @@ The card view is proven on two fronts: Auto tests for what it shows and saves, a
 | When a set is below the threshold, then the say mark is absent | Auto |
 | When you tap the set title, then a panel shows facts and a target-language description, with no stats | Auto; Video |
 
-Changing sentences takes a reach on purpose, chosen by Robert on Dec 21, 2026: easy switching pulls attention away from the sentence. Never add an easy way to switch near the thumb. “Phone” means a touch screen, and “computer” means a mouse or trackpad. Buttons is the default on a phone (Claude’s suggestion, because Swipe only shows no sign that sentences can be changed and has no pause; Robert can change it). The app still has the old arrows until this is built.
+Changing sentences takes a reach on purpose, chosen by Robert on Dec 21, 2026: easy switching pulls attention away from the sentence. Never add an easy way to switch near the thumb. “Phone” means a touch screen, and “computer” means a mouse or trackpad. Buttons is the default on a phone (Claude’s suggestion, because Swipe only shows no sign that sentences can be changed and has no pause; Robert can change it). The app still has the old arrows until this is built. A working sample and pictures are in `docs/reference/changing-sentences/`.
 
 ## Sound and listening mode
 
