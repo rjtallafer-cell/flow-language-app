@@ -66,7 +66,7 @@ If a choice later feels wrong in real use, it comes back here as a new compare r
 | What stays on screen after a read-aloud run | A small icon, a faded outline of the run, or a soft marker | Read-aloud |  |
 | Which non-performance stats to show | Candidates such as time spent with a set, sets returned to, first and latest visit | Settings and stats |  |
 | How your data gets backed up before syncing exists | Manual export button only, or export plus an occasional reminder | Data safety |  |
-| How you change sentences on the card (the arrow buttons distract from the card’s focus) | Arrow buttons as now; faint arrows that show only after a tap; no buttons, swipe the sentence left or right; tap the left or right side of the screen | Card view | |
+| How you change sentences on the card (switching too easily is what distracts, so it should take a reach) | Many placements of buttons and swipes, tried in the plan chat on Dec 21 | Card view | On a phone: an option in settings, either Buttons (back, Pause and next above the card on the left, with a swipe up there too) or Swipe only (no buttons, swipe at the top). On a computer: the same buttons below the card on the left, as in Flow 2.2. The set sits on Flow 2.2’s stacked card. Robert, Dec 21, 2026 |
 | Which Spanish voice reads the audio | 3–4 voices reading the same set | Content pipeline (audio) | |
 
 The options listed are starting points. Add a row any time you hit something you aren’t sure about, and it gets a compare.
@@ -77,7 +77,7 @@ Features are built one at a time in this order, each starting only once its deci
 
 0. **App shell**: installable app, offline start, test setup, automatic checks and publishing. Done Dec 20, 2026.
 1. **Content pipeline**: topic queue, fresh draft, broad rewrite, concrete checks and fresh-eyes review, starting with 3 sets from starter topics. Text first; audio waits on the Spanish voice compare. Text part done Dec 21, 2026 (3 sets accepted, 2 tossed); audio still waits on the voice compare.
-2. **Set engine and card view**, text only. Decisions made Dec 21, 2026. Until the feed (step 5) exists, the hello screen gets a plain Start button and a settings icon (pace and in order only), and tapping outside the set returns to it. The say mark waits on its percent decision, and long-press meanings wait on step 3.
+2. **Set engine and card view**, text only. Decisions made Dec 21, 2026. Still to build in this step: the stacked card and the new way to change sentences (buttons or swipe at the top on a phone, buttons below the card on a computer). Until the feed (step 5) exists, the hello screen gets a plain Start button and a settings icon (pace and in order only), and tapping outside the set returns to it. The say mark waits on its percent decision, and long-press meanings wait on step 3.
 3. **Known words, meanings and history**: marking words known, long-press meanings, and the record of what you did that the feed models will use. Waits on nothing.
 4. **Sound and listening mode**. Waits on: phone locking during listening, the iPhone silent switch.
 5. **Feed and start screen**. Waits on nothing.
@@ -189,7 +189,16 @@ The card view is proven on two fronts: Auto tests for what it shows and saves, a
 | --- | --- |
 | When a set starts, then its title plays first, then shrinks to small text at the top | Video; You |
 | When you interact and start staying on a set, then the title fades out right away, and comes back on tap or hover | Video; You |
-| When you press the sentence buttons, then the sentence changes within the same set, never to another set | Auto; You |
+| When you press next or back, then the sentence changes within the same set, never to another set, and back returns to the sentence you just saw | Auto; You |
+| When you change sentences, then next slides one way and back slides the other | Video; You |
+| When you press Pause, then the sentence stays until you press Play, back and next still work, and the 90-second idle pause does not appear | Auto; You |
+| When you’re on a phone with Buttons chosen, then back, Pause and next show above the card on the left | Auto; Video; You |
+| When you’re on a phone with Swipe only chosen, then no buttons show | Auto; Video |
+| When you swipe left or right at the top of a phone screen (above the card or on its top fifth), then the sentence changes within the same set, with either choice | Auto; You |
+| When you swipe on the sentence or anywhere lower, then the sentence does not change | Auto; You |
+| When you tap beside the buttons and miss, then you do not leave the set | Auto |
+| When you change between Buttons and Swipe only, then the choice is still there after closing and reopening the app | Auto |
+| When you’re on a computer, then the buttons sit below the card on the left, and the left and right arrow keys work too | Auto; Video; You |
 | When you look at the card, then nothing shows position (no dots) and the upcoming sentence’s text is never visible | Auto; Video |
 | When you long-press a word, then its meaning appears, and letting go hides it | Auto; You |
 | When you mark a word known, then it shows as known in every set and after closing and reopening the app | Auto |
@@ -198,7 +207,7 @@ The card view is proven on two fronts: Auto tests for what it shows and saves, a
 | When a set is below the threshold, then the say mark is absent | Auto |
 | When you tap the set title, then a panel shows facts and a target-language description, with no stats | Auto; Video |
 
-How you change sentences is waiting on a compare (see Decisions to compare), because the arrow buttons distract from the card’s focus. The arrows stay until you choose; then the sentence-buttons check is rewritten from your choice.
+Changing sentences takes a reach on purpose, chosen by Robert on Dec 21, 2026: easy switching pulls attention away from the sentence. Never add an easy way to switch near the thumb. “Phone” means a touch screen, and “computer” means a mouse or trackpad. Buttons is the default on a phone (Claude’s suggestion, because Swipe only shows no sign that sentences can be changed and has no pause; Robert can change it). The app still has the old arrows until this is built.
 
 ## Sound and listening mode
 
@@ -310,7 +319,7 @@ Standing phone checklist (run before calling any version finished):
 
 - [ ] Open the app from the home screen; nothing plays until I choose
 - [ ] Start a set; the title plays, shrinks, then fades once I interact
-- [ ] Change sentences with the buttons; tap outside to reach the feed
+- [ ] Change sentences with the buttons at the top, then with Swipe only; tap outside to reach the feed
 - [ ] Scroll the feed; it snaps cleanly and feels smooth
 - [ ] Tap a word known in the feed; it shows known in the card view too
 - [ ] Long-press a word; the meaning appears and hides
