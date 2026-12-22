@@ -1,0 +1,13 @@
+# Fresh-eyes review log
+
+Each review is a separate Claude pass that did not write the set, using `pipeline/prompts/review.md`.
+
+| Date | Set | Attempt | Result | Notes |
+| --- | --- | --- | --- | --- |
+| 2026-12-21 | es-0001 | 1 | ACCEPT | Later rewritten anyway: it gave "siento" the dictionary form "sentarse", which a new automatic check now rejects (a verb's dictionary form is the plain verb). |
+| 2026-12-21 | es-0002 | 2 | REJECT | Stiff "quiere fresas en todos los puestos"; "hecho" should link to "hacer". Tossed. |
+| 2026-12-21 | es-0003 | 1 | REJECT | Wrong meanings for "de" and "empezar" in "Antes de empezar". Rewritten. |
+| 2026-12-21 | es-0003 | 2 | ACCEPT | Note: "lo pasamos bien" is the Spain form ("la pasamos" in much of Latin America), understood everywhere. |
+| 2026-12-21 | es-0005 | 1 | REJECT | "irse" and "sentarse" used as dictionary forms. Rewritten. |
+| 2026-12-21 | es-0001 | 2 | ACCEPT | |
+| 2026-12-21 | es-0005 | 2 | ACCEPT | Note: "camiseta" is "playera"/"remera" in parts of Latin America, but understood everywhere. |

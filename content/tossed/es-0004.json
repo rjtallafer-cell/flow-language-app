@@ -1,0 +1,389 @@
+{
+ "id": "es-0004",
+ "language": "es",
+ "topic": "Cooking with a grandparent",
+ "title": "Arroz con el abuelo",
+ "description": "Un nieto pasa la mañana en la cocina aprendiendo una receta de su abuelo.",
+ "sentences": [
+  {
+   "text": "Cada domingo cocino arroz con pollo con mi abuelo.",
+   "words": [
+    {
+     "word": "Cada",
+     "lemma": "cada",
+     "meaning": "every"
+    },
+    {
+     "word": "domingo",
+     "lemma": "domingo",
+     "meaning": "Sunday"
+    },
+    {
+     "word": "cocino",
+     "lemma": "cocinar",
+     "meaning": "I cook"
+    },
+    {
+     "word": "arroz",
+     "lemma": "arroz",
+     "meaning": "rice"
+    },
+    {
+     "word": "con",
+     "lemma": "con",
+     "meaning": "with"
+    },
+    {
+     "word": "pollo",
+     "lemma": "pollo",
+     "meaning": "chicken"
+    },
+    {
+     "word": "con",
+     "lemma": "con",
+     "meaning": "with"
+    },
+    {
+     "word": "mi",
+     "lemma": "mi",
+     "meaning": "my"
+    },
+    {
+     "word": "abuelo",
+     "lemma": "abuelo",
+     "meaning": "grandfather"
+    }
+   ]
+  },
+  {
+   "text": "Mi abuelo pica la cebolla sin llorar ni una vez.",
+   "words": [
+    {
+     "word": "Mi",
+     "lemma": "mi",
+     "meaning": "my"
+    },
+    {
+     "word": "abuelo",
+     "lemma": "abuelo",
+     "meaning": "grandfather"
+    },
+    {
+     "word": "pica",
+     "lemma": "picar",
+     "meaning": "chops"
+    },
+    {
+     "word": "la",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "cebolla",
+     "lemma": "cebolla",
+     "meaning": "onion"
+    },
+    {
+     "word": "sin",
+     "lemma": "sin",
+     "meaning": "without"
+    },
+    {
+     "word": "llorar",
+     "lemma": "llorar",
+     "meaning": "crying"
+    },
+    {
+     "word": "ni",
+     "lemma": "ni",
+     "meaning": "not even"
+    },
+    {
+     "word": "una",
+     "lemma": "un",
+     "meaning": "one"
+    },
+    {
+     "word": "vez",
+     "lemma": "vez",
+     "meaning": "time"
+    }
+   ]
+  },
+  {
+   "text": "A mí me toca lavar el arroz en agua fría.",
+   "words": [
+    {
+     "word": "A",
+     "lemma": "a",
+     "meaning": "to"
+    },
+    {
+     "word": "mí",
+     "lemma": "mí",
+     "meaning": "me"
+    },
+    {
+     "word": "me",
+     "lemma": "me",
+     "meaning": "me"
+    },
+    {
+     "word": "toca",
+     "lemma": "tocar",
+     "meaning": "it falls to"
+    },
+    {
+     "word": "lavar",
+     "lemma": "lavar",
+     "meaning": "to wash"
+    },
+    {
+     "word": "el",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "arroz",
+     "lemma": "arroz",
+     "meaning": "rice"
+    },
+    {
+     "word": "en",
+     "lemma": "en",
+     "meaning": "in"
+    },
+    {
+     "word": "agua",
+     "lemma": "agua",
+     "meaning": "water"
+    },
+    {
+     "word": "fría",
+     "lemma": "frío",
+     "meaning": "cold"
+    }
+   ]
+  },
+  {
+   "text": "Mi abuelo me cuenta historias de su pueblo mientras cocinamos.",
+   "words": [
+    {
+     "word": "Mi",
+     "lemma": "mi",
+     "meaning": "my"
+    },
+    {
+     "word": "abuelo",
+     "lemma": "abuelo",
+     "meaning": "grandfather"
+    },
+    {
+     "word": "me",
+     "lemma": "me",
+     "meaning": "me"
+    },
+    {
+     "word": "cuenta",
+     "lemma": "contar",
+     "meaning": "tells"
+    },
+    {
+     "word": "historias",
+     "lemma": "historia",
+     "meaning": "stories"
+    },
+    {
+     "word": "de",
+     "lemma": "de",
+     "meaning": "about"
+    },
+    {
+     "word": "su",
+     "lemma": "su",
+     "meaning": "his"
+    },
+    {
+     "word": "pueblo",
+     "lemma": "pueblo",
+     "meaning": "village"
+    },
+    {
+     "word": "mientras",
+     "lemma": "mientras",
+     "meaning": "while"
+    },
+    {
+     "word": "cocinamos",
+     "lemma": "cocinar",
+     "meaning": "we cook"
+    }
+   ]
+  },
+  {
+   "text": "Mi abuelo cocina sin medir nada, y siempre le sale bien.",
+   "words": [
+    {
+     "word": "Mi",
+     "lemma": "mi",
+     "meaning": "my"
+    },
+    {
+     "word": "abuelo",
+     "lemma": "abuelo",
+     "meaning": "grandfather"
+    },
+    {
+     "word": "cocina",
+     "lemma": "cocinar",
+     "meaning": "cooks"
+    },
+    {
+     "word": "sin",
+     "lemma": "sin",
+     "meaning": "without"
+    },
+    {
+     "word": "medir",
+     "lemma": "medir",
+     "meaning": "measuring"
+    },
+    {
+     "word": "nada",
+     "lemma": "nada",
+     "meaning": "anything"
+    },
+    {
+     "word": "y",
+     "lemma": "y",
+     "meaning": "and"
+    },
+    {
+     "word": "siempre",
+     "lemma": "siempre",
+     "meaning": "always"
+    },
+    {
+     "word": "le",
+     "lemma": "le",
+     "meaning": "for him"
+    },
+    {
+     "word": "sale",
+     "lemma": "salir",
+     "meaning": "turns out"
+    },
+    {
+     "word": "bien",
+     "lemma": "bien",
+     "meaning": "well"
+    }
+   ]
+  },
+  {
+   "text": "Al abrir la olla, toda la cocina huele muy bien.",
+   "words": [
+    {
+     "word": "Al",
+     "lemma": "al",
+     "meaning": "on (-ing)"
+    },
+    {
+     "word": "abrir",
+     "lemma": "abrir",
+     "meaning": "opening"
+    },
+    {
+     "word": "la",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "olla",
+     "lemma": "olla",
+     "meaning": "pot"
+    },
+    {
+     "word": "toda",
+     "lemma": "todo",
+     "meaning": "the whole"
+    },
+    {
+     "word": "la",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "cocina",
+     "lemma": "cocina",
+     "meaning": "kitchen"
+    },
+    {
+     "word": "huele",
+     "lemma": "oler",
+     "meaning": "smells"
+    },
+    {
+     "word": "muy",
+     "lemma": "muy",
+     "meaning": "very"
+    },
+    {
+     "word": "bien",
+     "lemma": "bien",
+     "meaning": "good"
+    }
+   ]
+  },
+  {
+   "text": "Comemos juntos en la mesa y mi abuelo sonríe.",
+   "words": [
+    {
+     "word": "Comemos",
+     "lemma": "comer",
+     "meaning": "we eat"
+    },
+    {
+     "word": "juntos",
+     "lemma": "junto",
+     "meaning": "together"
+    },
+    {
+     "word": "en",
+     "lemma": "en",
+     "meaning": "at"
+    },
+    {
+     "word": "la",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "mesa",
+     "lemma": "mesa",
+     "meaning": "table"
+    },
+    {
+     "word": "y",
+     "lemma": "y",
+     "meaning": "and"
+    },
+    {
+     "word": "mi",
+     "lemma": "mi",
+     "meaning": "my"
+    },
+    {
+     "word": "abuelo",
+     "lemma": "abuelo",
+     "meaning": "grandfather"
+    },
+    {
+     "word": "sonríe",
+     "lemma": "sonreír",
+     "meaning": "smiles"
+    }
+   ]
+  }
+ ]
+}

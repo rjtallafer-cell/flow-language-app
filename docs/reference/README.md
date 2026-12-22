@@ -4,6 +4,20 @@ Single-page prototypes made while designing the app. Open them in a browser to s
 
 - `flow-2.2.html`: the latest full prototype (start screen, card view, feed, sound/listening, read-aloud).
 - `flow-listener.html`: the earlier listening prototype. The plan's listening "Check" should work like its Sound check.
+- `changing-sentences/sample.html`: a working sample of the two phone choices Robert picked on Dec 21, 2026, on the stacked card: Buttons (labelled U) and Swipe only (labelled X). Open it on a phone and use "Try it full screen".
+
+![Phone, Buttons](changing-sentences/phone-buttons.png)
+![Phone, Swipe only](changing-sentences/phone-swipe-only.png)
+![Where swiping works on a phone](changing-sentences/phone-swipe-area.png)
+![Computer, buttons below the card as in Flow 2.2](changing-sentences/computer-buttons.png)
+
+About the changing-sentences sample:
+
+- The green area in the third picture only marks where swiping works. It is never shown in the app.
+- The swipe area is everything above the card plus the top fifth of the card. The sentence follows the finger. Swiping lower does nothing.
+- The first sentence leans once as a hint that it can be swiped. Robert saw this but hasn't confirmed it, so ask him before building it.
+- The sample is only for phones. On a computer it still shows the phone layout; follow the computer picture and `flow-2.2.html` instead.
+- The phone label, "Try it full screen", "Pick", notes and the "You left the set" screen belong to the sample, not the app.
 
 How to use them:
 

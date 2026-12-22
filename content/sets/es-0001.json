@@ -1,0 +1,349 @@
+{
+ "id": "es-0001",
+ "language": "es",
+ "topic": "A rainy afternoon at home",
+ "title": "Una tarde de lluvia",
+ "description": "Alguien se queda en casa toda la tarde mientras llueve sin parar.",
+ "sentences": [
+  {
+   "text": "Hoy llueve sin parar y prefiero quedarme en casa.",
+   "words": [
+    {
+     "word": "Hoy",
+     "lemma": "hoy",
+     "meaning": "today"
+    },
+    {
+     "word": "llueve",
+     "lemma": "llover",
+     "meaning": "it rains"
+    },
+    {
+     "word": "sin",
+     "lemma": "sin",
+     "meaning": "without"
+    },
+    {
+     "word": "parar",
+     "lemma": "parar",
+     "meaning": "stopping"
+    },
+    {
+     "word": "y",
+     "lemma": "y",
+     "meaning": "and"
+    },
+    {
+     "word": "prefiero",
+     "lemma": "preferir",
+     "meaning": "I prefer"
+    },
+    {
+     "word": "quedarme",
+     "lemma": "quedar",
+     "meaning": "to stay"
+    },
+    {
+     "word": "en",
+     "lemma": "en",
+     "meaning": "at"
+    },
+    {
+     "word": "casa",
+     "lemma": "casa",
+     "meaning": "home"
+    }
+   ]
+  },
+  {
+   "text": "Preparo un té caliente y lo llevo al sofá.",
+   "words": [
+    {
+     "word": "Preparo",
+     "lemma": "preparar",
+     "meaning": "I make"
+    },
+    {
+     "word": "un",
+     "lemma": "un",
+     "meaning": "a"
+    },
+    {
+     "word": "té",
+     "lemma": "té",
+     "meaning": "tea"
+    },
+    {
+     "word": "caliente",
+     "lemma": "caliente",
+     "meaning": "hot"
+    },
+    {
+     "word": "y",
+     "lemma": "y",
+     "meaning": "and"
+    },
+    {
+     "word": "lo",
+     "lemma": "lo",
+     "meaning": "it"
+    },
+    {
+     "word": "llevo",
+     "lemma": "llevar",
+     "meaning": "I take"
+    },
+    {
+     "word": "al",
+     "lemma": "al",
+     "meaning": "to the"
+    },
+    {
+     "word": "sofá",
+     "lemma": "sofá",
+     "meaning": "sofa"
+    }
+   ]
+  },
+  {
+   "text": "Desde la ventana veo a la gente correr con paraguas.",
+   "words": [
+    {
+     "word": "Desde",
+     "lemma": "desde",
+     "meaning": "from"
+    },
+    {
+     "word": "la",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "ventana",
+     "lemma": "ventana",
+     "meaning": "window"
+    },
+    {
+     "word": "veo",
+     "lemma": "ver",
+     "meaning": "I see"
+    },
+    {
+     "word": "a",
+     "lemma": "a",
+     "meaning": "(marks people)"
+    },
+    {
+     "word": "la",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "gente",
+     "lemma": "gente",
+     "meaning": "people"
+    },
+    {
+     "word": "correr",
+     "lemma": "correr",
+     "meaning": "run"
+    },
+    {
+     "word": "con",
+     "lemma": "con",
+     "meaning": "with"
+    },
+    {
+     "word": "paraguas",
+     "lemma": "paraguas",
+     "meaning": "umbrellas"
+    }
+   ]
+  },
+  {
+   "text": "Mi gato duerme tranquilo a mi lado.",
+   "words": [
+    {
+     "word": "Mi",
+     "lemma": "mi",
+     "meaning": "my"
+    },
+    {
+     "word": "gato",
+     "lemma": "gato",
+     "meaning": "cat"
+    },
+    {
+     "word": "duerme",
+     "lemma": "dormir",
+     "meaning": "sleeps"
+    },
+    {
+     "word": "tranquilo",
+     "lemma": "tranquilo",
+     "meaning": "peacefully"
+    },
+    {
+     "word": "a",
+     "lemma": "a",
+     "meaning": "at"
+    },
+    {
+     "word": "mi",
+     "lemma": "mi",
+     "meaning": "my"
+    },
+    {
+     "word": "lado",
+     "lemma": "lado",
+     "meaning": "side"
+    }
+   ]
+  },
+  {
+   "text": "Por fin tengo tiempo para leer un libro entero.",
+   "words": [
+    {
+     "word": "Por",
+     "lemma": "por",
+     "meaning": "(at)"
+    },
+    {
+     "word": "fin",
+     "lemma": "fin",
+     "meaning": "last"
+    },
+    {
+     "word": "tengo",
+     "lemma": "tener",
+     "meaning": "I have"
+    },
+    {
+     "word": "tiempo",
+     "lemma": "tiempo",
+     "meaning": "time"
+    },
+    {
+     "word": "para",
+     "lemma": "para",
+     "meaning": "to"
+    },
+    {
+     "word": "leer",
+     "lemma": "leer",
+     "meaning": "read"
+    },
+    {
+     "word": "un",
+     "lemma": "un",
+     "meaning": "a"
+    },
+    {
+     "word": "libro",
+     "lemma": "libro",
+     "meaning": "book"
+    },
+    {
+     "word": "entero",
+     "lemma": "entero",
+     "meaning": "whole"
+    }
+   ]
+  },
+  {
+   "text": "El ruido de la lluvia me ayuda a descansar.",
+   "words": [
+    {
+     "word": "El",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "ruido",
+     "lemma": "ruido",
+     "meaning": "sound"
+    },
+    {
+     "word": "de",
+     "lemma": "de",
+     "meaning": "of"
+    },
+    {
+     "word": "la",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "lluvia",
+     "lemma": "lluvia",
+     "meaning": "rain"
+    },
+    {
+     "word": "me",
+     "lemma": "me",
+     "meaning": "me"
+    },
+    {
+     "word": "ayuda",
+     "lemma": "ayudar",
+     "meaning": "helps"
+    },
+    {
+     "word": "a",
+     "lemma": "a",
+     "meaning": "to"
+    },
+    {
+     "word": "descansar",
+     "lemma": "descansar",
+     "meaning": "rest"
+    }
+   ]
+  },
+  {
+   "text": "Cuando oscurece, enciendo una lámpara y sigo leyendo.",
+   "words": [
+    {
+     "word": "Cuando",
+     "lemma": "cuando",
+     "meaning": "when"
+    },
+    {
+     "word": "oscurece",
+     "lemma": "oscurecer",
+     "meaning": "it gets dark"
+    },
+    {
+     "word": "enciendo",
+     "lemma": "encender",
+     "meaning": "I turn on"
+    },
+    {
+     "word": "una",
+     "lemma": "un",
+     "meaning": "a"
+    },
+    {
+     "word": "lámpara",
+     "lemma": "lámpara",
+     "meaning": "lamp"
+    },
+    {
+     "word": "y",
+     "lemma": "y",
+     "meaning": "and"
+    },
+    {
+     "word": "sigo",
+     "lemma": "seguir",
+     "meaning": "I keep (on)"
+    },
+    {
+     "word": "leyendo",
+     "lemma": "leer",
+     "meaning": "reading"
+    }
+   ]
+  }
+ ]
+}

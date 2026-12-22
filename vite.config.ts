@@ -12,7 +12,7 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icons/*.png', 'icons/*.svg'],
       manifest,
-      workbox: { globPatterns: ['**/*.{js,css,html,png,svg,json}'] },
+      workbox: { globPatterns: ['**/*.{js,css,html,png,svg,json,woff2}'] },
     }),
   ],
   test: {

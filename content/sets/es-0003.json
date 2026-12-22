@@ -1,0 +1,404 @@
+{
+ "id": "es-0003",
+ "language": "es",
+ "topic": "Watching a football match with friends",
+ "title": "Fútbol en casa",
+ "description": "Unos amigos se reúnen en casa para ver un partido de fútbol.",
+ "sentences": [
+  {
+   "text": "Los domingos mis amigos vienen a casa a ver el fútbol.",
+   "words": [
+    {
+     "word": "Los",
+     "lemma": "el",
+     "meaning": "the (on)"
+    },
+    {
+     "word": "domingos",
+     "lemma": "domingo",
+     "meaning": "Sundays"
+    },
+    {
+     "word": "mis",
+     "lemma": "mi",
+     "meaning": "my"
+    },
+    {
+     "word": "amigos",
+     "lemma": "amigo",
+     "meaning": "friends"
+    },
+    {
+     "word": "vienen",
+     "lemma": "venir",
+     "meaning": "come"
+    },
+    {
+     "word": "a",
+     "lemma": "a",
+     "meaning": "to"
+    },
+    {
+     "word": "casa",
+     "lemma": "casa",
+     "meaning": "my place, home"
+    },
+    {
+     "word": "a",
+     "lemma": "a",
+     "meaning": "to"
+    },
+    {
+     "word": "ver",
+     "lemma": "ver",
+     "meaning": "watch"
+    },
+    {
+     "word": "el",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "fútbol",
+     "lemma": "fútbol",
+     "meaning": "football, soccer"
+    }
+   ]
+  },
+  {
+   "text": "Antes del partido, preparamos algo de comer en la cocina.",
+   "words": [
+    {
+     "word": "Antes",
+     "lemma": "antes",
+     "meaning": "before"
+    },
+    {
+     "word": "del",
+     "lemma": "del",
+     "meaning": "the"
+    },
+    {
+     "word": "partido",
+     "lemma": "partido",
+     "meaning": "match"
+    },
+    {
+     "word": "preparamos",
+     "lemma": "preparar",
+     "meaning": "we make"
+    },
+    {
+     "word": "algo",
+     "lemma": "algo",
+     "meaning": "something"
+    },
+    {
+     "word": "de",
+     "lemma": "de",
+     "meaning": "to"
+    },
+    {
+     "word": "comer",
+     "lemma": "comer",
+     "meaning": "eat"
+    },
+    {
+     "word": "en",
+     "lemma": "en",
+     "meaning": "in"
+    },
+    {
+     "word": "la",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "cocina",
+     "lemma": "cocina",
+     "meaning": "kitchen"
+    }
+   ]
+  },
+  {
+   "text": "Durante la primera parte del partido casi no pasa nada.",
+   "words": [
+    {
+     "word": "Durante",
+     "lemma": "durante",
+     "meaning": "during"
+    },
+    {
+     "word": "la",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "primera",
+     "lemma": "primero",
+     "meaning": "first"
+    },
+    {
+     "word": "parte",
+     "lemma": "parte",
+     "meaning": "half"
+    },
+    {
+     "word": "del",
+     "lemma": "del",
+     "meaning": "of the"
+    },
+    {
+     "word": "partido",
+     "lemma": "partido",
+     "meaning": "match"
+    },
+    {
+     "word": "casi",
+     "lemma": "casi",
+     "meaning": "almost"
+    },
+    {
+     "word": "no",
+     "lemma": "no",
+     "meaning": "(not)"
+    },
+    {
+     "word": "pasa",
+     "lemma": "pasar",
+     "meaning": "happens"
+    },
+    {
+     "word": "nada",
+     "lemma": "nada",
+     "meaning": "nothing"
+    }
+   ]
+  },
+  {
+   "text": "Cuando nuestro equipo marca un gol, saltamos todos del sofá.",
+   "words": [
+    {
+     "word": "Cuando",
+     "lemma": "cuando",
+     "meaning": "when"
+    },
+    {
+     "word": "nuestro",
+     "lemma": "nuestro",
+     "meaning": "our"
+    },
+    {
+     "word": "equipo",
+     "lemma": "equipo",
+     "meaning": "team"
+    },
+    {
+     "word": "marca",
+     "lemma": "marcar",
+     "meaning": "scores"
+    },
+    {
+     "word": "un",
+     "lemma": "un",
+     "meaning": "a"
+    },
+    {
+     "word": "gol",
+     "lemma": "gol",
+     "meaning": "goal"
+    },
+    {
+     "word": "saltamos",
+     "lemma": "saltar",
+     "meaning": "we jump"
+    },
+    {
+     "word": "todos",
+     "lemma": "todo",
+     "meaning": "all (of us)"
+    },
+    {
+     "word": "del",
+     "lemma": "del",
+     "meaning": "off the"
+    },
+    {
+     "word": "sofá",
+     "lemma": "sofá",
+     "meaning": "sofa"
+    }
+   ]
+  },
+  {
+   "text": "Mi amigo grita tan fuerte que el perro se va a otra habitación.",
+   "words": [
+    {
+     "word": "Mi",
+     "lemma": "mi",
+     "meaning": "my"
+    },
+    {
+     "word": "amigo",
+     "lemma": "amigo",
+     "meaning": "friend"
+    },
+    {
+     "word": "grita",
+     "lemma": "gritar",
+     "meaning": "shouts"
+    },
+    {
+     "word": "tan",
+     "lemma": "tan",
+     "meaning": "so"
+    },
+    {
+     "word": "fuerte",
+     "lemma": "fuerte",
+     "meaning": "loud"
+    },
+    {
+     "word": "que",
+     "lemma": "que",
+     "meaning": "that"
+    },
+    {
+     "word": "el",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "perro",
+     "lemma": "perro",
+     "meaning": "dog"
+    },
+    {
+     "word": "se",
+     "lemma": "se",
+     "meaning": "(off, away)"
+    },
+    {
+     "word": "va",
+     "lemma": "ir",
+     "meaning": "goes"
+    },
+    {
+     "word": "a",
+     "lemma": "a",
+     "meaning": "to"
+    },
+    {
+     "word": "otra",
+     "lemma": "otro",
+     "meaning": "another"
+    },
+    {
+     "word": "habitación",
+     "lemma": "habitación",
+     "meaning": "room"
+    }
+   ]
+  },
+  {
+   "text": "En el último minuto, el otro equipo consigue empatar.",
+   "words": [
+    {
+     "word": "En",
+     "lemma": "en",
+     "meaning": "in"
+    },
+    {
+     "word": "el",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "último",
+     "lemma": "último",
+     "meaning": "last"
+    },
+    {
+     "word": "minuto",
+     "lemma": "minuto",
+     "meaning": "minute"
+    },
+    {
+     "word": "el",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "otro",
+     "lemma": "otro",
+     "meaning": "other"
+    },
+    {
+     "word": "equipo",
+     "lemma": "equipo",
+     "meaning": "team"
+    },
+    {
+     "word": "consigue",
+     "lemma": "conseguir",
+     "meaning": "manages"
+    },
+    {
+     "word": "empatar",
+     "lemma": "empatar",
+     "meaning": "to tie the score"
+    }
+   ]
+  },
+  {
+   "text": "Al final nadie gana, pero lo pasamos muy bien.",
+   "words": [
+    {
+     "word": "Al",
+     "lemma": "al",
+     "meaning": "in the"
+    },
+    {
+     "word": "final",
+     "lemma": "final",
+     "meaning": "end"
+    },
+    {
+     "word": "nadie",
+     "lemma": "nadie",
+     "meaning": "nobody"
+    },
+    {
+     "word": "gana",
+     "lemma": "ganar",
+     "meaning": "wins"
+    },
+    {
+     "word": "pero",
+     "lemma": "pero",
+     "meaning": "but"
+    },
+    {
+     "word": "lo",
+     "lemma": "lo",
+     "meaning": "it"
+    },
+    {
+     "word": "pasamos",
+     "lemma": "pasar",
+     "meaning": "we have (a time)"
+    },
+    {
+     "word": "muy",
+     "lemma": "muy",
+     "meaning": "very"
+    },
+    {
+     "word": "bien",
+     "lemma": "bien",
+     "meaning": "well"
+    }
+   ]
+  }
+ ]
+}

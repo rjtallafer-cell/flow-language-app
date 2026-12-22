@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flow: changing sentences out of reach (chosen sample)</title>
+<meta name="claude:search" content="Working sample of the two chosen ways to change sentences on a phone in the Flow app: buttons above the card with a swipe at the top, or the swipe at the top with no buttons.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f1,#16140f);--ink:light-dark(#1d1b16,#ece6d8);--mute:light-dark(#6f685a,#a59d8c);--line:light-dark(#e6dfcf,#2e2a21);--card:light-dark(#fff,#1d1a14);--acc:light-dark(#1f5a44,#a9dcc3);--known:light-dark(#d7eadf,#21392f);--frame:light-dark(#2a2722,#000);--under:light-dark(#e8e0cf,#050403);--rim:light-dark(#d8ceb8,#3a352a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body.lock{overflow:hidden}
+button,input{font:inherit}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) max(3vw,14px) 60px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<style>
+h1{font:600 clamp(28px,5vw,36px)/1.08 Literata,serif;margin:0 0 8px;text-wrap:balance}
+.hd p{color:var(--mute);max-width:72ch;margin:0 0 10px}
+.hd ul{margin:0 0 24px;padding-left:20px;color:var(--mute);max-width:72ch}
+.hd b{color:var(--ink);font-weight:500}
+</style>
+<header class="hd">
+  <h1>Changing sentences out of reach</h1>
+  <p>These are the two phone choices Robert picked on December 21, 2026: Buttons (U) and Swipe only (X).</p>
+  <p>Changing the sentence always takes a reach, so staying on it is the easy thing to do. Swiping only works at the top: above the card, or on the top part of the card. Swiping anywhere lower does nothing.</p>
+  <p>Try them full screen with one hand, because reach can't be judged in the small version. Swipe left for another sentence, right for the one before.</p>
+</header>
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:34px 24px}
+.var{display:grid;gap:12px;grid-template-rows:subgrid;grid-row:span 5;align-content:start}
+.var h2{font:600 19px/1.25 Literata,serif;margin:0 0 4px}
+.vl{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--ink);color:var(--bg);font:600 13px Inter;margin-inline-end:8px;vertical-align:2px}
+.vh p{font-size:15px;margin:0}
+.ph{width:100%;max-width:340px;justify-self:center;background:var(--frame);border-radius:36px;padding:9px;height:600px}
+.var.picked .ph{box-shadow:0 0 0 3px var(--acc)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.pick[aria-pressed=true]{background:var(--acc);color:var(--card);border-color:var(--acc)}
+.note{flex:1 1 130px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
+.info{margin:0;font-size:14px;color:var(--mute)}.info b{color:var(--ink);font-weight:500}.info span{display:block;margin-bottom:6px}
+/* the card itself */
+.scr{position:relative;height:100%;border-radius:28px;overflow:hidden;background:var(--bg);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;container-type:size}
+.tt{position:absolute;left:50%;top:16px;transform:translateX(-50%);font:italic 14px/1.3 Literata,serif;color:var(--mute);white-space:nowrap;pointer-events:none;transition:top .7s,transform .7s,font-size .7s,opacity .4s,color .7s;z-index:2}
+.tt.intro{top:50%;transform:translate(-50%,-50%);font-size:32px;font-style:normal;color:var(--ink);white-space:normal;text-align:center;width:88%}
+.tt.gone{opacity:0}
+.stage{position:absolute;inset:0;display:grid;align-content:center;cursor:pointer;touch-action:pan-y}
+.set{position:relative;height:56cqh;display:grid;place-items:center;padding:0 18px;cursor:default}
+.s{font:400 clamp(23px,7.4cqw,38px)/1.6 Literata,serif;text-align:center;text-wrap:balance;max-width:28ch;margin:0;transition:opacity 1.4s;position:relative;z-index:1}
+.s.leaving{opacity:.3}
+.s.rise{animation:rise .45s ease-out}.s.fr{animation:fr .28s ease-out}.s.fl{animation:fl .28s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}@keyframes fr{from{opacity:0;transform:translateX(46px)}}@keyframes fl{from{opacity:0;transform:translateX(-46px)}}
+.s.lean{animation:lean 1.5s .7s ease-in-out}@keyframes lean{30%{transform:translateX(-16px)}60%{transform:translateX(5px)}}
+.w{border-radius:5px;padding:0 2px;margin:0 -2px;cursor:pointer;transition:background .25s,color .25s}
+.w.k{background:var(--known);color:var(--acc)}
+.ctl{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:12px;z-index:2;transition:opacity .5s}
+.ctl button{min-width:72px;border-radius:999px;color:var(--mute);background:none;font-size:20px}
+.gl{position:absolute;top:0;bottom:0;width:38%;opacity:0;pointer-events:none}
+.gl.l{left:0;background:linear-gradient(to right,color-mix(in srgb,var(--acc) 22%,transparent),transparent)}
+.gl.r{right:0;background:linear-gradient(to left,color-mix(in srgb,var(--acc) 22%,transparent),transparent)}
+.gl.go{animation:gl .5s ease-out}.gl.hint{animation:gl 1.8s .6s ease-in-out}@keyframes gl{25%{opacity:1}}
+.strip{position:absolute;left:0;right:0;bottom:0;height:64px;z-index:3;display:flex;justify-content:center;align-items:center;gap:6px}
+.strip.left{justify-content:flex-start;padding-left:10px}
+.strip button{width:60px;height:46px;padding:0;border:0;background:none;color:var(--mute);opacity:.75;transition:opacity .3s;display:grid;place-items:center;border-radius:14px}
+.strip button:active,.strip button:focus-visible,.strip .pp[aria-pressed=true]{opacity:1}
+@media(hover:hover){.strip button:hover{opacity:1}}
+.strip svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.strip .pp svg{fill:currentColor;stroke:none;width:16px;height:16px}
+.scr.has{background:var(--under)}.has .stage,.has .veil{bottom:64px;background:var(--bg);border-radius:0 0 28px 28px}.has .stage{border-bottom:1px solid var(--rim);box-shadow:0 6px 14px -8px rgba(0,0,0,.35)}.has .tt.intro{top:calc(50% - 32px)}
+.c22 .stage{padding:0 16px}
+.c22 .set{height:66cqh;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 9px 0 -4px var(--card),0 9px 0 -3px var(--line),0 18px 0 -9px var(--card),0 18px 0 -8px var(--line),0 26px 40px -26px rgba(0,0,0,.5)}
+.deck .stage>*{grid-area:1/1}.deck .set,.under{transform-origin:50% 100%}
+.more{position:absolute;z-index:3;right:8px;bottom:8px;transition:opacity .2s}
+.mb{width:44px;height:44px;padding:0;border:0;background:none;color:var(--card);display:grid;place-items:center;position:relative}
+.mb::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--ink)}
+.mb svg{width:15px;height:15px;fill:currentColor;position:relative}
+.mini{--dk:light-dark(#1d1b16,#4a4335);margin:0;gap:0;background:var(--dk);border-radius:14px;animation:pop .18s ease-out;transform-origin:100% 50%}
+.lite .mb::before{background:light-dark(#615a4b,#b3ab9a)}.lite .mini,.mini.lite{--dk:light-dark(#615a4b,#4a4335)}
+.mini.below{position:absolute;right:16px;top:calc(50% + 33cqh + 24px);z-index:3;animation-name:drop;transform-origin:100% 0}
+@keyframes drop{from{opacity:0;transform:translateY(-14px)}}
+@keyframes pop{from{opacity:0;transform:scaleX(.4)}}
+.mini button,.mini .pp{background:none;border:0;color:#f3ecdc;min-width:54px;padding:0;height:44px}
+.ct2.mini .pp{min-width:60px;background:none;border:0;color:#f3ecdc}
+.mini svg{width:18px;height:18px;fill:currentColor;display:block;margin:auto}
+.far .ct2{position:absolute;left:0;right:0;top:calc(50% - 33cqh - 56px);margin:0;padding:0 16px;height:44px}
+.fV .ct2,.fW .ct2{justify-content:flex-end}.fW .pv,.fW .nx,.fX .ct2{display:none}
+.under{height:66cqh;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 9px 0 -4px var(--card),0 9px 0 -3px var(--line),0 18px 0 -9px var(--card),0 18px 0 -8px var(--line),0 26px 40px -26px rgba(0,0,0,.5)}
+.deck .set{box-shadow:0 2px 10px -4px rgba(0,0,0,.25)}
+.set.lean{animation:lean 1.5s .7s ease-in-out}
+.ct2{margin-top:24px;display:flex;align-items:center;gap:10px;cursor:default;transition:opacity .3s}
+.ct2 .pp{background:var(--ink);color:var(--bg);border-color:var(--ink);min-width:110px}
+.tip{position:absolute;z-index:4;transform:translate(-50%,-100%);background:var(--ink);color:var(--bg);font:500 14px/1.35 Inter;padding:7px 12px;border-radius:10px;max-width:80%;pointer-events:none;text-align:center}
+.veil{position:absolute;inset:0;z-index:5;background:var(--bg);display:grid;place-content:center;text-align:center;padding:24px;cursor:pointer}
+.veil b{font:600 26px/1.2 Literata,serif}.veil span{color:var(--mute);font-size:15px;margin-top:6px}
+.full{position:fixed;inset:0;z-index:50;max-width:none;height:auto;border-radius:0;padding:0;background:var(--bg)}
+.full .scr{border-radius:0}
+.back{position:absolute;right:8px;top:8px;z-index:6;font-size:14px;min-height:44px;color:var(--mute);background:none;border-color:transparent;padding:0 10px}
+</style>
+<main class="grid" id="grid"></main>
+<style>
+.tally{margin-top:34px;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.tally p{margin:0}
+#out{width:100%;min-height:110px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px;font:16px/1.5 Inter}
+.small{font-size:14px;color:var(--mute);max-width:72ch}
+</style>
+<div class="tally"><p id="tl" aria-live="polite"></p><button id="copy">Copy picks for chat</button><textarea id="out" hidden readonly aria-label="Picks to paste"></textarea></div>
+<p class="small">A tap beside the buttons does nothing, so a missed press doesn't leave the set. Sound, Check and the title's panel are left out. On a computer, the left and right arrow keys work on every card once you've clicked it. Picks and notes are saved in this browser only.</p>
+</div>
+<script>
+{
+const SETS=[{"t": "Una tarde de lluvia", "s": [["Hoy llueve sin parar y prefiero quedarme en casa.", [["Hoy", "today", "hoy"], ["llueve", "it rains", "llover"], ["sin", "without", "sin"], ["parar", "stopping", "parar"], ["y", "and", "y"], ["prefiero", "I prefer", "preferir"], ["quedarme", "to stay", "quedar"], ["en", "at", "en"], ["casa", "home", "casa"]]], ["Preparo un té caliente y lo llevo al sofá.", [["Preparo", "I make", "preparar"], ["un", "a", "un"], ["té", "tea", "té"], ["caliente", "hot", "caliente"], ["y", "and", "y"], ["lo", "it", "lo"], ["llevo", "I take", "llevar"], ["al", "to the", "al"], ["sofá", "sofa", "sofá"]]], ["Desde la ventana veo a la gente correr con paraguas.", [["Desde", "from", "desde"], ["la", "the", "el"], ["ventana", "window", "ventana"], ["veo", "I see", "ver"], ["a", "(marks people)", "a"], ["la", "the", "el"], ["gente", "people", "gente"], ["correr", "run", "correr"], ["con", "with", "con"], ["paraguas", "umbrellas", "paraguas"]]], ["Mi gato duerme tranquilo a mi lado.", [["Mi", "my", "mi"], ["gato", "cat", "gato"], ["duerme", "sleeps", "dormir"], ["tranquilo", "peacefully", "tranquilo"], ["a", "at", "a"], ["mi", "my", "mi"], ["lado", "side", "lado"]]], ["Por fin tengo tiempo para leer un libro entero.", [["Por", "(at)", "por"], ["fin", "last", "fin"], ["tengo", "I have", "tener"], ["tiempo", "time", "tiempo"], ["para", "to", "para"], ["leer", "read", "leer"], ["un", "a", "un"], ["libro", "book", "libro"], ["entero", "whole", "entero"]]], ["El ruido de la lluvia me ayuda a descansar.", [["El", "the", "el"], ["ruido", "sound", "ruido"], ["de", "of", "de"], ["la", "the", "el"], ["lluvia", "rain", "lluvia"], ["me", "me", "me"], ["ayuda", "helps", "ayudar"], ["a", "to", "a"], ["descansar", "rest", "descansar"]]], ["Cuando oscurece, enciendo una lámpara y sigo leyendo.", [["Cuando", "when", "cuando"], ["oscurece", "it gets dark", "oscurecer"], ["enciendo", "I turn on", "encender"], ["una", "a", "un"], ["lámpara", "lamp", "lámpara"], ["y", "and", "y"], ["sigo", "I keep (on)", "seguir"], ["leyendo", "reading", "leer"]]]]}, {"t": "Fútbol en casa", "s": [["Los domingos mis amigos vienen a casa a ver el fútbol.", [["Los", "the (on)", "el"], ["domingos", "Sundays", "domingo"], ["mis", "my", "mi"], ["amigos", "friends", "amigo"], ["vienen", "come", "venir"], ["a", "to", "a"], ["casa", "my place, home", "casa"], ["a", "to", "a"], ["ver", "watch", "ver"], ["el", "the", "el"], ["fútbol", "football, soccer", "fútbol"]]], ["Antes del partido, preparamos algo de comer en la cocina.", [["Antes", "before", "antes"], ["del", "the", "del"], ["partido", "match", "partido"], ["preparamos", "we make", "preparar"], ["algo", "something", "algo"], ["de", "to", "de"], ["comer", "eat", "comer"], ["en", "in", "en"], ["la", "the", "el"], ["cocina", "kitchen", "cocina"]]], ["Durante la primera parte del partido casi no pasa nada.", [["Durante", "during", "durante"], ["la", "the", "el"], ["primera", "first", "primero"], ["parte", "half", "parte"], ["del", "of the", "del"], ["partido", "match", "partido"], ["casi", "almost", "casi"], ["no", "(not)", "no"], ["pasa", "happens", "pasar"], ["nada", "nothing", "nada"]]], ["Cuando nuestro equipo marca un gol, saltamos todos del sofá.", [["Cuando", "when", "cuando"], ["nuestro", "our", "nuestro"], ["equipo", "team", "equipo"], ["marca", "scores", "marcar"], ["un", "a", "un"], ["gol", "goal", "gol"], ["saltamos", "we jump", "saltar"], ["todos", "all (of us)", "todo"], ["del", "off the", "del"], ["sofá", "sofa", "sofá"]]], ["Mi amigo grita tan fuerte que el perro se va a otra habitación.", [["Mi", "my", "mi"], ["amigo", "friend", "amigo"], ["grita", "shouts", "gritar"], ["tan", "so", "tan"], ["fuerte", "loud", "fuerte"], ["que", "that", "que"], ["el", "the", "el"], ["perro", "dog", "perro"], ["se", "(off, away)", "se"], ["va", "goes", "ir"], ["a", "to", "a"], ["otra", "another", "otro"], ["habitación", "room", "habitación"]]], ["En el último minuto, el otro equipo consigue empatar.", [["En", "in", "en"], ["el", "the", "el"], ["último", "last", "último"], ["minuto", "minute", "minuto"], ["el", "the", "el"], ["otro", "other", "otro"], ["equipo", "team", "equipo"], ["consigue", "manages", "conseguir"], ["empatar", "to tie the score", "empatar"]]], ["Al final nadie gana, pero lo pasamos muy bien.", [["Al", "in the", "al"], ["final", "end", "final"], ["nadie", "nobody", "nadie"], ["gana", "wins", "ganar"], ["pero", "but", "pero"], ["lo", "it", "lo"], ["pasamos", "we have (a time)", "pasar"], ["muy", "very", "muy"], ["bien", "well", "bien"]]]]}, {"t": "Antes del viaje", "s": [["Mañana salgo de viaje y todavía no tengo la maleta lista.", [["Mañana", "tomorrow", "mañana"], ["salgo", "I leave", "salir"], ["de", "on", "de"], ["viaje", "a trip", "viaje"], ["y", "and", "y"], ["todavía", "still", "todavía"], ["no", "not", "no"], ["tengo", "I have", "tener"], ["la", "the", "el"], ["maleta", "suitcase", "maleta"], ["lista", "ready", "listo"]]], ["Pongo toda la ropa encima de la cama para elegir.", [["Pongo", "I put", "poner"], ["toda", "all", "todo"], ["la", "the", "el"], ["ropa", "clothes", "ropa"], ["encima", "on top", "encima"], ["de", "of", "de"], ["la", "the", "el"], ["cama", "bed", "cama"], ["para", "to", "para"], ["elegir", "choose", "elegir"]]], ["Siempre llevo más camisetas de las que necesito.", [["Siempre", "always", "siempre"], ["llevo", "I take", "llevar"], ["más", "more", "más"], ["camisetas", "T-shirts", "camiseta"], ["de", "than", "de"], ["las", "the ones", "el"], ["que", "that", "que"], ["necesito", "I need", "necesitar"]]], ["Mi hermana me llama para preguntar si tengo el pasaporte.", [["Mi", "my", "mi"], ["hermana", "sister", "hermana"], ["me", "me", "me"], ["llama", "calls", "llamar"], ["para", "to", "para"], ["preguntar", "ask", "preguntar"], ["si", "if", "si"], ["tengo", "I have", "tener"], ["el", "the", "el"], ["pasaporte", "passport", "pasaporte"]]], ["Meto los zapatos en una bolsa para no ensuciar la ropa.", [["Meto", "I put", "meter"], ["los", "the", "el"], ["zapatos", "shoes", "zapato"], ["en", "in", "en"], ["una", "a", "un"], ["bolsa", "bag", "bolsa"], ["para", "so as", "para"], ["no", "not", "no"], ["ensuciar", "to dirty", "ensuciar"], ["la", "the", "el"], ["ropa", "clothes", "ropa"]]], ["La maleta está tan llena que no puedo cerrarla.", [["La", "the", "el"], ["maleta", "suitcase", "maleta"], ["está", "is", "estar"], ["tan", "so", "tan"], ["llena", "full", "lleno"], ["que", "that", "que"], ["no", "not", "no"], ["puedo", "I can", "poder"], ["cerrarla", "close it", "cerrar"]]], ["Al final saco la mitad de las cosas y todo cabe.", [["Al", "in the", "al"], ["final", "end", "final"], ["saco", "I take out", "sacar"], ["la", "the", "el"], ["mitad", "half", "mitad"], ["de", "of", "de"], ["las", "the", "el"], ["cosas", "things", "cosa"], ["y", "and", "y"], ["todo", "everything", "todo"], ["cabe", "fits", "caber"]]]]}];
+const VARS=[
+{id:"U",name:"Buttons",how:"Back, Pause and next sit above the card on the left, and the swipe is up there too.",good:"The farthest spot for your right thumb, so you only go there on purpose. If you hold the phone in your left hand, it's a bit closer."},
+{id:"X",name:"Swipe only",how:"Nothing on screen but the card. To change the sentence, reach up and swipe along the top of the card.",good:"The calmest one, and like pushing a flashcard from its top edge. But there's no pause, and nothing shows where to swipe."}];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const picks=store.get("fl.cf.picks"),notes=store.get("fl.cf.notes");
+// Timing copied from today's build
+const PACE=.9,TITLE=2500,LEAVE=1400,PEEK=3000,IDLE=90000,HOLD=450;
+const stay=n=>(1800+420*n)*(.7+Math.random()*.75)/PACE;
+
+$("grid").innerHTML=VARS.map(v=>`<article class="var" id="v${v.id}">
+<div class="vh"><h2><span class="vl">${v.id}</span>${v.name}</h2><p>${v.how}</p></div>
+<div class="ph"><div class="scr" tabindex="0" role="group" aria-label="Card ${v.id}"></div></div>
+<div class="row"><button class="fs">Try it full screen</button></div>
+<p class="info"><span>${v.good}</span></p>
+<div class="row"><button class="pick" data-id="${v.id}" aria-pressed="false">Pick</button><input class="note" id="n${v.id}" data-id="${v.id}" placeholder="Note (optional)" aria-label="Note on ${v.id}"></div>
+</article>`).join("");
+
+const BAR='<div class="ct2 mini" role="group" aria-label="Sentence controls" hidden><button class="pv" aria-label="Previous sentence">←</button><button class="pp" aria-pressed="false"></button><button class="nx" aria-label="Another sentence">→</button></div>';
+const DOTS='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg>',CROSS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
+const phones=VARS.map((v,n)=>{
+  const id="G",art=$("v"+v.id),ph=art.querySelector(".ph"),scr=art.querySelector(".scr");
+  scr.innerHTML=`<div class="tt"></div><div class="stage"><div class="set">${id==="D"?'<i class="gl l"></i><i class="gl r"></i>':""}<p class="s" lang="es"></p>${id==="M"||id[0]==="N"?`<div class="more${id==="N2"||id==="N3"?" lite":""}"><button class="mb" aria-label="Show sentence controls"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg></button>${id==="N3"?"":BAR}</div>`:""}${id==="A"?`<div class="ctl"><button class="pv" aria-label="Previous sentence">←</button><button class="nx" aria-label="Another sentence">→</button></div>`:""}</div>${id==="G"?`<div class="ct2" role="group" aria-label="Sentence controls"><button class="pv" aria-label="Previous sentence">←</button><button class="pp" aria-pressed="false">Pause</button><button class="nx" aria-label="Another sentence">→</button></div>`:""}${id==="N3"?BAR.replace("mini","mini lite below"):""}</div>${id==="E"||id==="F"?`<div class="strip${id==="F"?" left":""}" role="group" aria-label="Sentence controls"><button class="pv" aria-label="Previous sentence"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="pp" aria-label="Pause" aria-pressed="false"></button><button class="nx" aria-label="Another sentence"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>`:""}<div class="tip" hidden></div><div class="veil" hidden><b></b><span></span></div><button class="back" hidden>Close</button>`;
+  const q=s=>scr.querySelector(s),tt=q(".tt"),stage=q(".stage"),set=q(".set"),sE=q(".s"),ctl=q(".ctl"),tip=q(".tip"),veil=q(".veil"),back=q(".back"),pp=q(".pp");
+  let stopped=false;scr.classList.toggle("has",id==="E"||id==="F");scr.classList.toggle("c22",id==="G"||id==="C3"||id==="C4"||id==="M"||id[0]==="N");
+  const mini=id==="M"||id[0]==="N",more=q(".more"),mb=q(".mb"),HOLDOPEN=4000;let op=false,opT=0;
+  scr.classList.add("far","f"+v.id);const isC=true,whole=id==="C4",mv=whole?set:sE;if(whole){const u=document.createElement("i");u.className="under";stage.prepend(u);scr.classList.add("deck")}
+  const known=new Set();
+  let k=n%SETS.length,i=-1,phase="title",held=false,t=0,dur=TITLE,idle=0,peek=0,seen=new Set(),hist=[],bag=[],hinted=false,down=null,swallow=false,visible=false,busy=false;
+  const S=()=>SETS[k].s;
+  const html=j=>{let p=0;const[tx,ws]=S()[j];return ws.map(([w,m,l],x)=>{const a=tx.indexOf(w,p),o=esc(tx.slice(p,a))+`<span class="w${known.has(l)?" k":""}" data-x="${x}">${esc(w)}</span>`;p=a+w.length;return o}).join("")+esc(tx.slice(p))};
+  function draw(){if(!bag.length){bag=[...S().keys()];for(let a=bag.length-1;a>0;a--){const b=Math.floor(Math.random()*(a+1));[bag[a],bag[b]]=[bag[b],bag[a]]}}
+    const x=bag.findIndex(y=>y!==i);if(x<0){bag=[];return draw()}return bag.splice(x,1)[0]}
+  function show(j,fwd,anim){if(fwd&&i>=0)hist.push(i);i=j;phase="s";seen.add(j);t=0;dur=stay(S()[j][1].length);sE.style.cssText="";sE.innerHTML=html(j);sE.className="s";void sE.offsetWidth;
+    sE.classList.add(anim||"rise");tip.hidden=true;place();
+    if(!hinted&&!anim){hinted=true;if(id==="C4"){set.classList.add("lean");set.onanimationend=e=>{if(e.target===set)set.classList.remove("lean")}}else if(isC){sE.classList.remove("rise");sE.classList.add("lean")}if(id==="D")scr.querySelectorAll(".gl").forEach(g=>{g.classList.remove("go");g.classList.add("hint")})}}
+  // M: sit under the right end of the text; hold still while open, moving only to stay clear of a longer sentence
+  function place(){if(id!=="M"||i<0)return;let R=0;sE.querySelectorAll(".w").forEach(w=>R=Math.max(R,w.offsetLeft+w.offsetWidth));const W=set.clientWidth,rt=Math.max(6,W-Math.max(sE.offsetLeft+R+8,200)),tp=sE.offsetTop+sE.offsetHeight+2;
+    if(op){more.style.top=Math.max(parseFloat(more.style.top)||0,tp)+"px";return}more.style.bottom="auto";more.style.right=rt+"px";more.style.top=tp+"px"}
+  const shut=()=>{op=false;t=Math.min(t,Math.max(0,dur-LEAVE-1600));place()};
+  function open(x){op=false;k=x;stopped=false;i=-1;phase="title";held=false;t=0;dur=TITLE;idle=0;peek=0;seen=new Set();hist=[];bag=[];sE.innerHTML="";sE.style.cssText="";tt.textContent=SETS[k].t;paint()}
+  function touch(p){idle=0;held=true;if(p)peek=PEEK}
+  const next=a=>{touch();show(draw(),true,a);paint()};
+  const prev=a=>{touch();if(hist.length){show(hist.pop(),false,a);paint();return true}paint();return false};
+  function paint(){const intro=phase==="title";if(mini){more.style.visibility=phase==="s"?"":"hidden";more.style.opacity=busy||(down&&down.drag)?0:1;q(".ct2").hidden=!op;if(id!=="N3")mb.hidden=op;else if(mb.dataset.o!==String(op)){mb.dataset.o=op;mb.innerHTML=op?CROSS:DOTS;mb.setAttribute("aria-label",op?"Hide sentence controls":"Show sentence controls")}}tt.className="tt"+(intro?" intro":held&&peek<=0?" gone":"");sE.classList.toggle("leaving",phase==="s"&&!stopped&&dur-t<LEAVE);
+    if(pp){pp.setAttribute("aria-pressed",stopped);pp.setAttribute("aria-label",stopped?"Play":"Pause");if(pp.dataset.v!==String(stopped)){pp.dataset.v=stopped;pp.innerHTML=id==="G"?(stopped?"Play":"Pause"):stopped?'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg>'}q(".strip,.ct2").style.opacity=intro||phase==="idle"||phase==="out"?.35:""}
+    if(ctl)ctl.style.visibility=intro?"hidden":"";
+    veil.hidden=phase!=="idle"&&phase!=="out";
+    if(phase==="idle"){veil.firstChild.textContent="Paused";veil.children[1].textContent="Tap anywhere to continue"}
+    if(phase==="out"){veil.firstChild.textContent="You left the set";veil.children[1].textContent="The feed would show here. Tap for the next set."}}
+  // Flow 2.2's motion: the old sentence slides off one way and the new one comes in from the other side
+  function slide(fwd,go){sE.className="s";sE.style.transition="transform .22s ease-in,opacity .22s";sE.style.transform=`translateX(${fwd?-40:40}px)`;sE.style.opacity=0;busy=true;setTimeout(()=>{busy=false;if(phase==="s")go()},220)}
+  let was;
+  function tick(dt){if(!visible||phase==="idle"||phase==="out"||down||busy)return;if(peek>0)peek-=dt;if(stopped){paint();return}if(op){opT-=dt;if(opT<=0)shut();paint();return}t+=dt;idle+=dt;
+    if(idle>=IDLE){was=phase;phase="idle"}
+    else if(t>=dur){if(phase==="s"&&!held&&seen.size>=S().length)open((k+1)%SETS.length);else if((id==="G"||mini)&&phase==="s"){slide(true,()=>{show(draw(),true,"fr");paint()});return}else show(draw(),true)}
+    paint()}
+  const flash=c=>{if(id!=="D")return;const g=q(".gl."+c);g.classList.remove("hint","go");void g.offsetWidth;g.classList.add("go")};
+  // touches
+  function meaning(w){const[a,m]=S()[i][1][+w.dataset.x],r=w.getBoundingClientRect(),b=scr.getBoundingClientRect();tip.textContent=`${a}: ${m}`;tip.hidden=false;
+    const half=tip.offsetWidth/2+8;tip.style.left=Math.max(half,Math.min(b.width-half,r.left+r.width/2-b.left))+"px";tip.style.top=r.top-b.top-6+"px"}
+  const release=()=>{if(down)clearTimeout(down.h);down=null;tip.hidden=true};
+  stage.addEventListener("pointerdown",e=>{if(e.button||busy||!e.isPrimary)return;swallow=false;const w=e.target.closest(".w");
+    down={x:e.clientX,y:e.clientY,tm:e.timeStamp,inS:isC?(b=>e.clientY<b.top+b.height*.2&&!e.target.closest("button"))(set.getBoundingClientRect()):!!e.target.closest(".set")&&!e.target.closest("button"),drag:false};
+    if(w)down.h=setTimeout(()=>{if(down){swallow=true;down.held=true;touch();meaning(w);paint()}},HOLD)});
+  stage.addEventListener("pointermove",e=>{if(!down||!e.isPrimary)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;
+    if(!down.held&&Math.hypot(dx,dy)>10){clearTimeout(down.h);swallow=true;
+      if(isC&&down.inS&&phase==="s"&&!down.drag&&Math.abs(dx)>Math.abs(dy)){down.drag=true;try{stage.setPointerCapture(e.pointerId)}catch(_){}sE.className="s";set.classList.remove("lean")}}
+    if(down.drag){const m=dx>0&&!hist.length?dx*.2:dx*(whole?.95:.75);down.dx=dx;mv.style.transition="none";mv.style.transform=`translateX(${m}px)`+(whole?` rotate(${m*.025}deg)`:"");if(!whole)sE.style.opacity=Math.max(.15,1-Math.abs(m)/210)}});
+  function end(e){const d=down;release();if(!d||!d.drag)return;
+    const dx=d.dx||0,v=Math.abs(dx)/Math.max(1,e.timeStamp-d.tm),go=e.type==="pointerup"&&(Math.abs(dx)>55||(Math.abs(dx)>22&&v>.35))&&(dx<0||hist.length);
+    touch();mv.style.transition=`transform ${whole?.24:.17}s ease-out,opacity .17s`;
+    if(!go){mv.style.transform="";mv.style.opacity="";paint();return}
+    busy=true;if(whole)mv.style.transform=`translateX(${dx<0?-130:130}%) rotate(${dx<0?-9:9}deg)`;else{mv.style.transform=`translateX(${dx<0?-170:170}px)`;mv.style.opacity=0}
+    setTimeout(()=>{busy=false;if(whole){sE.innerHTML="";set.style.cssText=""}if(phase!=="s")return;const a=whole?"rise":dx<0?"fr":"fl";dx<0?next(a):prev(a)},whole?240:170)}
+  stage.addEventListener("pointerup",end);stage.addEventListener("pointercancel",end);
+  stage.addEventListener("pointerleave",e=>{if(down&&!down.drag)release()});
+  stage.addEventListener("contextmenu",e=>e.preventDefault());
+  stage.addEventListener("click",e=>{if(e.target.closest("button,.ct2"))return;if(swallow){swallow=false;return}if(busy)return;
+    if(id==="N3"&&op&&!e.target.closest(".set")){touch();if(!stopped)shut();paint();return}
+    if(!e.target.closest(".set")){phase="out";paint();return}
+    if(phase==="title"){touch();paint();return}
+    const w=e.target.closest(".w");
+    if(w){const l=S()[i][1][+w.dataset.x][2];known.has(l)?known.delete(l):known.add(l);sE.querySelectorAll(".w").forEach(x=>x.classList.toggle("k",known.has(S()[i][1][+x.dataset.x][2])));touch(true);paint();return}
+    if(id==="D"||id==="D2"){const b=set.getBoundingClientRect(),f=(e.clientX-b.left)/b.width;if(f>.62){flash("r");next("fr");return}if(f<.38){flash("l");prev("fl");return}}
+    if(op&&!stopped)shut();touch(true);paint()});
+  if(ctl||pp){q(".nx").onclick=()=>{if(phase!=="s"||busy)return;id==="G"||mini?slide(true,()=>next("fr")):next()};q(".pv").onclick=()=>{if(phase!=="s"||busy)return;if((id==="G"||mini)&&hist.length)slide(false,()=>prev("fl"));else prev()}}
+  if(pp)pp.onclick=()=>{if(phase!=="s")return;touch();stopped=!stopped;if(!stopped)t=Math.min(t,Math.max(0,dur-LEAVE-1600));paint()};
+  if(mini){mb.onclick=()=>{if(phase!=="s"||busy)return;touch();if(op){stopped=false;shut();paint();return}op=true;opT=HOLDOPEN;paint()};
+    if(id==="N3")q(".ct2").addEventListener("click",e=>{opT=HOLDOPEN;e.stopPropagation()});
+    more.addEventListener("click",e=>{opT=HOLDOPEN;e.stopPropagation()});document.fonts&&document.fonts.ready.then(place)}
+  veil.onclick=()=>{if(phase==="out")open((k+1)%SETS.length);else{phase=was;idle=0;paint()}};
+  scr.addEventListener("keydown",e=>{if(e.key==="Escape"&&!back.hidden)full(false);if(phase!=="s"||busy)return;if(e.key==="ArrowRight"){e.preventDefault();next()}if(e.key==="ArrowLeft"){e.preventDefault();prev()}});
+  function full(on){ph.classList.toggle("full",on);document.body.classList.toggle("lock",on);back.hidden=!on;hinted=false;if(on){visible=true;scr.focus({preventScroll:true})}open(k)}
+  art.querySelector(".fs").onclick=()=>full(true);back.onclick=()=>{full(false);art.querySelector(".fs").focus()};
+  const io=new IntersectionObserver(es=>{const r=es[es.length-1];visible=r.isIntersecting},{threshold:.5});io.observe(scr);
+  open(k);return tick});
+let last=performance.now();
+requestAnimationFrame(function loop(now){const dt=Math.min(1000,Math.max(0,now-last));last=now;phones.forEach(f=>f(dt));requestAnimationFrame(loop)});
+
+function tally(){const on=VARS.filter(v=>picks[v.id]);$("tl").textContent=on.length?"Picked: "+on.map(v=>`${v.id} (${v.name})`).join(", "):"Pick one, or pick two to combine and say how in the note.";
+  document.querySelectorAll(".pick").forEach(b=>{const y=!!picks[b.dataset.id];b.setAttribute("aria-pressed",y);b.textContent=y?"Picked":"Pick";$("v"+b.dataset.id).classList.toggle("picked",y)})}
+document.querySelectorAll(".pick").forEach(b=>b.onclick=()=>{picks[b.dataset.id]=!picks[b.dataset.id];store.set("fl.cf.picks",picks);tally()});
+document.querySelectorAll(".note").forEach(n=>{n.value=notes[n.dataset.id]||"";n.oninput=()=>{notes[n.dataset.id]=n.value;store.set("fl.cf.notes",notes)}});
+$("copy").onclick=async()=>{const L=VARS.filter(v=>picks[v.id]||notes[v.id]).map(v=>`${v.id} ${v.name}: ${picks[v.id]?"picked":"not picked"}${notes[v.id]?". Note: "+notes[v.id]:""}`);
+  const o=$("out");o.value="Buttons out of reach compare\n"+(L.join("\n")||"No picks yet");
+  try{await navigator.clipboard.writeText(o.value);$("copy").textContent="Copied"}catch(e){o.hidden=false;o.select();$("copy").textContent="Copy the text below"}
+  setTimeout(()=>$("copy").textContent="Copy picks for chat",2000)};
+tally();
+}
+</script>
+</body>
+</html>

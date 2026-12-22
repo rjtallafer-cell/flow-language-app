@@ -29,7 +29,7 @@ Reply in exactly this JSON shape and nothing else:
   ]
 }
 
-List every word of each sentence, in order, in "words" (not punctuation). "lemma" is the dictionary form: infinitive for verbs, masculine singular for adjectives, singular for nouns.
+List every word of each sentence, in order, in "words" (not punctuation). "lemma" is the dictionary form: infinitive for verbs, masculine singular for adjectives, singular for nouns. For verbs, always the plain infinitive: "me siento" is "sentar" (with "me" as its own word), "levantarla" is "levantar", a past participle such as "hecho" is "hacer". Articles are "el" or "un"; pronouns such as "me", "se", "lo" and the contractions "al" and "del" are their own dictionary form.
 
 {if retry: These problems were found in the last version. Rewrite the whole set again so none of them happen: {failure reasons}}
 

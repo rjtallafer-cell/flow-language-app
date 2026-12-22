@@ -51,18 +51,22 @@ If a choice later feels wrong in real use, it comes back here as a new compare r
 
 | Undecided behavior | Options the compare will show | Checks go into | Chosen |
 | --- | --- | --- | --- |
-| How long a sentence stays before auto-advance | Calm (8–14 s), medium (5–9 s), brisk (3–6 s), or scaled to sentence length | Set engine |  |
-| When the idle pause appears | After 2, 3 or 5 sets with no interaction, or after a set amount of time | Set engine |  |
-| When a set you’re staying on goes quiet into the idle pause | After a number of full cycles, or after a set amount of time | Set engine |  |
+| How long a sentence stays before auto-advance | Calm (8–14 s), medium (5–9 s), brisk (3–6 s), or scaled to sentence length | Set engine | Scaled to length, as in Flow 2.2: (1.8 s + 0.42 s per word, + 1.2 s with sound on) × a random 0.7–1.45, divided by pace. A pace slider in settings, 0.6× to 1.6×, default 0.9×. Robert, Dec 21, 2026 |
+| When the idle pause appears | After 2, 3 or 5 sets with no interaction, or after a set amount of time | Set engine | After 90 seconds with no touch (5 minutes during a read-aloud run), as in Flow 2.2. An untouched set moves on once each of its sentences has shown once. Robert, Dec 21, 2026 |
+| When a set you’re staying on goes quiet into the idle pause | After a number of full cycles, or after a set amount of time | Set engine | The same 90 seconds with no touch. Robert, Dec 21, 2026 |
 | What happens when the phone locks during listening | Pause everything, or keep audio playing like a podcast | Sound and listening mode |  |
 | iPhone silent switch on while listening | Play anyway, or show a small notice | Sound and listening mode |  |
-| Which feed models exist, and each one’s one-line promise | Candidates such as Fresh, Return, Revisit, Random, each shown running on a simulated history | Feed models |  |
-| How the feed handles having only a few sets | Repeat freely, space repeats out, or show a gentle “that’s all for now” | Feed models |  |
+| Which feed models exist, and each one’s one-line promise (described by the objective it serves) | Candidates: Nearby (default; building your core), Wander (widening out), Revisit (practicing what you’ve taken in, e.g. read-aloud), Random (no steering), each shown running on a simulated history | Feed models |  |
+| How the feed handles having only a few sets | Repeat with a minimum gap before any set comes back, repeat freely, or show a gentle “that’s all for now” | Feed models |  |
+| How large a share of the feed returning sets may take | At most 1 in 5, 1 in 4 or 1 in 3 of the sets shown, each shown running on a simulated history | Feed models |  |
+| How long a quickly skipped set stays less likely, and how it recovers | For a day, for three days, or until a number of other sets have been shown; recovering all at once or gradually | Feed models |  |
+| What counts as good footing in a set | A share of its words marked known (for example 60%, 70% or 80%), or that share plus having stayed with the set before, tried on real sets | Feed models; Feed and start screen |  |
 | Default known-percent for the say mark | 70%, 80% or 90% known, tried on real sets | Card view; Read-aloud |  |
 | Read-aloud phrase pace | Fixed time per phrase, scaled by phrase length, or next phrase on tap | Read-aloud |  |
 | What stays on screen after a read-aloud run | A small icon, a faded outline of the run, or a soft marker | Read-aloud |  |
 | Which non-performance stats to show | Candidates such as time spent with a set, sets returned to, first and latest visit | Settings and stats |  |
 | How your data gets backed up before syncing exists | Manual export button only, or export plus an occasional reminder | Data safety |  |
+| How you change sentences on the card (switching too easily is what distracts, so it should take a reach) | Many placements of buttons and swipes, tried in the plan chat on Dec 21 | Card view | On a phone: an option in settings, either Buttons (back, Pause and next above the card on the left, with a swipe up there too) or Swipe only (no buttons, swipe at the top). On a computer: the same buttons below the card on the left, as in Flow 2.2. The set sits on Flow 2.2’s stacked card. Robert, Dec 21, 2026 |
 | Which Spanish voice reads the audio | 3–4 voices reading the same set | Content pipeline (audio) | |
 
 The options listed are starting points. Add a row any time you hit something you aren’t sure about, and it gets a compare.
@@ -72,12 +76,12 @@ The options listed are starting points. Add a row any time you hit something you
 Features are built one at a time in this order, each starting only once its decisions are made and its checks are written. Step 0 is done.
 
 0. **App shell**: installable app, offline start, test setup, automatic checks and publishing. Done Dec 20, 2026.
-1. **Content pipeline**: topic queue, fresh draft, broad rewrite, concrete checks and fresh-eyes review, starting with 3 sets from starter topics. Text first; audio waits on the Spanish voice compare.
-2. **Set engine and card view**, text only. Waits on: auto-advance timing, when the idle pause appears, when a quiet staying set goes idle.
+1. **Content pipeline**: topic queue, fresh draft, broad rewrite, concrete checks and fresh-eyes review, starting with 3 sets from starter topics. Text first; audio waits on the Spanish voice compare. Text part done Dec 21, 2026 (3 sets accepted, 2 tossed); audio still waits on the voice compare.
+2. **Set engine and card view**, text only. Decisions made Dec 21, 2026. The stacked card and the new way to change sentences were built Dec 22, 2026. The swipe hint (the first sentence leaning once) waits on Robert's OK. Until the feed (step 5) exists, the hello screen gets a plain Start button and a settings icon (pace and in order only), and tapping outside the set returns to it. The say mark waits on its percent decision, and long-press meanings wait on step 3.
 3. **Known words, meanings and history**: marking words known, long-press meanings, and the record of what you did that the feed models will use. Waits on nothing.
 4. **Sound and listening mode**. Waits on: phone locking during listening, the iPhone silent switch.
 5. **Feed and start screen**. Waits on nothing.
-6. **Feed models**. Waits on: which models and their promises, how the feed handles few sets.
+6. **Feed models**. Waits on: which models and their promises, how the feed handles few sets, the returning-set share, how a skipped set recovers, what counts as good footing.
 7. **Read-aloud**. Waits on: the say mark's default percent, phrase pace, what stays on screen after a run.
 8. **Settings, stats, offline, data safety and a short tutorial**. Waits on: which non-performance stats, how backup works. The export backup must be in the first release Robert relies on.
 
@@ -123,6 +127,7 @@ House rules, applied in the rewrite, not the draft:
 - Mostly common everyday words; neutral Spanish understood in Spain and Latin America; no brands, rare names or slang.
 - A short Spanish title and a one-sentence Spanish description.
 - For every word, its dictionary form and a short English meaning as used in that sentence.
+- A verb's dictionary form is always the plain infinitive, also with an attached or separate pronoun ("me siento" and "sentarse" both count as "sentar"), so a known verb is tracked once. Articles are "el"/"un"; pronouns and "al"/"del" are their own dictionary form. Added Dec 21, 2026 after a review found sets mixing the two; the dictionary-form check enforces it.
 
 | Check (when … then …) | Proof |
 | --- | --- |
@@ -147,6 +152,14 @@ Your spot checks, the only content work for you:
 
 Claude Code picks the specific tools at setup and must prove each one with the planted-bad test before trusting it.
 
+Tools chosen (Dec 21, 2026), each proven by the planted-bad test:
+
+- Spelling: the Hunspell Spanish dictionary from LibreOffice.
+- Grammar (gender, number, verbs, sentence boundaries): the spaCy Spanish model (medium size).
+- Common words: the 5,000 most common Spanish dictionary forms, built once from the wordfreq word counts (subtitles, Wikipedia, books, web) and saved in the repository.
+
+Known weakness: the grammar analyzer sometimes reads a word describing a person or an action as describing the noun beside it ("Volvemos a casa cansados", "corta la cebolla muy rápido"), or a verb as an adjective ("pica"). These are false alarms: they can toss a good set, never pass a bad one. In the first run they tossed one set and cost two rewrites.
+
 ## Set engine
 
 The set engine is the heart of the app, so it is proven mostly by Auto tests that run it thousands of times at high speed, where a person could only try it a few times.
@@ -156,13 +169,17 @@ The set engine is the heart of the app, so it is proven mostly by Auto tests tha
 | When a set plays, then its sentences come in random order, and over many runs every sentence appears roughly equally | Auto: 1,000 simulated runs |
 | When a set plays, then the same sentence never shows twice in a row | Auto |
 | When “in order” is on in settings, then sentences play first to last, every time | Auto |
-| When nothing is touched, then sentences advance on random timing, never faster or slower than the agreed range | Auto: timing measured; You: does the pace feel natural? |
+| When nothing is touched, then each sentence stays (1.8 s + 0.42 s per word) × a random 0.7–1.45, divided by pace, never outside that range | Auto: timing measured; You: does the pace feel natural? |
+| When sound is on, then each sentence stays 1.2 s longer before the random spread and pace are applied | Auto |
+| When you have never moved the pace slider, then pace is 0.9× | Auto |
+| When you move the pace slider (0.6× to 1.6×), then higher pace makes sentences stay less long and lower pace longer | Auto |
+| When an untouched set has shown each of its sentences once, then the next set starts, never the same set back to back | Auto |
 | When you interact with a set, then it stays on that set and cycles it indefinitely until you move on | Auto; Video |
-| When a few sets pass with no interaction, then the idle pause screen appears, and only a tap resumes | Auto; Video |
-| When a set you were staying on goes quiet long enough, then it also falls into the idle pause | Auto |
+| When 90 seconds pass with no touch, then the idle pause screen appears, and only a tap resumes | Auto; Video |
+| When a set you were staying on gets no touch for 90 seconds, then it also falls into the idle pause | Auto |
 | When the phone locks or you switch apps, then playback pauses and resumes where it left off | You |
 
-Auto-advance timing and the idle pause trigger are still undecided; their checks come from the compares in Decisions to compare.
+Timing, the pace slider and the idle pause follow Flow 2.2, chosen by Robert on Dec 21, 2026 (see Decisions to compare).
 
 ## Card view, known words and meanings
 
@@ -172,7 +189,16 @@ The card view is proven on two fronts: Auto tests for what it shows and saves, a
 | --- | --- |
 | When a set starts, then its title plays first, then shrinks to small text at the top | Video; You |
 | When you interact and start staying on a set, then the title fades out right away, and comes back on tap or hover | Video; You |
-| When you press the sentence buttons, then the sentence changes within the same set, never to another set | Auto; You |
+| When you press next or back, then the sentence changes within the same set, never to another set, and back returns to the sentence you just saw | Auto; You |
+| When you change sentences, then next slides one way and back slides the other | Video; You |
+| When you press Pause, then the sentence stays until you press Play, back and next still work, and the 90-second idle pause does not appear | Auto; You |
+| When you’re on a phone with Buttons chosen, then back, Pause and next show above the card on the left | Auto; Video; You |
+| When you’re on a phone with Swipe only chosen, then no buttons show | Auto; Video |
+| When you swipe left or right at the top of a phone screen (above the card or on its top fifth), then the sentence changes within the same set, with either choice | Auto; You |
+| When you swipe on the sentence or anywhere lower, then the sentence does not change | Auto; You |
+| When you tap beside the buttons and miss, then you do not leave the set | Auto |
+| When you change between Buttons and Swipe only, then the choice is still there after closing and reopening the app | Auto |
+| When you’re on a computer, then the buttons sit below the card on the left, and the left and right arrow keys work too | Auto; Video; You |
 | When you look at the card, then nothing shows position (no dots) and the upcoming sentence’s text is never visible | Auto; Video |
 | When you long-press a word, then its meaning appears, and letting go hides it | Auto; You |
 | When you mark a word known, then it shows as known in every set and after closing and reopening the app | Auto |
@@ -180,6 +206,8 @@ The card view is proven on two fronts: Auto tests for what it shows and saves, a
 | When a set’s known percent passes the threshold, then the say mark appears in the “Read it all” depth label, whatever the label reads | Auto |
 | When a set is below the threshold, then the say mark is absent | Auto |
 | When you tap the set title, then a panel shows facts and a target-language description, with no stats | Auto; Video |
+
+Changing sentences takes a reach on purpose, chosen by Robert on Dec 21, 2026: easy switching pulls attention away from the sentence. Never add an easy way to switch near the thumb. “Phone” means a touch screen, and “computer” means a mouse or trackpad. Buttons is the default on a phone (Claude’s suggestion, because Swipe only shows no sign that sentences can be changed and has no pause; Robert can change it). A swipe may start on the buttons’ row, even on a button; a press that doesn’t move is still a press. The working sample’s swipe hint (the first sentence leans once) is not built until Robert confirms it. A working sample and pictures are in `docs/reference/changing-sentences/`.
 
 ## Sound and listening mode
 
@@ -220,15 +248,22 @@ Feed models are proven with made-up usage histories: we describe a learner in wo
 
 | Check (when … then …) | Proof |
 | --- | --- |
-| When a set has been interacted with often and recently, then it comes back more often in models that favor returning sets | Auto: simulated history |
+| When your interactions with a set rise compared with that set’s own past visits, then it comes back sooner; when they taper off, then the gap before it returns grows | Auto: simulated history |
+| When a set draws lots of interaction but you have little footing in it, then it does not come back sooner | Auto: simulated history |
+| When returning sets are due, then they never crowd out home sets beyond the agreed share | Auto: simulated history |
+| When you quickly skip a set, then its odds drop for a while and then recover | Auto: simulated history |
+| When the start screen picks a set, then it is always one you have good footing in | Auto: simulated history |
+| When the feed is choosing sets, then nothing in its choice rewards time spent or number of taps | Auto: simulated history |
 | When the Revisit model is chosen, then well-known sets suitable for read-aloud show up more | Auto: simulated history |
 | When “fully random” is chosen, then every set has an equal chance | Auto: 1,000 draws |
 | When you switch models, then the feed changes on the next sets, and your history is untouched | Auto |
+| When you have never chosen a model, then the default model is used | Auto |
+| When you use any model, then the app never suggests or reminds you to switch | Auto; Video |
 | When there are only a few sets, then the feed still never repeats the same set back to back | Auto |
 | When a model is chosen in settings, then there are no sliders or tweaks, only the choice of model | Auto; Video |
 | When you use a model for a week, then the feed feels like the model’s description | You: one-week diary note per model |
 
-Which models exist and their one-sentence promises are decided by a compare (see Decisions to compare); each promise is what that model’s tests check.
+A model is a phase you’re in, switched when your objectives change (for example, wanting more read-aloud practice), not a day-to-day pick. Which models exist and their one-sentence promises are decided by a compare (see Decisions to compare); each promise is what that model’s tests check.
 
 ## Read-aloud
 
@@ -245,6 +280,7 @@ Read-aloud is proven by checking the phrase-by-phrase run never shows the whole 
 | When “in order” is on, then sentences run first to last | Auto |
 | When “head start” is on, then the previous sentence’s icon stays while the next run starts below it | Video; You |
 | When the threshold is changed in start-screen settings, then the say mark appears or disappears to match | Auto |
+| When a read-aloud run gets no touch for 5 minutes, then the idle pause appears | Auto |
 | When you read aloud through 3 real sets, then the phrase pace leaves time to speak but doesn’t drag | You |
 
 No microphone or speech recognition is used, so there is nothing to prove there. If that changes, it gets its own checks first.
@@ -283,7 +319,7 @@ Standing phone checklist (run before calling any version finished):
 
 - [ ] Open the app from the home screen; nothing plays until I choose
 - [ ] Start a set; the title plays, shrinks, then fades once I interact
-- [ ] Change sentences with the buttons; tap outside to reach the feed
+- [ ] Change sentences with the buttons at the top, then with Swipe only; tap outside to reach the feed
 - [ ] Scroll the feed; it snaps cleanly and feels smooth
 - [ ] Tap a word known in the feed; it shows known in the card view too
 - [ ] Long-press a word; the meaning appears and hides

@@ -6,3 +6,5 @@ playwright-report
 *.local
 test-reports
 *.tsbuildinfo
+.venv/
+__pycache__/
