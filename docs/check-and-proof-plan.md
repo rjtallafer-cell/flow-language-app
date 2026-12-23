@@ -181,6 +181,8 @@ The set engine is the heart of the app, so it is proven mostly by Auto tests tha
 
 Timing, the pace slider and the idle pause follow Flow 2.2, chosen by Robert on Dec 21, 2026 (see Decisions to compare).
 
+“In order” is one switch for the whole app, chosen by Robert on Dec 23, 2026: reading, listening, reading aloud, the feed and the start screen all follow it. It is off until you turn it on. No mode gets its own in-order setting.
+
 ## Card view, known words and meanings
 
 The card view is proven on two fronts: Auto tests for what it shows and saves, and your hands-on checks for how its gestures and fades feel.
@@ -218,6 +220,7 @@ Sound mode is proven by checking that one tap on the card’s speaker changes th
 | When you tap the speaker on the card, then audio starts and the card, feed and start screen all switch to listening | Auto: every screen checked; Video |
 | When you mute, then every screen returns to text | Auto; Video |
 | When listening is on, then each sentence’s audio plays fully before the next one, never overlapping | Auto; You |
+| When “in order” is on, then sentences play first to last in listening too | Auto |
 | When you close and reopen the app, then it opens in the mode you left it in | Auto |
 | When Check is used in listening, then it works as Sound check did in Flow Listener | You: side by side with Flow Listener |
 | When the phone is on silent or headphones are unplugged, then the app behaves sensibly and says so | You: iPhone and Android |
@@ -238,6 +241,7 @@ The feed and start screen are proven mainly by video and by your thumb, because 
 | When you scroll the feed, then it moves only when you scroll, one set per swipe, and snaps cleanly | Video; You |
 | When you tap a word in the feed, then it toggles known or unknown, and the change shows everywhere | Auto |
 | When you long-press white space in the feed, then the mode-switch gesture works, and does nothing unwanted elsewhere | Auto; You |
+| When “in order” is on, then sets in the feed and behind the Start button play first to last too | Auto |
 | When you open search, then recent sets show first, with “see more” | Auto; Video |
 | When the idle screen shows its dashboard button, then going to the dashboard asks for confirmation, and tapping elsewhere continues | Auto; You |
 | When scrolling fast on an older phone, then it stays smooth | You: your phone; Auto: frame-rate measure in the test browser |
@@ -277,7 +281,7 @@ Read-aloud is proven by checking the phrase-by-phrase run never shows the whole 
 | When you click the finished run, then that sentence replays | Auto; You |
 | When you open the check, then “hear it” and word meanings are there, and not on the main view | Auto; Video |
 | When known words appear, then they stay highlighted, and the known/unknown toggle visibly can’t be changed here | Auto; You |
-| When “in order” is on, then sentences run first to last | Auto |
+| When “in order” is on, then sentences run first to last in read-aloud too | Auto |
 | When “head start” is on, then the previous sentence’s icon stays while the next run starts below it | Video; You |
 | When the threshold is changed in start-screen settings, then the say mark appears or disappears to match | Auto |
 | When a read-aloud run gets no touch for 5 minutes, then the idle pause appears | Auto |
@@ -292,6 +296,7 @@ These are the checks that protect you as a user: settings that stick, honest sta
 | Check (when … then …) | Proof |
 | --- | --- |
 | When you change any setting, then it is still set after closing and reopening the app | Auto: every setting |
+| When you look for “in order” in settings, then there is one switch for the whole app, not one for each mode | Auto; Video |
 | When you open stats, then the disclaimer shows first: stats aren’t evidence of progress, actual change is | Auto; Video |
 | When you add common words as known, then a confirmation step appears first | Auto |
 | When per-set known words are shown, then the counts match what you actually marked | Auto |
