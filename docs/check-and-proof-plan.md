@@ -141,14 +141,11 @@ House rules, applied in the rewrite, not the draft:
 | When a set is checked, then every word links to a dictionary form that exists | Auto |
 | When the checks run on planted bad sentences (misspellings, wrong gender, English words, no verb, too long), then every one is caught | Auto, on every change |
 | When the checks run on the prototype's sample sets, then all of them pass | Auto, on every change |
-| When a set passes the checks, then it still reads naturally and its meanings are right | Fresh-eyes review; You: spot checks |
+| When a set passes the checks, then it still reads naturally and its meanings are right | Fresh-eyes review |
 | When new sets are added, then words you already marked known stay known, and released sets never change unless you ask | Auto |
 | When audio is made, then every accepted sentence has a file that plays and says that sentence | Auto; You: listen to 10 |
 
-Your spot checks, the only content work for you:
-
-- After each generation run, the report shows 3 random accepted sets and 1 tossed set with its reasons. Skim them and flag anything off. Each flag becomes a new planted bad sentence, so the checks learn from it.
-- If you flag more than 1 of the 3 accepted sets in a run, generation pauses until the checks are improved.
+No content spot checks for Robert (his choice, Dec 23, 2026): content quality rests on the concrete checks and the fresh-eyes review. If he happens to notice a bad sentence in the app, it becomes a new planted bad sentence so the checks learn from it.
 
 Claude Code picks the specific tools at setup and must prove each one with the planted-bad test before trusting it.
 
