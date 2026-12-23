@@ -143,7 +143,7 @@ House rules, applied in the rewrite, not the draft:
 | When the checks run on the prototype's sample sets, then all of them pass | Auto, on every change |
 | When a set passes the checks, then it still reads naturally and its meanings are right | Fresh-eyes review |
 | When new sets are added, then words you already marked known stay known, and released sets never change unless you ask | Auto |
-| When audio is made, then every accepted sentence has a file that plays and says that sentence | Auto; You: listen to 10 |
+| When audio is made, then every accepted sentence has a file that plays and says that sentence | Auto |
 
 No content spot checks for Robert (his choice, Dec 23, 2026): content quality rests on the concrete checks and the fresh-eyes review. If he happens to notice a bad sentence in the app, it becomes a new planted bad sentence so the checks learn from it.
 
