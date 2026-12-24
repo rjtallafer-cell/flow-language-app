@@ -114,10 +114,17 @@ test.describe('Known words and meanings', () => {
       }
       throw new Error(`no sentence with "${lemma}" found`);
     };
+    /** Tap outside the set (back to the feed), then step into the next set in the feed. */
     const leave = async () => {
       const vp = page.viewportSize()!;
       await page.touchscreen.tap(vp.width / 2, vp.height - 20); // outside the set
-      await expect(page.getByRole('button', { name: 'Start' })).toBeVisible();
+      await page.clock.runFor(500);
+      await expect(page.getByTestId('feed-page').first()).toBeInViewport();
+      await page.getByTestId('home').evaluate((f) => f.scrollBy(0, f.clientHeight));
+      await page.clock.runFor(500);
+      const next = page.getByTestId('feed-page').nth(1);
+      await expect(next).toBeInViewport();
+      await next.locator('.fhint').tap();
     };
 
     // Mark it known in the first set.
@@ -130,7 +137,8 @@ test.describe('Known words and meanings', () => {
     const seen = new Set([first.id]);
     for (let tries = 0; seen.size < released.length && tries < 60; tries++) {
       await leave();
-      await start(page);
+      await page.clock.runFor(3000); // the title plays first
+      await expect(page.getByTestId('sentence')).toBeVisible();
       const set = await currentSet(page);
       if (seen.has(set.id)) continue;
       for (const el of await findWord()) await expect(el, `"${lemma}" known in ${set.id}`).toHaveClass(/\bk\b/);

@@ -88,13 +88,13 @@ Features are built one at a time in this order, each starting once its checks ar
 
 0. **App shell**: installable app, offline start, test setup, automatic checks and publishing. Done Dec 20, 2026.
 1. **Content pipeline**: topic queue, fresh draft, broad rewrite, concrete checks and fresh-eyes review. Text done Dec 21, 2026. Audio: the phone’s own voice is the Flow 2.2 start (step 4); recorded audio waits on the voice compare.
-2. **Set engine and card view**, text only. Built Dec 21–22, 2026, including the stacked card and the chosen ways to change sentences. Until the start screen (step 5) exists, the hello screen has a plain Start button and a settings icon, and tapping outside the set returns to it.
-3. **Known words, Check and history**: marking words known (built Dec 24, 2026), then Flow 2.2’s depth label and Check with its meanings, and the record of what you did (last sentence per set, recent sets, words met).
-4. **Sound and listening mode**, as in Flow 2.2, with the phone’s own Spanish voice.
-5. **Start screen, feed, search and the idle screen’s way home**, as in Flow 2.2. The feed’s long-press gesture waits on its decision.
-6. **Feed models**: Flow 2.2’s Nearby and Random first. Returning sets, skips and other models wait on their decisions.
-7. **Read-aloud**, as in Flow 2.2. Replaying a run by tapping it waits on a decision (Flow 2.2 doesn’t have it).
-8. **Settings, stats, offline, data safety and a short tutorial**: Flow 2.2’s settings, stats and “How it works” text. The export backup waits on its decision and must be in the first release Robert relies on.
+2. **Set engine and card view**, text only. Built Dec 21–22, 2026, including the stacked card and the chosen ways to change sentences.
+3. **Known words, Check and history**: built Dec 24, 2026 (marking words known, Flow 2.2’s depth label and Check with its meanings, words met, recent sets and the last sentence per set).
+4. **Sound and listening mode**, as in Flow 2.2, with the phone’s own Spanish voice. Built Dec 24, 2026.
+5. **Start screen, feed, search and the idle screen’s way home**, as in Flow 2.2. Built Dec 24, 2026. The feed’s long-press gesture waits on its decision.
+6. **Feed models**: Flow 2.2’s Nearby and Random built Dec 24, 2026. Returning sets, skips, other models and “the start screen’s set always comes from home sets” wait on their decisions.
+7. **Read-aloud**, as in Flow 2.2. Built Dec 24, 2026. Replaying a run by tapping it waits on a decision (Flow 2.2 doesn’t have it).
+8. **Settings, stats, offline, data safety and a short tutorial**: Flow 2.2’s settings, stats and “How it works” text built Dec 24, 2026. The export backup waits on its decision and must be in the first release Robert relies on.
 
 When a step is blocked, the next unblocked step can go first.
 
@@ -107,12 +107,12 @@ The empty app the features are built into. These checks prove it installs, opens
 | Check (when … then …) | Proof |
 | --- | --- |
 | When the app is added to a home screen, then it is named Flow and opens full-screen with its own icon | Auto (logic); You: add it to your home screen and open it |
-| When you open the app, then the hello screen says Flow | Auto |
+| When you open the app, then the start screen says Flow | Auto |
 | When you open the app, then the phone is offered everything it needs to install it and run it offline | Auto |
 | When the app has been opened once and the network goes off, then it still opens and says Flow | Auto; You: airplane mode |
-| When you open the app on a phone-size screen, then Flow shows in the middle, with nothing cut off | Video |
+| When you open the app on a phone-size screen, then the start screen shows Flow at the top, with nothing cut off | Video |
 
-The hello screen is a placeholder: it is replaced by the start screen when that feature is built.
+The hello screen was a placeholder; the start screen replaced it on Dec 24, 2026, so its two checks now name the start screen (Flow sits at the top, as in Flow 2.2, instead of in the middle).
 
 ## Content pipeline
 
@@ -262,7 +262,7 @@ The feed and start screen are proven mainly by video and by your thumb, because 
 | When you open the app, then a minimal start screen appears and nothing plays without your permission | Auto; Video |
 | When the Start button scrolls to the middle, then the screen behind it comes alive playing the set, with no card | Video; You |
 | When you tap Start, then you go to the single-set card view | Auto |
-| When you scroll up from the start screen, then the set feed appears above it | Auto; You |
+| When you swipe up from the start screen, then the set feed comes up from below it (as in Flow 2.2) | Auto; You |
 | When you scroll the feed, then it moves only when you scroll, one set per swipe, and snaps cleanly | Video; You |
 | When you tap a word in the feed, then it toggles known or unknown, and the change shows everywhere | Auto |
 | When you long-press white space in the feed, then the mode-switch gesture works, and does nothing unwanted elsewhere | Auto; You (waits on its decision: not in Flow 2.2) |
@@ -367,6 +367,7 @@ Standing phone checklist (run before calling any version finished):
 - [ ] Open the app from the home screen; nothing plays until I choose
 - [ ] Start a set; the title plays, shrinks, then fades once I interact
 - [ ] Change sentences with the buttons at the top, then with Swipe only; tap outside to reach the feed
+- [ ] Swipe up from the start screen for the feed; tap a feed page to step into its set
 - [ ] Scroll the feed; it snaps cleanly and feels smooth
 - [ ] Tap a word known in the feed; it shows known in the card view too
 - [ ] Tap Check; the yellow words and meanings appear, then close by themselves

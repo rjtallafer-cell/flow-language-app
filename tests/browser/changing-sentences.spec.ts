@@ -113,8 +113,11 @@ test.describe('Card view: changing sentences', () => {
     await expect(page.getByTestId('controls')).toHaveCount(0);
     for (const name of ['Previous sentence', 'Pause', 'Play', 'Another sentence'])
       await expect(page.getByRole('button', { name, exact: true })).toHaveCount(0);
-    // The only button left on the card view is the set title.
-    await expect(page.getByTestId('card-view').getByRole('button')).toHaveCount(1);
+    // The only buttons left on the card view are the set title, the way home, and the card's own speaker and Check.
+    const names = await page.getByTestId('card-view').getByRole('button').evaluateAll((bs) => bs.map((b) => b.getAttribute('aria-label') ?? b.textContent));
+    expect(names.map((n) => (n?.startsWith('About this set') ? 'title' : n)).sort()).toEqual(
+      ['Back to the start screen', 'Check', 'Turn sound on', 'title'].sort(),
+    );
   });
 
   test('When you swipe left or right at the top of a phone screen (above the card or on its top fifth), then the sentence changes within the same set, with either choice', async ({ page }) => {
