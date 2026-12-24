@@ -16,6 +16,15 @@ export const ALOUD_IDLE_MS = 300_000;
 export const TITLE_MS = 2500;
 export const LEAVE_MS = 1400;
 export const TITLE_PEEK_MS = 3000;
+
+// Check and taps, as in Flow 2.2: Check stays 7 s (Sound in listening 10 s); the sentence lingers 2.5 s after;
+// a tap on the card keeps the sentence at least 4.5 s; a held word's meaning shows 3 s.
+export const CHECK_MS = 7000;
+export const SOUND_CHECK_MS = 10_000;
+export const CHECK_LINGER_MS = 2500;
+export const ENGAGE_MS = 4500;
+export const TIP_MS = 3000;
+export const HOLD_MS = 480;
 // After Play, a sentence stays at least this long before moving on (as in the changing-sentences sample).
 export const RESUME_MIN_MS = LEAVE_MS + 1600;
 

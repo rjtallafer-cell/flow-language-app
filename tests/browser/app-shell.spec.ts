@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 // Each test's name is its check sentence from docs/check-and-proof-plan.md ("App shell").
 test.describe('App shell', () => {
-  test('When you open the app, then the hello screen says Flow', async ({ page }) => {
+  test('When you open the app, then the start screen says Flow', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Flow');
     await expect(page).toHaveTitle('Flow');

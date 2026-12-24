@@ -1,6 +1,6 @@
-# Content run, Dec 21, 2026: your spot checks
+# Content run, Dec 21, 2026 (record)
 
-Five starter topics went in. Three sets were accepted and two were tossed. Skim the sets below and flag anything that sounds off; each flag becomes a new planted bad sentence so the checks learn from it.
+Five starter topics went in. Three sets were accepted and two were tossed. The accepted and tossed sets are kept below as a record.
 
 ## Accepted 1: "Una tarde de lluvia" (A rainy afternoon at home)
 
