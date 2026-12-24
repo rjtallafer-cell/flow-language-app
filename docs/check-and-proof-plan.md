@@ -78,7 +78,7 @@ Features are built one at a time in this order, each starting only once its deci
 0. **App shell**: installable app, offline start, test setup, automatic checks and publishing. Done Dec 20, 2026.
 1. **Content pipeline**: topic queue, fresh draft, broad rewrite, concrete checks and fresh-eyes review, starting with 3 sets from starter topics. Text first; audio waits on the Spanish voice compare. Text part done Dec 21, 2026 (3 sets accepted, 2 tossed); audio still waits on the voice compare.
 2. **Set engine and card view**, text only. Decisions made Dec 21, 2026. The stacked card and the new way to change sentences were built Dec 22, 2026. The swipe hint (the first sentence leaning once) waits on Robert's OK. Until the feed (step 5) exists, the hello screen gets a plain Start button and a settings icon (pace and in order only), and tapping outside the set returns to it. The say mark waits on its percent decision, and long-press meanings wait on step 3.
-3. **Known words, meanings and history**: marking words known, long-press meanings, and the record of what you did that the feed models will use. Waits on nothing.
+3. **Known words, meanings and history**: marking words known, long-press meanings, and the record of what you did that the feed models will use. Waits on nothing. Marking known and meanings built Dec 24, 2026, converted from the changing-sentences sample's code (Robert's choice: reuse prototype code where appropriate); on the card, tapping a word marks it known, as in Flow 2.2. History still needs its checks written before it is built.
 4. **Sound and listening mode**. Waits on: phone locking during listening, the iPhone silent switch.
 5. **Feed and start screen**. Waits on nothing.
 6. **Feed models**. Waits on: which models and their promises, how the feed handles few sets, the returning-set share, how a skipped set recovers, what counts as good footing.
@@ -198,6 +198,7 @@ The card view is proven on two fronts: Auto tests for what it shows and saves, a
 | When you’re on a computer, then the buttons sit below the card on the left, and the left and right arrow keys work too | Auto; Video; You |
 | When you look at the card, then nothing shows position (no dots) and the upcoming sentence’s text is never visible | Auto; Video |
 | When you long-press a word, then its meaning appears, and letting go hides it | Auto; You |
+| When you tap a word on the card, then it turns known (tap again: not known), and you stay on the set | Auto; You |
 | When you mark a word known, then it shows as known in every set and after closing and reopening the app | Auto |
 | When you tap outside the set, then you return to the set feed | Auto; You |
 | When a set’s known percent passes the threshold, then the say mark appears in the “Read it all” depth label, whatever the label reads | Auto |

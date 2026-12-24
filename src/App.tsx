@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { CardView } from './CardView';
 import { SettingsSheet } from './SettingsSheet';
 import { SETS } from './content';
-import { DEFAULT_SETTINGS, loadSettings, saveSetting, type Settings } from './db';
+import { DEFAULT_SETTINGS, knownId, loadKnown, loadSettings, saveSetting, setKnown, type Settings } from './db';
 
 // Hello screen: a placeholder until the start screen and feed are built (plan step 5).
 // For now it holds a plain Start button and the settings icon.
@@ -14,7 +14,22 @@ export function App() {
 
   useEffect(() => {
     loadSettings().then(setSettings, () => {});
+    loadKnown().then(setKnownWords, () => {});
   }, []);
+
+  // Known words, by dictionary form, shared by every set.
+  const [knownWords, setKnownWords] = useState<Set<string>>(new Set());
+  const toggleKnown = (language: string, lemma: string) => {
+    const id = knownId(language, lemma);
+    const nowKnown = !knownWords.has(id);
+    setKnownWords((k) => {
+      const n = new Set(k);
+      if (nowKnown) n.add(id);
+      else n.delete(id);
+      return n;
+    });
+    void setKnown(language, lemma, nowKnown);
+  };
 
   const change = <K extends keyof Settings>(key: K, value: Settings[K]) => {
     setSettings((s) => ({ ...s, [key]: value }));
@@ -22,7 +37,16 @@ export function App() {
   };
 
   if (screen === 'card')
-    return <CardView sets={SETS} startSet={startSet} settings={settings} onExit={() => setScreen('hello')} />;
+    return (
+      <CardView
+        sets={SETS}
+        startSet={startSet}
+        settings={settings}
+        known={knownWords}
+        onToggleKnown={toggleKnown}
+        onExit={() => setScreen('hello')}
+      />
+    );
 
   return (
     <main className="hello">

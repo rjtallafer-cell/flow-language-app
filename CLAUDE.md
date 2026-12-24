@@ -33,7 +33,7 @@ Rules:
 
 ## Reference prototypes
 
-`docs/reference/` holds the Flow 2.2 and Flow Listener prototypes. Read its README before building anything with a screen. Use them for look, feel, motion and wording only; the plan wins wherever they differ, and their timings and thresholds are not decisions.
+`docs/reference/` holds the Flow 2.2 and Flow Listener prototypes. Read its README before building anything with a screen. Use them for look, feel, motion and wording; their code may also be converted into the app where appropriate (Robert, Dec 24, 2026), but every behavior still needs its check and test. The plan wins wherever they differ, and their timings and thresholds are not decisions.
 
 ## Build report (end every piece of work with this)
 

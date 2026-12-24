@@ -21,6 +21,6 @@ About the changing-sentences sample:
 
 How to use them:
 
-- They show look, feel, motion and wording. They are not code to copy: the real app is rebuilt properly, with tests.
+- They show look, feel, motion and wording. Their code may be converted into the app where appropriate (Robert, Dec 24, 2026), as long as every behavior gets its check and test.
 - Where a prototype and `docs/check-and-proof-plan.md` differ, the plan wins. Some prototype parts were later changed, and some values in them (timings, thresholds) are placeholders still waiting on a decision in the plan's "Decisions to compare" table. Never treat a prototype's value as decided.
 - If a prototype shows something the plan doesn't cover, ask Robert instead of building it.

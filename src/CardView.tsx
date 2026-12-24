@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react';
-import type { FlowSet } from './content';
+import type { FlowSet, Sentence } from './content';
+import { knownId } from './db';
 import type { Settings } from './db';
 import { useIsComputer } from './device';
 import { Player, type Snapshot } from './engine/player';
@@ -13,11 +14,29 @@ const SWIPE_DISTANCE = 55; // px a slow swipe must travel to change the sentence
 const SWIPE_FLICK = { distance: 22, speed: 0.35 }; // or a short, quick flick (px, px per ms)
 const SLIDE_OUT_MS = 220; // a button press: the old sentence slides out before the new one comes in
 const FLY_OFF_MS = 170; // a swipe: the sentence flies off the way it was pushed
+const HOLD_MS = 450; // holding a word this long shows its meaning
+
+/** The sentence split into plain text and its words, each word with its place in the word list. */
+function splitWords(s: Sentence): (string | { text: string; i: number })[] {
+  const out: (string | { text: string; i: number })[] = [];
+  let pos = 0;
+  s.words.forEach((w, i) => {
+    const at = s.text.indexOf(w.word, pos);
+    if (at < 0) return;
+    if (at > pos) out.push(s.text.slice(pos, at));
+    out.push({ text: w.word, i });
+    pos = at + w.word.length;
+  });
+  if (pos < s.text.length) out.push(s.text.slice(pos));
+  return out;
+}
 
 interface Props {
   sets: FlowSet[];
   startSet: number;
   settings: Settings;
+  known: Set<string>;
+  onToggleKnown: (language: string, lemma: string) => void;
   onExit: () => void;
 }
 
@@ -41,7 +60,7 @@ interface Drag {
 
 // The card view: the set sits on a stacked card. The title plays first, then shrinks to the top; once you're
 // staying on the set it fades, and comes back on tap or hover. Changing sentences takes a reach on purpose.
-export function CardView({ sets, startSet, settings, onExit }: Props) {
+export function CardView({ sets, startSet, settings, known, onToggleKnown, onExit }: Props) {
   const playerRef = useRef<Player | null>(null);
   if (!playerRef.current) playerRef.current = new Player(sets, settings, startSet);
   const player = playerRef.current;
@@ -61,6 +80,12 @@ export function CardView({ sets, startSet, settings, onExit }: Props) {
   const swallowClick = useRef(false);
   const pendingIn = useRef<string | null>(null);
   const shownIn = useRef({ count: -1, cls: 'rise' });
+  // Long-press a word for its meaning; letting go hides it. Nothing moves on while it shows.
+  const [tip, setTip] = useState<{ text: string; x: number; y: number } | null>(null);
+  const tipRef = useRef(false);
+  tipRef.current = !!tip;
+  const holdTimer = useRef(0);
+  const flowRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => player.updateSettings(settings), [player, settings]);
 
@@ -71,7 +96,7 @@ export function CardView({ sets, startSet, settings, onExit }: Props) {
     const frame = (now: number) => {
       const dt = Math.min(1000, Math.max(0, now - last));
       last = now;
-      if (!panelRef.current && !busy.current && !drag.current?.dragging) player.advance(dt);
+      if (!panelRef.current && !busy.current && !tipRef.current && !drag.current?.dragging) player.advance(dt);
       const snap = player.snapshot();
       const leaving = snap.phase === 'sentence' && !snap.paused && snap.remainingMs < LEAVE_MS;
       const peek = performance.now() < peekUntil.current;
@@ -142,8 +167,26 @@ export function CardView({ sets, startSet, settings, onExit }: Props) {
 
   // The swipe at the top of a phone screen: the sentence follows the finger.
   const onPointerDown = (e: PointerEvent) => {
-    if (computer || busy.current || !e.isPrimary || e.button > 0) return;
+    if (busy.current || !e.isPrimary || e.button > 0) return;
     swallowClick.current = false;
+    const word = (e.target as HTMLElement).closest<HTMLElement>('.w');
+    clearTimeout(holdTimer.current);
+    if (word) {
+      holdTimer.current = window.setTimeout(() => {
+        swallowClick.current = true; // a long press is not a tap
+        player.touch();
+        const w = sets[player.setIndex].sentences[player.sentence]?.words[Number(word.dataset.i)];
+        const r = word.getBoundingClientRect();
+        const f = flowRef.current!.getBoundingClientRect();
+        const half = Math.min(130, f.width * 0.4);
+        const x = Math.max(half, Math.min(f.width - half, r.left + r.width / 2 - f.left));
+        if (w) setTip({ text: `${w.word}: ${w.meaning}`, x, y: r.top - f.top - 6 });
+      }, HOLD_MS);
+    }
+    if (computer) {
+      drag.current = { x: e.clientX, y: e.clientY, t: e.timeStamp, inArea: false, dragging: false, dx: 0, id: e.pointerId };
+      return;
+    }
     const card = cardRef.current?.getBoundingClientRect();
     // A swipe may start anywhere up there, even on a button (a press that doesn't move is still a press).
     const inArea = !!card && e.clientY < card.top + card.height * SWIPE_AREA;
@@ -155,7 +198,8 @@ export function CardView({ sets, startSet, settings, onExit }: Props) {
     if (!d || e.pointerId !== d.id) return;
     const dx = e.clientX - d.x;
     const dy = e.clientY - d.y;
-    if (!d.dragging && Math.hypot(dx, dy) > 10) {
+    if (!d.dragging && Math.hypot(dx, dy) > 10 && !tipRef.current) {
+      clearTimeout(holdTimer.current);
       swallowClick.current = true; // a drag is never a tap
       if (d.inArea && player.phase === 'sentence' && Math.abs(dx) > Math.abs(dy)) {
         d.dragging = true;
@@ -178,6 +222,11 @@ export function CardView({ sets, startSet, settings, onExit }: Props) {
   };
 
   const onPointerEnd = (e: PointerEvent) => {
+    clearTimeout(holdTimer.current);
+    if (tipRef.current) {
+      setTip(null);
+      sync();
+    }
     const d = drag.current;
     if (!d || e.pointerId !== d.id) return;
     drag.current = null;
@@ -233,6 +282,12 @@ export function CardView({ sets, startSet, settings, onExit }: Props) {
   const onStageClick = (e: MouseEvent) => {
     const t = e.target as HTMLElement;
     if (t.closest('.ctl')) return;
+    const word = t.closest<HTMLElement>('.w');
+    if (word && player.sentence >= 0) {
+      // Tap a word: known / not known, everywhere it appears.
+      const w = sets[player.setIndex].sentences[player.sentence].words[Number(word.dataset.i)];
+      if (w) onToggleKnown(sets[player.setIndex].language, w.lemma);
+    }
     if (t.closest('.card')) {
       player.touch();
       peekTitle();
@@ -244,6 +299,7 @@ export function CardView({ sets, startSet, settings, onExit }: Props) {
 
   return (
     <div
+      ref={flowRef}
       className={`flow ${computer ? 'computer' : 'phone'}`}
       data-testid="card-view"
       data-phase={snap.phase}
@@ -275,6 +331,10 @@ export function CardView({ sets, startSet, settings, onExit }: Props) {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerEnd}
         onPointerCancel={onPointerEnd}
+        onPointerLeave={(e) => {
+          if (!drag.current?.dragging) onPointerEnd(e);
+        }}
+        onContextMenu={(e) => e.preventDefault()}
       >
         <div className="set">
           <div className="card" data-testid="card" ref={cardRef}>
@@ -285,7 +345,20 @@ export function CardView({ sets, startSet, settings, onExit }: Props) {
                 className={`s ${shownIn.current.cls} ${leaving ? 'leaving' : ''} ${out ? `out-${out}` : ''}`}
                 data-testid="sentence"
               >
-                {set.sentences[snap.sentence].text}
+                {splitWords(set.sentences[snap.sentence]).map((part, k) =>
+                  typeof part === 'string' ? (
+                    part
+                  ) : (
+                    <span
+                      key={k}
+                      className={`w ${known.has(knownId(set.language, set.sentences[snap.sentence].words[part.i].lemma)) ? 'k' : ''}`}
+                      data-i={part.i}
+                      data-testid="word"
+                    >
+                      {part.text}
+                    </span>
+                  ),
+                )}
               </p>
             )}
           </div>
@@ -316,6 +389,12 @@ export function CardView({ sets, startSet, settings, onExit }: Props) {
           )}
         </div>
       </div>
+
+      {tip && (
+        <div className="tip" role="status" data-testid="meaning" style={{ left: tip.x, top: tip.y }}>
+          {tip.text}
+        </div>
+      )}
 
       {panel && (
         <div className="sheet" onClick={() => setPanel(false)}>

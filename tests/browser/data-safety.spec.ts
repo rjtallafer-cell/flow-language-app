@@ -44,5 +44,17 @@ test.describe('Data safety', () => {
     await expect(page.getByLabel('Pace')).toHaveValue('1.4');
     await expect(page.getByLabel('In order')).toBeChecked();
     await expect(page.getByRole('radio', { name: 'Swipe only' })).toHaveAttribute('aria-checked', 'true');
+    // The upgrade added the place for known words, and it works alongside the old settings.
+    const stores = await page.evaluate(
+      () =>
+        new Promise<string[]>((resolve) => {
+          const req = indexedDB.open('flow');
+          req.onsuccess = () => {
+            resolve([...req.result.objectStoreNames]);
+            req.result.close();
+          };
+        }),
+    );
+    expect(stores.sort()).toEqual(['known', 'settings']);
   });
 });
