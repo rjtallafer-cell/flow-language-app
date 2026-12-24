@@ -127,7 +127,7 @@ How a set is made:
 3. **Broad rewrite.** A second pass, `pipeline/prompts/rewrite.md`, rewrites the whole set freely to the house rules below.
 4. **Concrete checks.** Automatic language tools test every sentence (table below).
 5. **One more chance, then out.** A failing set gets one more broad rewrite with the failure reasons. If it fails again, it is tossed and logged with why in `content/tossed.md`.
-6. **Fresh-eyes review.** A separate Claude pass that didn't write the set reads it with `pipeline/prompts/review.md` for naturalness, sense and correct meanings. It can reject a set, but can never pass one that failed a concrete check.
+6. **Fresh-eyes review.** A separate Claude pass that didn't write the set reads it with `pipeline/prompts/review.md` for naturalness, sense and correct meanings. It can reject a set, but can never pass one that failed a concrete check. It also decides on sentences the checks only mark as doubtful, and looks for two sentences run together, which the grammar analyzer can’t reliably spot (Robert, Dec 24, 2026).
 7. **Audio** is made for accepted sets once the Spanish voice is chosen.
 
 Generation runs inside Claude Code, so it costs nothing beyond the Claude plan. No AI runs inside the app itself.
@@ -149,6 +149,8 @@ House rules, applied in the rewrite, not the draft:
 | When a set is checked, then every word is a real, correctly spelled Spanish word | Auto: Spanish spelling dictionary |
 | When a set is checked, then articles, nouns and adjectives agree in gender and number | Auto: grammar analyzer reads each word's gender and number |
 | When a set is checked, then every sentence has a conjugated verb and reads as one sentence | Auto: grammar analyzer |
+| When the grammar analyzer splits a correct sentence because it takes the first word for a name (like “Cierro la puerta”), then it reads the sentence again with a small first letter, and the sentence passes | Auto |
+| When a sentence still looks split after the second reading, then it is marked doubtful for the reviewer and doesn’t fail the set, while two sentences with their own end marks still fail | Auto |
 | When a set is checked, then sentence count and lengths are within the house rules | Auto |
 | When a set is checked, then at least 90% of its words are among the 5,000 most common Spanish words | Auto: word-frequency list |
 | When a set is checked, then no sentence repeats one already in the library | Auto |

@@ -1,6 +1,6 @@
 # Fresh-eyes review prompt
 
-Run this in a separate pass (a subagent) that did not write the set and does not see the draft or the checks' results.
+Run this in a separate pass (a subagent) that did not write the set and does not see the draft or the checks' results, except any sentence the checks marked DOUBT.
 
 ---
 
@@ -17,8 +17,12 @@ For the set below, answer each question with PASS or FAIL and one short reason:
 5. Is the dictionary form (lemma) of every word correct?
 6. Is the title fitting and the description a correct, natural Spanish sentence?
 
+7. Is each sentence one complete sentence, not two run together ("Llueve mucho no tengo paraguas")? The automatic checks can't tell. If any sentences are listed as doubtful below, say for each one whether it is fine.
+
 Then give a final line: ACCEPT or REJECT. Reject if any answer is FAIL.
 
 {set JSON}
+
+Doubtful sentences (the grammar tool may have misread them): {the DOUBT lines from the check, or "none"}
 
 ---

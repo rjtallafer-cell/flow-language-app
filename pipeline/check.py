@@ -210,8 +210,26 @@ def _could_be_finite_form(word: str, lemma: str) -> bool:
     return False
 
 
+def read_sentence(text: str):
+    """Reads a sentence with the grammar analyzer. Returns its reading and any doubt for the reviewer.
+
+    A first word always has a capital letter, so the analyzer sometimes takes a verb for a name ("Cierro la puerta")
+    and splits the sentence after it. When it splits, the sentence is read again with a small first letter. If it
+    still looks split, that is a guess, not a rule: the reviewer decides (Robert, Dec 24, 2026). Two end marks or a
+    missing capital are still plain failures (see SENTENCE_SHAPE)."""
+    doc = nlp()(text)
+    first = WORD_RE.search(text)
+    if len(list(doc.sents)) == 1 or not first:
+        return doc, []
+    at = first.start()
+    again = nlp()(text[:at] + text[at].lower() + text[at + 1 :])
+    if len(list(again.sents)) == 1:
+        return again, []
+    return doc, ["may be more than one sentence (the grammar analyzer splits it); the reviewer decides"]
+
+
 def check_one_sentence(text: str, doc, words: list[dict] | None) -> list[str]:
-    """Every sentence has a conjugated verb and reads as one sentence."""
+    """Every sentence has a conjugated verb and has one sentence's capital and end mark."""
     problems = []
     if not SENTENCE_SHAPE.match(text):
         problems.append("does not read as one sentence (capital at the start, one end mark at the end)")
@@ -219,8 +237,6 @@ def check_one_sentence(text: str, doc, words: list[dict] | None) -> list[str]:
         problems.append("question has no opening ¿")
     elif text.endswith("!") and "¡" not in text:
         problems.append("exclamation has no opening ¡")
-    if len(list(doc.sents)) != 1:
-        problems.append("the grammar analyzer reads more than one sentence")
     has_verb = any("Fin" in t.morph.get("VerbForm") for t in doc)
     if not has_verb and words:
         # The analyzer sometimes reads a verb as a noun ("Mi abuela cocina mejor que nadie").
@@ -249,12 +265,13 @@ def check_length(text: str) -> list[str]:
 
 
 def check_sentence(text: str, words: list[dict] | None = None) -> dict[str, list[str]]:
-    doc = nlp()(text)
+    doc, doubts = read_sentence(text)
     return {
         "spelling": check_spelling(text),
         "agreement": check_agreement(doc),
         "verb": check_one_sentence(text, doc, words),
         "shape": check_length(text),
+        "doubts": doubts,
     }
 
 
@@ -344,6 +361,8 @@ def check_set(data: dict, path: pathlib.Path | None = None, exclude: pathlib.Pat
     results: dict[str, list[str]] = {
         "spelling": [], "agreement": [], "verb": [], "shape": [],
         "common": [], "repeats": [], "title": [], "lemmas": [], "phrases": [], "meanings": [],
+        # Not failures: sentences the analyzer is unsure about, for the fresh-eyes review to settle.
+        "doubts": [],
     }
     sentences = data.get("sentences", [])
     n = len(sentences)
@@ -485,16 +504,18 @@ def main(argv: list[str]) -> int:
             key = name if len(sets) == 1 else f"{name}#{k + 1}"
             results = check_set(one, path if len(sets) == 1 else None)
             report[key] = results
-            failed = failed or any(results.values())
+            failed = failed or any(v for k, v in results.items() if k != "doubts")
     if as_json:
         print(json.dumps(report, ensure_ascii=False, indent=1))
     else:
         for key, results in report.items():
-            bad = {k: v for k, v in results.items() if v}
+            bad = {k: v for k, v in results.items() if v and k != "doubts"}
             print(f"{'FAIL' if bad else 'PASS'}: {key}")
             for check, problems in bad.items():
                 for p in problems:
                     print(f"  [{check}] {p}")
+            for p in results["doubts"]:
+                print(f"  DOUBT for the reviewer: {p}")
     return 1 if failed else 0
 
 

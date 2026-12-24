@@ -12,7 +12,7 @@ type Word = { word: string; lemma: string; meaning: string };
 type Phrase = { start: number; end: number; text: string; meaning: string };
 type Sentence = { text: string; words?: Word[]; phrases?: Phrase[] };
 type SetData = { id: string; language: string; title: string; description?: string; meaning_style?: string; sentences: Sentence[] };
-type CheckName = 'spelling' | 'agreement' | 'verb' | 'shape' | 'common' | 'repeats' | 'title' | 'lemmas' | 'phrases' | 'meanings';
+type CheckName = 'spelling' | 'agreement' | 'verb' | 'shape' | 'common' | 'repeats' | 'title' | 'lemmas' | 'phrases' | 'meanings' | 'doubts';
 type Results = Record<CheckName, string[]>;
 
 const python = process.env.FLOW_PYTHON ?? (existsSync('.venv/bin/python') ? '.venv/bin/python' : 'python3');
@@ -28,6 +28,12 @@ const shortStories: { title: string; meaning_style: string; sentences: Sentence[
 const planted: (Sentence & { kind: string; catch: CheckName })[] = JSON.parse(
   readFileSync('pipeline/fixtures/planted-bad-sentences.json', 'utf8'),
 );
+
+// Correct sentences whose first word the grammar analyzer takes for a name, one it still splits on a second reading,
+// and real double sentences starting with the same words.
+const misread = ['Cierro los ojos porque tengo un poco de miedo.', 'Cierro la puerta cuando llego a casa.', 'Muevo los platos porque hace mucho calor.'];
+const doubtful = 'Limpio los platos cuando llego a casa.';
+const reallyTwo = ['Cierro la puerta. Mi hermano duerme.', 'Limpio los platos. Mi padre lee el periódico.', '¡Cierro la puerta! Hace mucho frío.'];
 
 const words = (text: string, lemmas: Record<string, string> = {}): Word[] =>
   (text.match(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/g) ?? []).map((w) => ({
@@ -120,6 +126,14 @@ const bad: Record<string, SetData> = {
   }),
 };
 
+// Not a bad example: a library set with one doubtful sentence swapped in, checked as a copy of that set.
+const oneDoubt = variant('one-doubt', {
+  sentences: [
+    ...base.sentences.slice(1),
+    { text: doubtful, words: words(doubtful, { limpio: 'limpiar', llego: 'llegar', los: 'el', platos: 'plato' }) },
+  ],
+});
+
 // Meaning style: one bad example per rule, on an in-sentence set (base) and on a word-by-word one.
 const wordByWord = library.find((l) => l.meaning_style === 'word-by-word')!;
 const withWord = (set: SetData, id: string, k: number, change: Partial<Word>): SetData => {
@@ -144,6 +158,7 @@ const libraryCopy = (p: SetData) => library.find((l) => l.sentences[0].text === 
 
 let sets: Record<string, Results> = {};
 let sentences: Results[] = [];
+let openings: Results[] = [];
 let meaningExamples: Record<string, string[]> = {};
 
 beforeAll(() => {
@@ -152,9 +167,13 @@ beforeAll(() => {
     sets: [
       ...library.map((data) => ({ name: `library:${data.id}`, data, in_library: true })),
       ...prototype.map((data) => ({ name: `prototype:${data.id}`, data, library_id: libraryCopy(data) })),
+      { name: 'oneDoubt', data: oneDoubt, library_id: base.id },
       ...Object.entries(bad).map(([name, data]) => ({ name: `bad:${name}`, data })),
     ],
-    sentences: planted.map(({ text, words }) => ({ text, words })),
+    sentences: [
+      ...planted.map(({ text, words }) => ({ text, words })),
+      ...[...misread, doubtful, ...reallyTwo].map((text) => ({ text, words: words(text, { cierro: 'cerrar', muevo: 'mover', limpio: 'limpiar' }) })),
+    ],
     meaning_examples: shortStories,
   };
   writeFileSync(join(dir, 'job.json'), JSON.stringify(job));
@@ -165,7 +184,8 @@ beforeAll(() => {
   if (run.status !== 0) throw new Error(`content checks did not run:\n${run.stderr}`);
   const out = JSON.parse(run.stdout);
   sets = out.sets;
-  sentences = out.sentences;
+  sentences = out.sentences.slice(0, planted.length);
+  openings = out.sentences.slice(planted.length);
   meaningExamples = out.meanings;
 }, 180_000);
 
@@ -191,6 +211,26 @@ describe('Content pipeline', () => {
     libraryPasses('verb');
     caught('noVerb', 'verb');
     caught('twoSentences', 'verb');
+  });
+
+  test('When the grammar analyzer splits a correct sentence because it takes the first word for a name (like “Cierro la puerta”), then it reads the sentence again with a small first letter, and the sentence passes', () => {
+    misread.forEach((text, i) => {
+      for (const [check, problems] of Object.entries(openings[i])) expect(problems, `${text} ${check}`).toEqual([]);
+    });
+  });
+
+  test('When a sentence still looks split after the second reading, then it is marked doubtful for the reviewer and doesn’t fail the set, while two sentences with their own end marks still fail', () => {
+    const r = openings[misread.length];
+    expect(r.doubts.length).toBe(1);
+    expect(r.verb).toEqual([]);
+    // In a whole set: one doubt, nothing failed.
+    const { doubts, ...failures } = sets.oneDoubt;
+    expect(doubts.length).toBe(1);
+    expect(doubts[0]).toContain(doubtful);
+    for (const [check, problems] of Object.entries(failures)) expect(problems, check).toEqual([]);
+    reallyTwo.forEach((text, i) => expect(openings[misread.length + 1 + i].verb.length, text).toBeGreaterThan(0));
+    // The library has no sentence still in doubt.
+    libraryPasses('doubts');
   });
 
   test('When a set is checked, then sentence count and lengths are within the house rules', () => {
