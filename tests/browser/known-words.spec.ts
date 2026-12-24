@@ -68,6 +68,8 @@ test.describe('Known words and meanings', () => {
       await expect(page.locator('[role=tooltip], [role=status], .tip, rt, ruby')).toHaveCount(0);
       for (const m of meanings) if (m.includes(' ')) expect(text).not.toContain(m);
     };
+    // Pause holds the sentence, so the holds below can't outlast its stay.
+    await page.getByRole('button', { name: 'Pause' }).click();
     for (const { el } of await wordsOnScreen(page)) {
       const b = (await el.boundingBox())!;
       const letGo = await touchHold(page, b.x + b.width / 2, b.y + b.height / 2, 1500);
