@@ -140,6 +140,8 @@ export function shapeOf(word: string) {
 export const LINKING = new Set(
   'el la los las un una unos unas lo al del a de en por para con sin sobre desde hasta entre hacia y o e ni que pero porque si como cuando me te se nos le les mi mis tu tus su sus nuestro no muy más este esta estos estas ese esa otro otra mucho cada todo toda todos dos'.split(' '),
 );
+/** Joining words. They start a new thought, so in the hold-a-word grouping they don't lean on the next word (Robert, Dec 24, 2026). */
+export const JOINING = new Set('y e o ni que pero porque si como cuando'.split(' '));
 const BREAK = /[,;:()—–"«»]/;
 
 /** A run of words, first to last, counted from 0. */
@@ -151,7 +153,9 @@ export interface Span {
 /**
  * How a sentence's words group (as in Flow 2.2). `phraseAt[i]` is the phrase meaning word i belongs to.
  * `chunks` are the likely groupings: each phrase or word, with any lone linking words before it leaning on it,
- * unless punctuation comes between.
+ * unless punctuation comes between. Reading aloud is built from them.
+ * `ties` are what a held word is likely tied to: the chunks trimmed, so a phrase with its own meaning is exactly its
+ * own words, and a joining word (“y”, “pero”) stands alone.
  */
 export function groupings(s: Sentence) {
   const n = s.words.length;
@@ -182,7 +186,18 @@ export function groupings(s: Sentence) {
     start = null;
   });
   if (start !== null) chunks.push({ a: start, b: n - 1 });
-  return { phraseAt, chunks, tail };
+  const ties: Span[] = [];
+  for (const c of chunks)
+    for (let i = c.a; i <= c.b; ) {
+      const p = phraseAt[i];
+      let b = i;
+      if (p) b = Math.min(p.end, c.b);
+      else if (!JOINING.has(s.words[i].word.toLocaleLowerCase('es')))
+        while (b < c.b && !phraseAt[b + 1] && !JOINING.has(s.words[b + 1].word.toLocaleLowerCase('es'))) b++;
+      ties.push({ a: i, b });
+      i = b + 1;
+    }
+  return { phraseAt, chunks, ties, tail };
 }
 
 /** A read-aloud phrase: a run of words, and how long it stays. */

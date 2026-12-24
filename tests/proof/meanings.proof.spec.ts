@@ -34,16 +34,16 @@ test.describe('Meanings', () => {
     await save(page, 'check-phrase-meaning');
   });
 
-  test('When you hold a word in Check, then under the word and its meaning the tip shows its likely grouping, underlined (a small linking word like “la” or “de” goes with the word after it), with the phrase’s meaning if it has one (as in Flow 2.2)', async ({ page }) => {
+  test('When you hold a word in Check, then under the word and its meaning the tip shows its likely grouping, underlined (a small linking word like “la” or “de” goes with the word after it, but a joining word like “y” or “pero” doesn’t), and a phrase with its own meaning shows exactly its own words with that meaning', async ({ page }) => {
     mkdirSync('proofs', { recursive: true });
     await page.goto('/');
-    await openSentence(page, 'es-0006', 6); // “De repente sale el sol y la calle se llena de luz.”
+    await openSentence(page, 'es-0006', 6); // “De repente sale el sol la calle se llena de luz.”
     await page.waitForTimeout(3300);
     await page.getByRole('button', { name: 'Pause' }).click();
     await page.getByRole('button', { name: 'Check' }).click();
     await page.waitForTimeout(700);
-    await holdWord(page, 7); // calle: likely grouping “y la calle”
-    await expect(page.getByTestId('tip-note')).toHaveText('likely grouping: y la calle');
+    await holdWord(page, 7); // calle: likely grouping “la calle”
+    await expect(page.getByTestId('tip-note')).toHaveText('likely grouping: la calle');
     await page.waitForTimeout(400);
     await page.screenshot({ path: 'proofs/check-hold-grouping.png' });
     await page.waitForTimeout(3000);

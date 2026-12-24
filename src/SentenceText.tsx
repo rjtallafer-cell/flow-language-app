@@ -94,7 +94,7 @@ export function SentenceText({ set, sentence, known, lib, mode, lit = -1, locked
 
   // Text and Check (as in Flow 2.2): words sit in their likely groupings; in Check, a phrase with a new word in it
   // gets one meaning across its words, and every other new word not left to work out gets its own.
-  const { phraseAt, chunks, tail } = groupings(sentence);
+  const { phraseAt, ties, tail } = groupings(sentence);
   const needs = (i: number) => !known.has(a.ids[i]) && !a.ready.has(a.ids[i]);
   const check = mode === 'check';
   const lead = typeof parts[0] === 'string' ? parts[0] : '';
@@ -106,7 +106,7 @@ export function SentenceText({ set, sentence, known, lib, mode, lit = -1, locked
   return (
     <>
       {lead}
-      {chunks.map((c) => {
+      {ties.map((c) => {
         const inner: ReactNode[] = [];
         for (let i = c.a; i <= c.b; ) {
           const p = phraseAt[i];

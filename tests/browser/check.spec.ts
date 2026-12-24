@@ -177,7 +177,7 @@ test.describe('Card view: depth label and Check', () => {
     await expect(page.getByTestId('card-view')).toHaveAttribute('data-checking', 'true');
   });
 
-  test('When you hold a word in Check, then under the word and its meaning the tip shows its likely grouping, underlined (a small linking word like “la” or “de” goes with the word after it), with the phrase’s meaning if it has one (as in Flow 2.2)', async ({ page }) => {
+  test('When you hold a word in Check, then under the word and its meaning the tip shows its likely grouping, underlined (a small linking word like “la” or “de” goes with the word after it, but a joining word like “y” or “pero” doesn’t), and a phrase with its own meaning shows exactly its own words with that meaning', async ({ page }) => {
     // "De repente sale el sol y la calle se llena de luz." Phrases: "De repente" = suddenly, "se llena de" = fills with.
     await openApp(page);
     await openSentence(page, 'es-0006', 6);
@@ -201,11 +201,11 @@ test.describe('Card view: depth label and Check', () => {
       await expect(tip).toBeVisible();
     };
     const underlined = () => page.locator('.ch.lp').evaluateAll((els) => els.map((e) => [...e.querySelectorAll('.w')].map((w) => w.textContent).join(' ')));
-    // "calle": "y" and "la" lean on it.
+    // "calle": "la" leans on it, but the joining word "y" doesn't.
     await hold(7);
     await expect(tip).toContainText('calle — street');
-    await expect(page.getByTestId('tip-note')).toHaveText('likely grouping: y la calle');
-    expect(await underlined()).toEqual(['y la calle']);
+    await expect(page.getByTestId('tip-note')).toHaveText('likely grouping: la calle');
+    expect(await underlined()).toEqual(['la calle']);
     // "llena": in the phrase "se llena de", so its meaning comes with it.
     await page.clock.runFor(3100);
     await expect(tip).toHaveCount(0);
@@ -214,6 +214,11 @@ test.describe('Card view: depth label and Check', () => {
     await expect(tip).toContainText('llena — fills');
     await expect(page.getByTestId('tip-note')).toHaveText('likely grouping: se llena de = fills with');
     expect(await underlined()).toEqual(['se llena de']);
+    // "y": a joining word stands alone.
+    await page.clock.runFor(3100);
+    await hold(5);
+    await expect(tip).toHaveText('y — and');
+    expect(await underlined()).toEqual([]);
     // "sale": a word on its own has no grouping line.
     await page.clock.runFor(3100);
     await hold(2);

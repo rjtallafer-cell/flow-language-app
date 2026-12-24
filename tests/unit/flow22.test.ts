@@ -4,7 +4,7 @@ import type { FlowSet } from '../../src/content';
 import { AloudRun, COUNT_MS } from '../../src/engine/aloud';
 import { Player } from '../../src/engine/player';
 import { ALOUD_IDLE_MS, CHECK_MS, DEFAULT_PACE, stayRange } from '../../src/engine/timing';
-import { LINKING, Library, READY_CAP, groupings, level, phrases, pickSet, splitWords } from '../../src/words';
+import { JOINING, LINKING, Library, READY_CAP, groupings, level, phrases, pickSet, splitWords } from '../../src/words';
 
 // Each test's name is its check sentence from docs/check-and-proof-plan.md (the parts converted from Flow 2.2).
 // Logic runs on simulated time and seeded random numbers, so it can be checked thousands of times.
@@ -162,6 +162,35 @@ describe('Feed models', () => {
         }
       }
     }
+  });
+});
+
+describe('Likely groupings', () => {
+  test('When a word is held in any set, then its likely grouping never puts a phrase’s meaning on extra words, and never takes in a joining word like “y” or “pero” unless that word is part of the phrase', () => {
+    const show = (id: string, n: number) => {
+      const x = SETS.find((y) => y.id === id)!.sentences[n];
+      return groupings(x).ties.map((t) => x.words.slice(t.a, t.b + 1).map((w) => w.word).join(' '));
+    };
+    // "Esta tarde llueve y no tengo ganas de salir."
+    expect(show('es-0006', 0)).toEqual(['Esta tarde', 'llueve', 'y', 'no', 'tengo ganas de', 'salir']);
+    // "Le digo que hoy no puedo, pero a lo mejor mañana."
+    expect(show('es-0006', 4)).toEqual(['Le digo', 'que', 'hoy', 'no puedo', 'pero', 'a lo mejor', 'mañana']);
+    let phrasesSeen = 0;
+    for (const set of SETS)
+      for (const x of set.sentences) {
+        const { ties } = groupings(x);
+        // Every word is in exactly one grouping, in order.
+        expect(ties.flatMap((t) => Array.from({ length: t.b - t.a + 1 }, (_, k) => t.a + k))).toEqual(x.words.map((_, k) => k));
+        for (const t of ties) {
+          const p = (x.phrases ?? []).find((q) => q.start <= t.b && q.end >= t.a);
+          if (p) {
+            phrasesSeen++;
+            expect([t.a, t.b], `${x.text}: ${p.text}`).toEqual([p.start, p.end]);
+          } else if (t.b > t.a)
+            for (let k = t.a; k <= t.b; k++) expect(JOINING.has(x.words[k].word.toLowerCase()), `${x.text}: ${x.words[k].word}`).toBe(false);
+        }
+      }
+    expect(phrasesSeen).toBeGreaterThan(20);
   });
 });
 
