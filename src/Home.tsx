@@ -33,12 +33,15 @@ interface Props {
 
 const randomOther = (count: number, not: number) => {
   if (count < 2) return 0;
+  // "Sentences in order" (one switch for the whole app): the next one in written order, looping.
+  if (inOrderNow) return (not + 1) % count;
   let n: number;
   do n = Math.floor(Math.random() * count);
   while (n === not);
   return n;
 };
 
+let inOrderNow = false;
 const TOP_ZONE = 44; // a tap or hover along the top edge shows the set's title (as in Flow 2.2)
 
 // The start screen, with the set feed below it (as in Flow 2.2): Start sits below the middle; scroll a little and
@@ -47,6 +50,7 @@ export function Home(props: Props) {
   const { sets, lib, settings, known, preview, feedFirst, covered } = props;
   const cb = useRef(props);
   cb.current = props;
+  inOrderNow = settings.inOrder;
   const feedRef = useRef<HTMLDivElement>(null);
   const dashRef = useRef<HTMLElement>(null);
   const goRef = useRef<HTMLButtonElement>(null);
@@ -57,7 +61,7 @@ export function Home(props: Props) {
     let f = from;
     for (let j = 0; j < count; j++) {
       const k = cb.current.pickNext(f);
-      out.push(makePage(k, Math.floor(Math.random() * sets[k].sentences.length)));
+      out.push(makePage(k, cb.current.settings.inOrder ? 0 : Math.floor(Math.random() * sets[k].sentences.length)));
       f = k;
     }
     return out;

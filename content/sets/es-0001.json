@@ -53,6 +53,20 @@
      "lemma": "casa",
      "meaning": "home"
     }
+   ],
+   "phrases": [
+    {
+     "start": 2,
+     "end": 3,
+     "text": "sin parar",
+     "meaning": "nonstop"
+    },
+    {
+     "start": 7,
+     "end": 8,
+     "text": "en casa",
+     "meaning": "at home"
+    }
    ]
   },
   {
@@ -198,6 +212,14 @@
      "lemma": "lado",
      "meaning": "side"
     }
+   ],
+   "phrases": [
+    {
+     "start": 4,
+     "end": 6,
+     "text": "a mi lado",
+     "meaning": "next to me"
+    }
    ]
   },
   {
@@ -247,6 +269,14 @@
      "word": "entero",
      "lemma": "entero",
      "meaning": "whole"
+    }
+   ],
+   "phrases": [
+    {
+     "start": 0,
+     "end": 1,
+     "text": "Por fin",
+     "meaning": "at last"
     }
    ]
   },
@@ -298,6 +328,14 @@
      "lemma": "descansar",
      "meaning": "rest"
     }
+   ],
+   "phrases": [
+    {
+     "start": 5,
+     "end": 7,
+     "text": "me ayuda a",
+     "meaning": "helps me"
+    }
    ]
   },
   {
@@ -342,6 +380,14 @@
      "word": "leyendo",
      "lemma": "leer",
      "meaning": "reading"
+    }
+   ],
+   "phrases": [
+    {
+     "start": 6,
+     "end": 7,
+     "text": "sigo leyendo",
+     "meaning": "I keep reading"
     }
    ]
   }

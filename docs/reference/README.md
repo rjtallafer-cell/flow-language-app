@@ -2,7 +2,7 @@
 
 Single-page prototypes made while designing the app. Open them in a browser to see and try how things should look, move and feel.
 
-- `flow-2.2.html`: the latest full prototype (start screen, card view, feed, sound/listening, read-aloud).
+- `flow-2.2.html`: the latest full prototype (start screen, card view, feed, sound/listening, read-aloud). Updated Dec 23, 2026 (copied in from PR #6 on Dec 24): a set laid out like a script ("La mesa siete": the speaker's name above a spoken line, the narrator in italics), four sets of very short sentences, a wider random time per sentence, and one "in order" switch. Its six regular sets and the one "in order" switch are built; the script set, the short-sentence sets and the wider time are not, and wait on Robert.
 - `flow-listener.html`: the earlier listening prototype. The plan's listening "Check" should work like its Sound check.
 - `changing-sentences/sample.html`: a working sample of the two phone choices Robert picked on Dec 21, 2026, on the stacked card: Buttons (labelled U) and Swipe only (labelled X). Open it on a phone and use "Try it full screen".
 

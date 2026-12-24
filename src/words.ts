@@ -136,6 +136,55 @@ export function shapeOf(word: string) {
   return SHAPES[h % SHAPES.length];
 }
 
+/** Small linking words that lean on the word after them (Flow 2.2's list, by spelling). */
+export const LINKING = new Set(
+  'el la los las un una unos unas lo al del a de en por para con sin sobre desde hasta entre hacia y o e ni que pero porque si como cuando me te se nos le les mi mis tu tus su sus nuestro no muy más este esta estos estas ese esa otro otra mucho cada todo toda todos dos'.split(' '),
+);
+const BREAK = /[,;:()—–"«»]/;
+
+/** A run of words, first to last, counted from 0. */
+export interface Span {
+  a: number;
+  b: number;
+}
+
+/**
+ * How a sentence's words group (as in Flow 2.2). `phraseAt[i]` is the phrase meaning word i belongs to.
+ * `chunks` are the likely groupings: each phrase or word, with any lone linking words before it leaning on it,
+ * unless punctuation comes between.
+ */
+export function groupings(s: Sentence) {
+  const n = s.words.length;
+  const phraseAt: (import('./content').PhraseMeaning | null)[] = new Array(n).fill(null);
+  for (const p of s.phrases ?? []) for (let i = p.start; i <= p.end && i < n; i++) phraseAt[i] = p;
+  const parts = splitWords(s);
+  const tail: string[] = new Array(n).fill('');
+  parts.forEach((p, k) => {
+    if (typeof p !== 'string') {
+      const next = parts[k + 1];
+      tail[p.i] = typeof next === 'string' ? next : '';
+    }
+  });
+  const units: Span[] = [];
+  for (let k = 0; k < n; ) {
+    const p = phraseAt[k];
+    const u = p && p.start === k ? { a: p.start, b: Math.min(p.end, n - 1) } : { a: k, b: k };
+    units.push(u);
+    k = u.b + 1;
+  }
+  const chunks: Span[] = [];
+  let start: number | null = null;
+  units.forEach((u, m) => {
+    if (start === null) start = u.a;
+    const lone = u.a === u.b && !phraseAt[u.a] && LINKING.has(s.words[u.a].word.toLocaleLowerCase('es'));
+    if (lone && m < units.length - 1 && !BREAK.test(tail[u.b])) return;
+    chunks.push({ a: start, b: u.b });
+    start = null;
+  });
+  if (start !== null) chunks.push({ a: start, b: n - 1 });
+  return { phraseAt, chunks, tail };
+}
+
 /** A read-aloud phrase: a run of words, and how long it stays. */
 export interface Phrase {
   words: { text: string; i: number; tail: string }[];
@@ -143,35 +192,31 @@ export interface Phrase {
 }
 
 /**
- * Breath groups for reading aloud: up to about four words, always broken at punctuation (as in Flow 2.2).
+ * Breath groups for reading aloud, made from the sentence's own groupings: up to about four words, always
+ * broken at punctuation, never splitting a phrase or a linking word from the word after it (as in Flow 2.2).
  * Each word gets 0.34 s + 0.03 s per letter, with a small random spread (0.92–1.08), divided by pace.
  */
 export function phrases(s: Sentence, pace: number, random: () => number = Math.random): Phrase[] {
-  const parts = splitWords(s);
-  const words: { text: string; i: number; tail: string }[] = [];
-  parts.forEach((p, k) => {
-    if (typeof p === 'string') return;
-    const next = parts[k + 1];
-    words.push({ text: p.text, i: p.i, tail: typeof next === 'string' ? next : '' });
-  });
-  const groups: (typeof words)[] = [];
-  let g: typeof words = [];
-  for (const w of words) {
-    if (g.length >= 4) {
+  const { chunks, tail } = groupings(s);
+  const groups: Span[] = [];
+  let g: Span | null = null;
+  for (const c of chunks) {
+    if (g && c.b - g.a + 1 > 4) {
       groups.push(g);
-      g = [];
+      g = null;
     }
-    g.push(w);
-    if (/[,;:.!?…]/.test(w.tail)) {
+    g = g ? { a: g.a, b: c.b } : { a: c.a, b: c.b };
+    if (/[,;:.!?…]/.test(tail[c.b])) {
       groups.push(g);
-      g = [];
+      g = null;
     }
   }
-  if (g.length) groups.push(g);
-  return groups.map((ws) => ({
-    words: ws,
-    ms: ws.reduce((t, w) => t + ((340 + 30 * w.text.length) * (0.92 + random() * 0.16)) / pace, 0),
-  }));
+  if (g) groups.push(g);
+  return groups.map(({ a, b }) => {
+    const words = [];
+    for (let i = a; i <= b; i++) words.push({ text: s.words[i].word, i, tail: tail[i] });
+    return { words, ms: words.reduce((t, w) => t + ((340 + 30 * w.text.length) * (0.92 + random() * 0.16)) / pace, 0) };
+  });
 }
 
 /** Lowercase without accents, for search. */

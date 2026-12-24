@@ -169,8 +169,12 @@ test.describe('Read-aloud', () => {
     for (const { w, i } of unknownShown) {
       const el = page.getByTestId('sentence').locator(`[data-i="${i}"]`);
       const yellow = await el.evaluate((e) => e.classList.contains('t'));
-      const meaning = await el.evaluate((e) => (e.parentElement?.tagName === 'RUBY' ? e.parentElement.querySelector('rt')?.textContent : null));
-      expect(yellow || meaning === w.meaning, `${w.word}: yellow or its meaning`).toBe(true);
+      const meaning = await el.evaluate((e) =>
+        e.parentElement?.tagName === 'RUBY' && !e.parentElement.classList.contains('ph') ? e.parentElement.querySelector('rt')?.textContent : null,
+      );
+      const phrase = (s.phrases ?? []).find((p) => i >= p.start && i <= p.end);
+      const phraseMeaning = await el.evaluate((e) => e.closest('ruby.ph')?.querySelector(':scope > rt')?.textContent ?? null);
+      expect(yellow || meaning === w.meaning || (!!phrase && phraseMeaning === phrase.meaning), `${w.word}: yellow, its meaning, or its phrase's meaning`).toBe(true);
     }
   });
 
@@ -208,7 +212,7 @@ test.describe('Read-aloud', () => {
       if (share >= at) await expect(page.getByTestId('say-mark'), `${at}%`).toBeVisible();
       else await expect(page.getByTestId('say-mark'), `${at}%`).toHaveCount(0);
       await page.getByRole('button', { name: 'Back to the start screen' }).click();
-      await page.getByRole('button', { name: 'Go' }).click();
+      await page.getByRole('button', { name: 'Go', exact: true }).click();
     }
   });
 });

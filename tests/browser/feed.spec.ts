@@ -102,7 +102,7 @@ test.describe('Start screen', () => {
     const set = await cardSet(page);
     const { n } = await cardSentence(page);
     await page.getByRole('button', { name: 'Back to the start screen' }).click();
-    await page.getByRole('button', { name: 'Go' }).click();
+    await page.getByRole('button', { name: 'Go', exact: true }).click();
     await expect(page.getByTestId('start-screen')).toBeInViewport();
     await expect(page.getByTestId('preview')).toHaveAttribute('data-set', set.id);
     await expect(page.getByTestId('preview-sentence')).toHaveText(set.sentences[n].text);
@@ -256,7 +256,7 @@ test.describe('Feed', () => {
       await expect(page.getByTestId('card-view')).toHaveAttribute('data-set', set.id);
     }
     await page.getByRole('button', { name: 'Back to the start screen' }).click();
-    await page.getByRole('button', { name: 'Go' }).click();
+    await page.getByRole('button', { name: 'Go', exact: true }).click();
     await expect(page.getByTestId('start-screen')).toBeInViewport();
     await expect(page.getByTestId('card-view')).toHaveCount(0);
   });
@@ -285,7 +285,7 @@ test.describe('Search', () => {
     await holdTime(page);
     const a = await cardSet(page);
     await page.getByRole('button', { name: 'Back to the start screen' }).click();
-    await page.getByRole('button', { name: 'Go' }).click();
+    await page.getByRole('button', { name: 'Go', exact: true }).click();
     await page.getByRole('button', { name: 'Find by what you remember' }).click();
     const dlg = page.getByRole('dialog', { name: 'Find by what you remember' });
     await expect(dlg.getByText('Recent sets')).toBeVisible();
@@ -350,9 +350,15 @@ test.describe('Feed models', () => {
     await openSettings(page);
     const group = page.locator('.grp').filter({ has: page.getByRole('radiogroup', { name: 'How sets are picked' }) });
     await expect(group.getByRole('radio')).toHaveCount(2);
-    await expect(group.locator('input')).toHaveCount(0);
-    await expect(group.getByRole('slider')).toHaveCount(0);
-    await expect(group.getByRole('checkbox')).toHaveCount(0);
+    // The group's only other control is the app-wide “Sentences in order” switch (placed here as in Flow 2.2),
+    // which isn't part of any model; no sliders, and nothing that tunes a model, for either model.
+    for (const model of ['Nearby', 'Random']) {
+      await group.getByRole('radio', { name: model }).click();
+      await expect(group.locator('input')).toHaveCount(1);
+      await expect(group.getByLabel('Sentences in order')).toHaveCount(1);
+      await expect(group.getByRole('slider')).toHaveCount(0);
+      await expect(page.getByRole('dialog', { name: 'Settings and stats' }).getByRole('slider')).toHaveCount(2); // pace and “Offer it once”, elsewhere
+    }
   });
 
   test('When you switch models, then the feed changes on the next sets, and your history is untouched', async ({ page }) => {
@@ -362,7 +368,7 @@ test.describe('Feed models', () => {
     await page.getByRole('button', { name: 'Another sentence' }).click();
     await page.clock.runFor(400);
     await page.getByRole('button', { name: 'Back to the start screen' }).click();
-    await page.getByRole('button', { name: 'Go' }).click();
+    await page.getByRole('button', { name: 'Go', exact: true }).click();
     await page.waitForTimeout(300);
     const visits = await readTable(page, 'visits');
     const met = await readTable(page, 'met');

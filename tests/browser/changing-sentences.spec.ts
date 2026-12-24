@@ -148,6 +148,9 @@ test.describe('Card view: changing sentences', () => {
     for (const choice of ['Buttons', 'Swipe only'] as const) {
       await openCard(page, choice);
       await holdTime(page);
+      // Pause (P), so a short sentence can't move on by itself mid-check; swipes still change sentences while paused.
+      await page.keyboard.press('p');
+      await expect(page.getByTestId('card-view')).toHaveAttribute('data-paused', 'true');
       const card = await cardBox(page);
       const vp = page.viewportSize()!;
       const s = (await sentence(page).boundingBox())!;

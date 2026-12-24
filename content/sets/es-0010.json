@@ -1,0 +1,284 @@
+{
+ "id": "es-0010",
+ "language": "es",
+ "topic": "Grandmother's soup",
+ "title": "La sopa de la abuela",
+ "description": "Cada sábado, alguien cocina una sopa con su abuela, que nunca usa recetas.",
+ "source": "Flow 2.2 sample set, imported at Robert's request on Dec 24, 2026",
+ "sentences": [
+  {
+   "text": "Mi abuela cocina mejor que nadie.",
+   "words": [
+    {
+     "word": "Mi",
+     "lemma": "mi",
+     "meaning": "my"
+    },
+    {
+     "word": "abuela",
+     "lemma": "abuela",
+     "meaning": "grandmother"
+    },
+    {
+     "word": "cocina",
+     "lemma": "cocinar",
+     "meaning": "cooks"
+    },
+    {
+     "word": "mejor",
+     "lemma": "mejor",
+     "meaning": "best / better"
+    },
+    {
+     "word": "que",
+     "lemma": "que",
+     "meaning": "that"
+    },
+    {
+     "word": "nadie",
+     "lemma": "nadie",
+     "meaning": "nobody"
+    }
+   ],
+   "phrases": [
+    {
+     "start": 3,
+     "end": 5,
+     "text": "mejor que nadie",
+     "meaning": "better than anyone"
+    }
+   ]
+  },
+  {
+   "text": "Cada sábado hacemos una sopa juntos.",
+   "words": [
+    {
+     "word": "Cada",
+     "lemma": "cada",
+     "meaning": "each"
+    },
+    {
+     "word": "sábado",
+     "lemma": "sábado",
+     "meaning": "Saturday"
+    },
+    {
+     "word": "hacemos",
+     "lemma": "hacer",
+     "meaning": "we make"
+    },
+    {
+     "word": "una",
+     "lemma": "un",
+     "meaning": "a"
+    },
+    {
+     "word": "sopa",
+     "lemma": "sopa",
+     "meaning": "soup"
+    },
+    {
+     "word": "juntos",
+     "lemma": "junto",
+     "meaning": "together"
+    }
+   ]
+  },
+  {
+   "text": "Ella me dice qué verduras tengo que cortar.",
+   "words": [
+    {
+     "word": "Ella",
+     "lemma": "ella",
+     "meaning": "she"
+    },
+    {
+     "word": "me",
+     "lemma": "me",
+     "meaning": "me"
+    },
+    {
+     "word": "dice",
+     "lemma": "decir",
+     "meaning": "says"
+    },
+    {
+     "word": "qué",
+     "lemma": "qué",
+     "meaning": "what"
+    },
+    {
+     "word": "verduras",
+     "lemma": "verdura",
+     "meaning": "vegetables"
+    },
+    {
+     "word": "tengo",
+     "lemma": "tener",
+     "meaning": "I have"
+    },
+    {
+     "word": "que",
+     "lemma": "que",
+     "meaning": "that"
+    },
+    {
+     "word": "cortar",
+     "lemma": "cortar",
+     "meaning": "to cut"
+    }
+   ],
+   "phrases": [
+    {
+     "start": 5,
+     "end": 6,
+     "text": "tengo que",
+     "meaning": "I have to"
+    }
+   ]
+  },
+  {
+   "text": "Nunca usa recetas, todo está en su cabeza.",
+   "words": [
+    {
+     "word": "Nunca",
+     "lemma": "nunca",
+     "meaning": "never"
+    },
+    {
+     "word": "usa",
+     "lemma": "usar",
+     "meaning": "uses"
+    },
+    {
+     "word": "recetas",
+     "lemma": "receta",
+     "meaning": "recipes"
+    },
+    {
+     "word": "todo",
+     "lemma": "todo",
+     "meaning": "everything"
+    },
+    {
+     "word": "está",
+     "lemma": "estar",
+     "meaning": "is"
+    },
+    {
+     "word": "en",
+     "lemma": "en",
+     "meaning": "in"
+    },
+    {
+     "word": "su",
+     "lemma": "su",
+     "meaning": "his / her"
+    },
+    {
+     "word": "cabeza",
+     "lemma": "cabeza",
+     "meaning": "head"
+    }
+   ]
+  },
+  {
+   "text": "La casa huele a ajo y a cebolla.",
+   "words": [
+    {
+     "word": "La",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "casa",
+     "lemma": "casa",
+     "meaning": "house"
+    },
+    {
+     "word": "huele",
+     "lemma": "oler",
+     "meaning": "smells"
+    },
+    {
+     "word": "a",
+     "lemma": "a",
+     "meaning": "to"
+    },
+    {
+     "word": "ajo",
+     "lemma": "ajo",
+     "meaning": "garlic"
+    },
+    {
+     "word": "y",
+     "lemma": "y",
+     "meaning": "and"
+    },
+    {
+     "word": "a",
+     "lemma": "a",
+     "meaning": "to"
+    },
+    {
+     "word": "cebolla",
+     "lemma": "cebolla",
+     "meaning": "onion"
+    }
+   ],
+   "phrases": [
+    {
+     "start": 2,
+     "end": 3,
+     "text": "huele a",
+     "meaning": "smells of"
+    }
+   ]
+  },
+  {
+   "text": "Después comemos despacio y hablamos de la familia.",
+   "words": [
+    {
+     "word": "Después",
+     "lemma": "después",
+     "meaning": "after"
+    },
+    {
+     "word": "comemos",
+     "lemma": "comer",
+     "meaning": "we eat"
+    },
+    {
+     "word": "despacio",
+     "lemma": "despacio",
+     "meaning": "slowly"
+    },
+    {
+     "word": "y",
+     "lemma": "y",
+     "meaning": "and"
+    },
+    {
+     "word": "hablamos",
+     "lemma": "hablar",
+     "meaning": "we talk"
+    },
+    {
+     "word": "de",
+     "lemma": "de",
+     "meaning": "of"
+    },
+    {
+     "word": "la",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "familia",
+     "lemma": "familia",
+     "meaning": "family"
+    }
+   ]
+  }
+ ]
+}

@@ -152,23 +152,21 @@ test.describe('Settings', () => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Settings' }).click();
     await page.getByLabel('Pace').fill('1.3');
-    await page.getByLabel('In order', { exact: true }).check();
+    await page.getByLabel('Sentences in order').check();
     await expect(page.getByTestId('pace-value')).toHaveText('1.3×');
     // The settings converted from Flow 2.2 too (sound is switched on the card; checked in its own test).
     await page.getByRole('radio', { name: 'Random' }).click();
     await page.getByLabel('Offer it once').fill('75');
-    await page.getByLabel('Read aloud in order').check();
     await page.getByLabel('Head start').check();
     await page.waitForTimeout(300); // let the save finish
     await page.reload();
     await page.getByRole('button', { name: 'Settings' }).click();
     await expect(page.getByLabel('Pace')).toHaveValue('1.3');
     await expect(page.getByTestId('pace-value')).toHaveText('1.3×');
-    await expect(page.getByLabel('In order', { exact: true })).toBeChecked();
+    await expect(page.getByLabel('Sentences in order')).toBeChecked();
     await expect(page.getByRole('radio', { name: 'Random' })).toHaveAttribute('aria-checked', 'true');
     await expect(page.getByLabel('Offer it once')).toHaveValue('75');
     await expect(page.getByTestId('aloud-at-value')).toHaveText('75%');
-    await expect(page.getByLabel('Read aloud in order')).toBeChecked();
     await expect(page.getByLabel('Head start')).toBeChecked();
     // And the saved setting is what the card view plays with: in order means the first sentence first.
     await page.getByRole('button', { name: 'Close' }).click();

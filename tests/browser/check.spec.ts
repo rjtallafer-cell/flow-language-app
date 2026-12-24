@@ -7,6 +7,7 @@ import {
   holdTime,
   openApp,
   pass,
+  openSentence,
   readTable,
   startCard,
 } from './helpers';
@@ -20,8 +21,12 @@ async function wordsOnCard(page: Page) {
   for (const el of await page.getByTestId('sentence').getByTestId('word').all()) {
     const i = Number(await el.getAttribute('data-i'));
     const cls = (await el.getAttribute('class')) ?? '';
-    const meaning = await el.evaluate((e) => (e.parentElement?.tagName === 'RUBY' ? e.parentElement.querySelector('rt')?.textContent ?? null : null));
-    out.push({ el, i, w: s.words[i], known: /\bk\b/.test(cls), yellow: /\bt\b/.test(cls), meaning });
+    // Its own meaning sits in a ruby around just this word; a phrase's meaning sits in a ruby around the phrase.
+    const meaning = await el.evaluate((e) =>
+      e.parentElement?.tagName === 'RUBY' && !e.parentElement.classList.contains('ph') ? e.parentElement.querySelector('rt')?.textContent ?? null : null,
+    );
+    const phraseMeaning = await el.evaluate((e) => e.closest('ruby.ph')?.querySelector(':scope > rt')?.textContent ?? null);
+    out.push({ el, i, w: s.words[i], known: /\bk\b/.test(cls), yellow: /\bt\b/.test(cls), meaning, phraseMeaning });
   }
   return out;
 }
@@ -30,11 +35,22 @@ async function wordsOnCard(page: Page) {
 async function expectCheckShows(page: Page, known: Set<string>) {
   const { s } = await cardSentence(page);
   const { ready } = expectedReady(s.words, known);
+  const needs = (i: number) => !known.has(s.words[i].lemma) && !ready.has(s.words[i].lemma);
   for (const x of await wordsOnCard(page)) {
     const k = known.has(x.w.lemma);
+    const phrase = (s.phrases ?? []).find((p) => x.i >= p.start && x.i <= p.end);
     expect(x.known, `${x.w.word} green when known`).toBe(k);
     expect(x.yellow, `${x.w.word} yellow when it's a word to work out`).toBe(!k && ready.has(x.w.lemma));
-    expect(x.meaning, `${x.w.word} meaning above it`).toBe(!k && !ready.has(x.w.lemma) ? x.w.meaning : null);
+    if (phrase) {
+      // A phrase with a not-known word in it gets one meaning across its words, and its words none of their own.
+      let any = false;
+      for (let j = phrase.start; j <= phrase.end; j++) any = any || needs(j);
+      expect(x.meaning, `${x.w.word} (in “${phrase.text}”) has no meaning of its own`).toBe(null);
+      expect(x.phraseMeaning, `“${phrase.text}” meaning across its words`).toBe(any ? phrase.meaning : null);
+    } else {
+      expect(x.meaning, `${x.w.word} meaning above it`).toBe(needs(x.i) ? x.w.meaning : null);
+      expect(x.phraseMeaning).toBe(null);
+    }
   }
 }
 
@@ -103,6 +119,34 @@ test.describe('Card view: depth label and Check', () => {
     await expect(page.locator('rt')).toHaveCount(0);
   });
 
+  test('When you tap Check on a sentence with a phrase in it, then the phrase gets one meaning across its words (as in Flow 2.2)', async ({ page }) => {
+    // Supporting test for the Check sentence above: "Le digo que hoy no puedo, pero a lo mejor mañana."
+    await openApp(page);
+    await openSentence(page, 'es-0006', 4);
+    await pass(page, 3000);
+    await expect(page.getByTestId('sentence')).toBeVisible();
+    await holdTime(page);
+    await page.getByRole('button', { name: 'Pause' }).click();
+    const { s } = await cardSentence(page);
+    expect(s.text).toBe('Le digo que hoy no puedo, pero a lo mejor mañana.');
+    await page.getByRole('button', { name: 'Check' }).click();
+    await expectCheckShows(page, new Set());
+    const maybe = page.locator('ruby.ph').filter({ hasText: 'a lo mejor' });
+    await expect(maybe.locator(':scope > rt')).toHaveText('maybe');
+    await expect(maybe.getByTestId('word')).toHaveText(['a', 'lo', 'mejor']);
+    // One meaning, sitting over the three words together.
+    const rt = (await maybe.locator(':scope > rt').boundingBox())!;
+    const first = (await maybe.getByTestId('word').first().boundingBox())!;
+    const last = (await maybe.getByTestId('word').last().boundingBox())!;
+    expect(rt.y + rt.height).toBeLessThanOrEqual(first.y + first.height / 2);
+    expect(rt.x + rt.width / 2).toBeGreaterThan(first.x);
+    expect(rt.x + rt.width / 2).toBeLessThan(last.x + last.width);
+    // Once all three are known, the phrase's meaning is gone.
+    for (const w of ['a', 'lo', 'mejor']) await maybe.getByTestId('word').filter({ hasText: new RegExp(`^${w}$`) }).click();
+    await expect(page.locator('ruby.ph').filter({ hasText: 'a lo mejor' })).toHaveCount(0);
+    await expect(page.locator('.ph').filter({ hasText: 'a lo mejor' }).locator('rt')).toHaveCount(0);
+  });
+
   test('When Check is open and you hold a word, then its meaning shows above it for 3 seconds (as in Flow 2.2)', async ({ page }) => {
     await openApp(page);
     await startCard(page);
@@ -120,7 +164,7 @@ test.describe('Card view: depth label and Check', () => {
     await page.clock.runFor(600);
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     const tip = page.getByTestId('tip');
-    await expect(tip).toHaveText(`${x.w.word} — ${x.w.meaning}`);
+    await expect(tip.locator(':scope')).toContainText(`${x.w.word.toLocaleLowerCase('es')} — ${x.w.meaning}`);
     // Above the word.
     const tb = (await tip.boundingBox())!;
     expect(tb.y + tb.height).toBeLessThanOrEqual(b.y + 2);
@@ -131,6 +175,51 @@ test.describe('Card view: depth label and Check', () => {
     await page.clock.runFor(300);
     await expect(tip).toHaveCount(0);
     await expect(page.getByTestId('card-view')).toHaveAttribute('data-checking', 'true');
+  });
+
+  test('When you hold a word in Check, then under the word and its meaning the tip shows its likely grouping, underlined (a small linking word like “la” or “de” goes with the word after it), with the phrase’s meaning if it has one (as in Flow 2.2)', async ({ page }) => {
+    // "De repente sale el sol y la calle se llena de luz." Phrases: "De repente" = suddenly, "se llena de" = fills with.
+    await openApp(page);
+    await openSentence(page, 'es-0006', 6);
+    await pass(page, 3000);
+    await expect(page.getByTestId('sentence')).toBeVisible();
+    await holdTime(page);
+    await page.getByRole('button', { name: 'Pause' }).click();
+    const { s } = await cardSentence(page);
+    expect(s.text).toBe('De repente sale el sol y la calle se llena de luz.');
+    await page.getByRole('button', { name: 'Check' }).click();
+    await page.evaluate(() => document.fonts.ready);
+    const cdp = await page.context().newCDPSession(page);
+    const tip = page.getByTestId('tip');
+    const hold = async (i: number) => {
+      const el = page.getByTestId('sentence').locator(`[data-i="${i}"]`);
+      await el.evaluate((e) => Promise.all(e.closest('[data-testid=sentence]')!.getAnimations({ subtree: true }).map((a) => a.finished)));
+      const b = (await el.boundingBox())!;
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: b.x + b.width / 2, y: b.y + b.height / 2 }] });
+      await page.clock.runFor(600);
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await expect(tip).toBeVisible();
+    };
+    const underlined = () => page.locator('.ch.lp').evaluateAll((els) => els.map((e) => [...e.querySelectorAll('.w')].map((w) => w.textContent).join(' ')));
+    // "calle": "y" and "la" lean on it.
+    await hold(7);
+    await expect(tip).toContainText('calle — street');
+    await expect(page.getByTestId('tip-note')).toHaveText('likely grouping: y la calle');
+    expect(await underlined()).toEqual(['y la calle']);
+    // "llena": in the phrase "se llena de", so its meaning comes with it.
+    await page.clock.runFor(3100);
+    await expect(tip).toHaveCount(0);
+    expect(await underlined()).toEqual([]);
+    await hold(9);
+    await expect(tip).toContainText('llena — fills');
+    await expect(page.getByTestId('tip-note')).toHaveText('likely grouping: se llena de = fills with');
+    expect(await underlined()).toEqual(['se llena de']);
+    // "sale": a word on its own has no grouping line.
+    await page.clock.runFor(3100);
+    await hold(2);
+    await expect(tip).toHaveText('sale — comes out');
+    await expect(page.getByTestId('tip-note')).toHaveCount(0);
+    expect(await underlined()).toEqual([]);
   });
 
   test('When Check is open and you tap a word, then it turns known or not known as usual, and the check redraws to match (as in Flow 2.2)', async ({ page }) => {
@@ -200,7 +289,7 @@ test.describe('Card view: depth label and Check', () => {
     const nB = (await cardSentence(page)).n;
     // Home, then search: recent sets, most recent first, each at the sentence you were last on.
     await page.getByRole('button', { name: 'Back to the start screen' }).click();
-    await page.getByRole('button', { name: 'Go' }).click();
+    await page.getByRole('button', { name: 'Go', exact: true }).click();
     await page.getByRole('button', { name: 'Find by what you remember' }).click();
     const hits = page.getByTestId('hit');
     await expect(hits.nth(0)).toHaveAttribute('data-set', b.id);

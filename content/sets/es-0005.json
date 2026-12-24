@@ -63,6 +63,14 @@
      "lemma": "listo",
      "meaning": "ready"
     }
+   ],
+   "phrases": [
+    {
+     "start": 1,
+     "end": 3,
+     "text": "salgo de viaje",
+     "meaning": "I leave on a trip"
+    }
    ]
   },
   {
@@ -118,6 +126,14 @@
      "lemma": "elegir",
      "meaning": "choose"
     }
+   ],
+   "phrases": [
+    {
+     "start": 4,
+     "end": 5,
+     "text": "encima de",
+     "meaning": "on top of"
+    }
    ]
   },
   {
@@ -162,6 +178,14 @@
      "word": "necesito",
      "lemma": "necesitar",
      "meaning": "I need"
+    }
+   ],
+   "phrases": [
+    {
+     "start": 4,
+     "end": 6,
+     "text": "de las que",
+     "meaning": "than"
     }
    ]
   },
@@ -278,6 +302,14 @@
      "lemma": "ropa",
      "meaning": "clothes"
     }
+   ],
+   "phrases": [
+    {
+     "start": 6,
+     "end": 7,
+     "text": "para no",
+     "meaning": "so as not to"
+    }
    ]
   },
   {
@@ -327,6 +359,14 @@
      "word": "cerrarla",
      "lemma": "cerrar",
      "meaning": "close it"
+    }
+   ],
+   "phrases": [
+    {
+     "start": 3,
+     "end": 5,
+     "text": "tan llena que",
+     "meaning": "so full that"
     }
    ]
   },
@@ -387,6 +427,20 @@
      "word": "cabe",
      "lemma": "caber",
      "meaning": "fits"
+    }
+   ],
+   "phrases": [
+    {
+     "start": 0,
+     "end": 1,
+     "text": "Al final",
+     "meaning": "in the end"
+    },
+    {
+     "start": 3,
+     "end": 5,
+     "text": "la mitad de",
+     "meaning": "half of"
     }
    ]
   }

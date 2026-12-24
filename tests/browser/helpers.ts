@@ -13,7 +13,7 @@ export interface SetFile {
   title: string;
   description: string;
   language: string;
-  sentences: { text: string; words: Word[] }[];
+  sentences: { text: string; words: Word[]; phrases?: { start: number; end: number; text: string; meaning: string }[] }[];
 }
 export const released = Object.keys(JSON.parse(readFileSync('content/released.json', 'utf8')));
 export const SET_LIST: SetFile[] = released
@@ -34,6 +34,14 @@ export function expectedReady(words: Word[], known: Set<string>) {
     (a, b) => (FREQ.get(b) ?? 0) - (FREQ.get(a) ?? 0) || a.length - b.length,
   );
   return { lv, ready: new Set(unknown.slice(0, [0, 1, 2, 3, 3][lv])), unknown };
+}
+
+/** Open a set at one of its sentences through search (real time; install the clock afterwards if needed). */
+export async function openSentence(page: Page, setId: string, n: number) {
+  const text = SETS[setId].sentences[n].text;
+  await page.getByRole('button', { name: 'Find by what you remember' }).click();
+  await page.getByRole('searchbox').fill(text.replace(/[¿¡.,!?]/g, '').split(' ').slice(0, 4).join(' '));
+  await page.locator(`[data-testid=hit][data-set="${setId}"][data-sentence="${n}"]`).first().click();
 }
 
 export const DEPTH = ['', 'Catch one word', 'Gist + targets', 'Close read', 'Read it all'];

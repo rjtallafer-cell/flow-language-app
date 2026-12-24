@@ -1,0 +1,561 @@
+{
+ "id": "es-0006",
+ "language": "es",
+ "topic": "A new café opens nearby",
+ "title": "La cafetería nueva",
+ "description": "Un amigo abre una cafetería y, cuando sale el sol, alguien va a probar el café.",
+ "source": "Flow 2.2 sample set, imported at Robert's request on Dec 24, 2026",
+ "sentences": [
+  {
+   "text": "Esta tarde llueve y no tengo ganas de salir.",
+   "words": [
+    {
+     "word": "Esta",
+     "lemma": "este",
+     "meaning": "this"
+    },
+    {
+     "word": "tarde",
+     "lemma": "tarde",
+     "meaning": "afternoon"
+    },
+    {
+     "word": "llueve",
+     "lemma": "llover",
+     "meaning": "it's raining"
+    },
+    {
+     "word": "y",
+     "lemma": "y",
+     "meaning": "and"
+    },
+    {
+     "word": "no",
+     "lemma": "no",
+     "meaning": "not"
+    },
+    {
+     "word": "tengo",
+     "lemma": "tener",
+     "meaning": "I have"
+    },
+    {
+     "word": "ganas",
+     "lemma": "gana",
+     "meaning": "desire"
+    },
+    {
+     "word": "de",
+     "lemma": "de",
+     "meaning": "of"
+    },
+    {
+     "word": "salir",
+     "lemma": "salir",
+     "meaning": "to go out"
+    }
+   ],
+   "phrases": [
+    {
+     "start": 0,
+     "end": 1,
+     "text": "Esta tarde",
+     "meaning": "this afternoon"
+    },
+    {
+     "start": 5,
+     "end": 7,
+     "text": "tengo ganas de",
+     "meaning": "I feel like"
+    }
+   ]
+  },
+  {
+   "text": "Mi amigo Carlos me llama por teléfono.",
+   "words": [
+    {
+     "word": "Mi",
+     "lemma": "mi",
+     "meaning": "my"
+    },
+    {
+     "word": "amigo",
+     "lemma": "amigo",
+     "meaning": "friend"
+    },
+    {
+     "word": "Carlos",
+     "lemma": "Carlos",
+     "meaning": "Carlos (name)"
+    },
+    {
+     "word": "me",
+     "lemma": "me",
+     "meaning": "me"
+    },
+    {
+     "word": "llama",
+     "lemma": "llamar",
+     "meaning": "calls"
+    },
+    {
+     "word": "por",
+     "lemma": "por",
+     "meaning": "by"
+    },
+    {
+     "word": "teléfono",
+     "lemma": "teléfono",
+     "meaning": "phone"
+    }
+   ],
+   "phrases": [
+    {
+     "start": 5,
+     "end": 6,
+     "text": "por teléfono",
+     "meaning": "on the phone"
+    }
+   ]
+  },
+  {
+   "text": "Dice que acaba de abrir una cafetería cerca de su casa.",
+   "words": [
+    {
+     "word": "Dice",
+     "lemma": "decir",
+     "meaning": "says"
+    },
+    {
+     "word": "que",
+     "lemma": "que",
+     "meaning": "that"
+    },
+    {
+     "word": "acaba",
+     "lemma": "acabar",
+     "meaning": "finishes"
+    },
+    {
+     "word": "de",
+     "lemma": "de",
+     "meaning": "of"
+    },
+    {
+     "word": "abrir",
+     "lemma": "abrir",
+     "meaning": "to open"
+    },
+    {
+     "word": "una",
+     "lemma": "un",
+     "meaning": "a"
+    },
+    {
+     "word": "cafetería",
+     "lemma": "cafetería",
+     "meaning": "café"
+    },
+    {
+     "word": "cerca",
+     "lemma": "cerca",
+     "meaning": "near"
+    },
+    {
+     "word": "de",
+     "lemma": "de",
+     "meaning": "of"
+    },
+    {
+     "word": "su",
+     "lemma": "su",
+     "meaning": "his / her"
+    },
+    {
+     "word": "casa",
+     "lemma": "casa",
+     "meaning": "house"
+    }
+   ],
+   "phrases": [
+    {
+     "start": 2,
+     "end": 3,
+     "text": "acaba de",
+     "meaning": "has just"
+    },
+    {
+     "start": 7,
+     "end": 8,
+     "text": "cerca de",
+     "meaning": "near"
+    }
+   ]
+  },
+  {
+   "text": "Quiere que vaya a probar el café, porque necesita saber qué piensa la gente.",
+   "words": [
+    {
+     "word": "Quiere",
+     "lemma": "querer",
+     "meaning": "wants"
+    },
+    {
+     "word": "que",
+     "lemma": "que",
+     "meaning": "that"
+    },
+    {
+     "word": "vaya",
+     "lemma": "ir",
+     "meaning": "(that) I go"
+    },
+    {
+     "word": "a",
+     "lemma": "a",
+     "meaning": "to"
+    },
+    {
+     "word": "probar",
+     "lemma": "probar",
+     "meaning": "to try"
+    },
+    {
+     "word": "el",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "café",
+     "lemma": "café",
+     "meaning": "coffee"
+    },
+    {
+     "word": "porque",
+     "lemma": "porque",
+     "meaning": "because"
+    },
+    {
+     "word": "necesita",
+     "lemma": "necesitar",
+     "meaning": "needs"
+    },
+    {
+     "word": "saber",
+     "lemma": "saber",
+     "meaning": "to know"
+    },
+    {
+     "word": "qué",
+     "lemma": "qué",
+     "meaning": "what"
+    },
+    {
+     "word": "piensa",
+     "lemma": "pensar",
+     "meaning": "thinks"
+    },
+    {
+     "word": "la",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "gente",
+     "lemma": "gente",
+     "meaning": "people"
+    }
+   ],
+   "phrases": [
+    {
+     "start": 0,
+     "end": 2,
+     "text": "Quiere que vaya",
+     "meaning": "wants me to go"
+    }
+   ]
+  },
+  {
+   "text": "Le digo que hoy no puedo, pero a lo mejor mañana.",
+   "words": [
+    {
+     "word": "Le",
+     "lemma": "le",
+     "meaning": "(to) him / her"
+    },
+    {
+     "word": "digo",
+     "lemma": "decir",
+     "meaning": "I say"
+    },
+    {
+     "word": "que",
+     "lemma": "que",
+     "meaning": "that"
+    },
+    {
+     "word": "hoy",
+     "lemma": "hoy",
+     "meaning": "today"
+    },
+    {
+     "word": "no",
+     "lemma": "no",
+     "meaning": "not"
+    },
+    {
+     "word": "puedo",
+     "lemma": "poder",
+     "meaning": "I can"
+    },
+    {
+     "word": "pero",
+     "lemma": "pero",
+     "meaning": "but"
+    },
+    {
+     "word": "a",
+     "lemma": "a",
+     "meaning": "to"
+    },
+    {
+     "word": "lo",
+     "lemma": "lo",
+     "meaning": "it / the (in \"a lo mejor\")"
+    },
+    {
+     "word": "mejor",
+     "lemma": "mejor",
+     "meaning": "best / better"
+    },
+    {
+     "word": "mañana",
+     "lemma": "mañana",
+     "meaning": "tomorrow"
+    }
+   ],
+   "phrases": [
+    {
+     "start": 0,
+     "end": 1,
+     "text": "Le digo",
+     "meaning": "I tell him"
+    },
+    {
+     "start": 7,
+     "end": 9,
+     "text": "a lo mejor",
+     "meaning": "maybe"
+    }
+   ]
+  },
+  {
+   "text": "Después de colgar, miro por la ventana otra vez.",
+   "words": [
+    {
+     "word": "Después",
+     "lemma": "después",
+     "meaning": "after"
+    },
+    {
+     "word": "de",
+     "lemma": "de",
+     "meaning": "of"
+    },
+    {
+     "word": "colgar",
+     "lemma": "colgar",
+     "meaning": "hanging up"
+    },
+    {
+     "word": "miro",
+     "lemma": "mirar",
+     "meaning": "I look"
+    },
+    {
+     "word": "por",
+     "lemma": "por",
+     "meaning": "by"
+    },
+    {
+     "word": "la",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "ventana",
+     "lemma": "ventana",
+     "meaning": "window"
+    },
+    {
+     "word": "otra",
+     "lemma": "otro",
+     "meaning": "another"
+    },
+    {
+     "word": "vez",
+     "lemma": "vez",
+     "meaning": "time"
+    }
+   ],
+   "phrases": [
+    {
+     "start": 0,
+     "end": 1,
+     "text": "Después de",
+     "meaning": "after"
+    },
+    {
+     "start": 4,
+     "end": 6,
+     "text": "por la ventana",
+     "meaning": "out the window"
+    },
+    {
+     "start": 7,
+     "end": 8,
+     "text": "otra vez",
+     "meaning": "again"
+    }
+   ]
+  },
+  {
+   "text": "De repente sale el sol y la calle se llena de luz.",
+   "words": [
+    {
+     "word": "De",
+     "lemma": "de",
+     "meaning": "of"
+    },
+    {
+     "word": "repente",
+     "lemma": "repente",
+     "meaning": "sudden"
+    },
+    {
+     "word": "sale",
+     "lemma": "salir",
+     "meaning": "comes out"
+    },
+    {
+     "word": "el",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "sol",
+     "lemma": "sol",
+     "meaning": "sun"
+    },
+    {
+     "word": "y",
+     "lemma": "y",
+     "meaning": "and"
+    },
+    {
+     "word": "la",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "calle",
+     "lemma": "calle",
+     "meaning": "street"
+    },
+    {
+     "word": "se",
+     "lemma": "se",
+     "meaning": "itself"
+    },
+    {
+     "word": "llena",
+     "lemma": "llenar",
+     "meaning": "fills"
+    },
+    {
+     "word": "de",
+     "lemma": "de",
+     "meaning": "of"
+    },
+    {
+     "word": "luz",
+     "lemma": "luz",
+     "meaning": "light"
+    }
+   ],
+   "phrases": [
+    {
+     "start": 0,
+     "end": 1,
+     "text": "De repente",
+     "meaning": "suddenly"
+    },
+    {
+     "start": 8,
+     "end": 10,
+     "text": "se llena de",
+     "meaning": "fills with"
+    }
+   ]
+  },
+  {
+   "text": "Por eso me pongo la chaqueta y salgo.",
+   "words": [
+    {
+     "word": "Por",
+     "lemma": "por",
+     "meaning": "by"
+    },
+    {
+     "word": "eso",
+     "lemma": "eso",
+     "meaning": "that"
+    },
+    {
+     "word": "me",
+     "lemma": "me",
+     "meaning": "me"
+    },
+    {
+     "word": "pongo",
+     "lemma": "poner",
+     "meaning": "I put"
+    },
+    {
+     "word": "la",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "chaqueta",
+     "lemma": "chaqueta",
+     "meaning": "jacket"
+    },
+    {
+     "word": "y",
+     "lemma": "y",
+     "meaning": "and"
+    },
+    {
+     "word": "salgo",
+     "lemma": "salir",
+     "meaning": "I go out / I leave"
+    }
+   ],
+   "phrases": [
+    {
+     "start": 0,
+     "end": 1,
+     "text": "Por eso",
+     "meaning": "that's why"
+    },
+    {
+     "start": 2,
+     "end": 3,
+     "text": "me pongo",
+     "meaning": "I put on"
+    }
+   ]
+  }
+ ]
+}

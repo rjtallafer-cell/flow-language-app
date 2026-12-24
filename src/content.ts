@@ -6,9 +6,17 @@ export interface Word {
   lemma: string;
   meaning: string;
 }
+/** A group of words with one meaning, like “a lo mejor” = “maybe” (as in Flow 2.2): words start to end, counted from 0. */
+export interface PhraseMeaning {
+  start: number;
+  end: number;
+  text: string;
+  meaning: string;
+}
 export interface Sentence {
   text: string;
   words: Word[];
+  phrases?: PhraseMeaning[];
 }
 export interface FlowSet {
   id: string;

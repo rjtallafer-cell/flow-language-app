@@ -1,0 +1,258 @@
+{
+ "id": "es-0007",
+ "language": "es",
+ "topic": "A rainy day at the bus stop",
+ "title": "Un día de lluvia",
+ "description": "En un día de lluvia, un perro mojado espera el autobús con la gente.",
+ "source": "Flow 2.2 sample set, imported at Robert's request on Dec 24, 2026",
+ "sentences": [
+  {
+   "text": "Hoy llueve mucho en la ciudad.",
+   "words": [
+    {
+     "word": "Hoy",
+     "lemma": "hoy",
+     "meaning": "today"
+    },
+    {
+     "word": "llueve",
+     "lemma": "llover",
+     "meaning": "it's raining"
+    },
+    {
+     "word": "mucho",
+     "lemma": "mucho",
+     "meaning": "a lot"
+    },
+    {
+     "word": "en",
+     "lemma": "en",
+     "meaning": "in"
+    },
+    {
+     "word": "la",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "ciudad",
+     "lemma": "ciudad",
+     "meaning": "city"
+    }
+   ]
+  },
+  {
+   "text": "La gente camina rápido por la calle.",
+   "words": [
+    {
+     "word": "La",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "gente",
+     "lemma": "gente",
+     "meaning": "people"
+    },
+    {
+     "word": "camina",
+     "lemma": "caminar",
+     "meaning": "walks"
+    },
+    {
+     "word": "rápido",
+     "lemma": "rápido",
+     "meaning": "fast"
+    },
+    {
+     "word": "por",
+     "lemma": "por",
+     "meaning": "by"
+    },
+    {
+     "word": "la",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "calle",
+     "lemma": "calle",
+     "meaning": "street"
+    }
+   ]
+  },
+  {
+   "text": "Yo espero el autobús con mi paraguas.",
+   "words": [
+    {
+     "word": "Yo",
+     "lemma": "yo",
+     "meaning": "I"
+    },
+    {
+     "word": "espero",
+     "lemma": "esperar",
+     "meaning": "I wait for"
+    },
+    {
+     "word": "el",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "autobús",
+     "lemma": "autobús",
+     "meaning": "bus"
+    },
+    {
+     "word": "con",
+     "lemma": "con",
+     "meaning": "with"
+    },
+    {
+     "word": "mi",
+     "lemma": "mi",
+     "meaning": "my"
+    },
+    {
+     "word": "paraguas",
+     "lemma": "paraguas",
+     "meaning": "umbrella"
+    }
+   ]
+  },
+  {
+   "text": "Un perro mojado se sienta a mi lado.",
+   "words": [
+    {
+     "word": "Un",
+     "lemma": "uno",
+     "meaning": "a"
+    },
+    {
+     "word": "perro",
+     "lemma": "perro",
+     "meaning": "dog"
+    },
+    {
+     "word": "mojado",
+     "lemma": "mojado",
+     "meaning": "wet"
+    },
+    {
+     "word": "se",
+     "lemma": "se",
+     "meaning": "itself"
+    },
+    {
+     "word": "sienta",
+     "lemma": "sentar",
+     "meaning": "sits"
+    },
+    {
+     "word": "a",
+     "lemma": "a",
+     "meaning": "to"
+    },
+    {
+     "word": "mi",
+     "lemma": "mi",
+     "meaning": "my"
+    },
+    {
+     "word": "lado",
+     "lemma": "lado",
+     "meaning": "side"
+    }
+   ],
+   "phrases": [
+    {
+     "start": 5,
+     "end": 7,
+     "text": "a mi lado",
+     "meaning": "next to me"
+    }
+   ]
+  },
+  {
+   "text": "Cuando llega el autobús, el perro sube también.",
+   "words": [
+    {
+     "word": "Cuando",
+     "lemma": "cuando",
+     "meaning": "when"
+    },
+    {
+     "word": "llega",
+     "lemma": "llegar",
+     "meaning": "arrives"
+    },
+    {
+     "word": "el",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "autobús",
+     "lemma": "autobús",
+     "meaning": "bus"
+    },
+    {
+     "word": "el",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "perro",
+     "lemma": "perro",
+     "meaning": "dog"
+    },
+    {
+     "word": "sube",
+     "lemma": "subir",
+     "meaning": "gets on"
+    },
+    {
+     "word": "también",
+     "lemma": "también",
+     "meaning": "too"
+    }
+   ]
+  },
+  {
+   "text": "Nadie dice nada y todos sonríen.",
+   "words": [
+    {
+     "word": "Nadie",
+     "lemma": "nadie",
+     "meaning": "nobody"
+    },
+    {
+     "word": "dice",
+     "lemma": "decir",
+     "meaning": "says"
+    },
+    {
+     "word": "nada",
+     "lemma": "nada",
+     "meaning": "nothing"
+    },
+    {
+     "word": "y",
+     "lemma": "y",
+     "meaning": "and"
+    },
+    {
+     "word": "todos",
+     "lemma": "todo",
+     "meaning": "everyone"
+    },
+    {
+     "word": "sonríen",
+     "lemma": "sonreír",
+     "meaning": "smile"
+    }
+   ]
+  }
+ ]
+}

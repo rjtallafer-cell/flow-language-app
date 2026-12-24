@@ -24,12 +24,15 @@ Reply in exactly this JSON shape and nothing else:
   "sentences": [
     {
       "text": "...",
-      "words": [ { "word": "...", "lemma": "...", "meaning": "short English meaning as used here" } ]
+      "words": [ { "word": "...", "lemma": "...", "meaning": "short English meaning as used here" } ],
+      "phrases": [ { "start": 0, "end": 1, "text": "...", "meaning": "short English meaning of the group" } ]
     }
   ]
 }
 
 List every word of each sentence, in order, in "words" (not punctuation). "lemma" is the dictionary form: infinitive for verbs, masculine singular for adjectives, singular for nouns. For verbs, always the plain infinitive: "me siento" is "sentar" (with "me" as its own word), "levantarla" is "levantar", a past participle such as "hecho" is "hacer". Articles are "el" or "un"; pronouns such as "me", "se", "lo" and the contractions "al" and "del" are their own dictionary form.
+
+"phrases" lists groups of two or more words that mean something together, beyond their single words ("a lo mejor" = "maybe", "tengo ganas de" = "I feel like", "otra vez" = "again", "al final" = "in the end"). "start" and "end" count the sentence's words from 0, and "text" is exactly those words. Groups never overlap. Leave a sentence's "phrases" out if it has none.
 
 {if retry: These problems were found in the last version. Rewrite the whole set again so none of them happen: {failure reasons}}
 

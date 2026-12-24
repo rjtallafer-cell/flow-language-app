@@ -152,6 +152,8 @@ rt { font: 500 13px/1 Inter, sans-serif; color: var(--gloss); display: none; }
 .w.f-out { opacity: 0; filter: blur(6px); transform: scale(0.85); transition: opacity 0.25s, filter 0.25s, transform 0.25s; display: inline-block; }
 .w.f-in { animation: wordin 0.3s both; display: inline-block; }
 @keyframes wordin { from { opacity: 0; filter: blur(6px); transform: scale(0.85); } }
+.tip small { display: block; opacity: 0.75; font-size: 12px; margin-top: 2px; }
+.ch.lp { border-bottom: 2.5px solid var(--gloss); }
 .tip { position: absolute; z-index: 4; transform: translate(-50%, -100%); background: var(--ink); color: var(--bg); font: 500 14px/1.35 Inter, sans-serif; padding: 8px 12px; border-radius: 10px; max-width: min(260px, 80%); text-align: center; pointer-events: none; }
 /* Reading aloud */
 .al { position: absolute; inset: 0; pointer-events: none; }

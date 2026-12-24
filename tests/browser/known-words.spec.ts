@@ -97,6 +97,7 @@ test.describe('Known words and meanings', () => {
   });
 
   test('When you mark a word known, then it shows as known in every set and after closing and reopening the app', async ({ page }) => {
+    test.setTimeout(150_000); // it visits every set in the library, one by one
     // A dictionary form that appears in every set.
     const lemmaSets = Object.values(SETS).map((s) => new Set(s.sentences.flatMap((x) => x.words.map((w) => w.lemma))));
     const lemma = [...lemmaSets[0]].find((l) => lemmaSets.every((s) => s.has(l)))!;

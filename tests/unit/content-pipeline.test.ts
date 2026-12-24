@@ -9,9 +9,10 @@ import { join } from 'node:path';
 // Every check is tested both ways: the library's sets pass it, and a bad example fails it.
 
 type Word = { word: string; lemma: string; meaning: string };
-type Sentence = { text: string; words?: Word[] };
+type Phrase = { start: number; end: number; text: string; meaning: string };
+type Sentence = { text: string; words?: Word[]; phrases?: Phrase[] };
 type SetData = { id: string; language: string; title: string; description?: string; sentences: Sentence[] };
-type CheckName = 'spelling' | 'agreement' | 'verb' | 'shape' | 'common' | 'repeats' | 'title' | 'lemmas';
+type CheckName = 'spelling' | 'agreement' | 'verb' | 'shape' | 'common' | 'repeats' | 'title' | 'lemmas' | 'phrases';
 type Results = Record<CheckName, string[]>;
 
 const python = process.env.FLOW_PYTHON ?? (existsSync('.venv/bin/python') ? '.venv/bin/python' : 'python3');
@@ -88,7 +89,35 @@ const bad: Record<string, SetData> = {
   wordListMismatch: variant('bad-word-list', {
     sentences: base.sentences.map((s, i) => (i === 0 ? { ...s, words: s.words!.slice(1) } : s)),
   }),
+  phrasePastTheEnd: variant('bad-phrase-end', {
+    sentences: base.sentences.map((s, i) => (i === 0 ? { ...s, phrases: [{ start: s.words!.length - 1, end: s.words!.length, text: 'casa x', meaning: 'x' }] } : s)),
+  }),
+  phraseOneWord: variant('bad-phrase-one', {
+    sentences: base.sentences.map((s, i) => (i === 0 ? { ...s, phrases: [{ start: 0, end: 0, text: s.words![0].word, meaning: 'x' }] } : s)),
+  }),
+  phraseWrongWords: variant('bad-phrase-words', {
+    sentences: base.sentences.map((s, i) => (i === 0 ? { ...s, phrases: [{ start: 0, end: 1, text: 'sin parar', meaning: 'nonstop' }] } : s)),
+  }),
+  phraseNoMeaning: variant('bad-phrase-meaning', {
+    sentences: base.sentences.map((s, i) => (i === 0 ? { ...s, phrases: [{ start: 0, end: 1, text: `${s.words![0].word} ${s.words![1].word}`, meaning: ' ' }] } : s)),
+  }),
+  phraseOverlap: variant('bad-phrase-overlap', {
+    sentences: base.sentences.map((s, i) =>
+      i === 0
+        ? {
+            ...s,
+            phrases: [
+              { start: 0, end: 1, text: `${s.words![0].word} ${s.words![1].word}`, meaning: 'x' },
+              { start: 1, end: 2, text: `${s.words![1].word} ${s.words![2].word}`, meaning: 'y' },
+            ],
+          }
+        : s,
+    ),
+  }),
 };
+
+// The Flow 2.2 sample sets are also in the library (imported Dec 24, 2026): each is checked as that library copy.
+const libraryCopy = (p: SetData) => library.find((l) => l.sentences[0].text === p.sentences[0].text)?.id;
 
 let sets: Record<string, Results> = {};
 let sentences: Results[] = [];
@@ -98,7 +127,7 @@ beforeAll(() => {
   const job = {
     sets: [
       ...library.map((data) => ({ name: `library:${data.id}`, data, in_library: true })),
-      ...prototype.map((data) => ({ name: `prototype:${data.id}`, data })),
+      ...prototype.map((data) => ({ name: `prototype:${data.id}`, data, library_id: libraryCopy(data) })),
       ...Object.entries(bad).map(([name, data]) => ({ name: `bad:${name}`, data })),
     ],
     sentences: planted.map(({ text, words }) => ({ text, words })),
@@ -183,6 +212,25 @@ describe('Content pipeline', () => {
     caught('fakeLemma', 'lemmas');
     caught('reflexiveLemma', 'lemmas');
     caught('wordListMismatch', 'lemmas');
+  });
+
+  test('When a set is checked, then every phrase meaning names two or more words that sit together in its sentence, with no overlaps (as in Flow 2.2)', () => {
+    libraryPasses('phrases');
+    // The library really has phrase meanings, and each one names the words it points at.
+    let n = 0;
+    for (const s of library)
+      for (const sentence of s.sentences)
+        for (const p of sentence.phrases ?? []) {
+          n++;
+          expect(sentence.words!.slice(p.start, p.end + 1).map((w) => w.word).join(' ')).toBe(p.text);
+          expect(p.meaning.trim().length).toBeGreaterThan(0);
+        }
+    expect(n).toBeGreaterThan(20);
+    caught('phrasePastTheEnd', 'phrases');
+    caught('phraseOneWord', 'phrases');
+    caught('phraseWrongWords', 'phrases');
+    caught('phraseNoMeaning', 'phrases');
+    caught('phraseOverlap', 'phrases');
   });
 
   test('When the checks run on planted bad sentences (misspellings, wrong gender, English words, no verb, too long), then every one is caught', () => {

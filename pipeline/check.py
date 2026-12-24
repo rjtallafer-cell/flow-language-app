@@ -16,7 +16,10 @@ Usage:
 
 A set file looks like:
   {"id": "...", "language": "es", "title": "...", "description": "...",
-   "sentences": [{"text": "...", "words": [{"word": "...", "lemma": "...", "meaning": "..."}]}]}
+   "sentences": [{"text": "...", "words": [{"word": "...", "lemma": "...", "meaning": "..."}],
+                  "phrases": [{"start": 0, "end": 1, "text": "...", "meaning": "..."}]}]}
+  "phrases" is optional: groups of words with one meaning, like "a lo mejor" = "maybe" (as in Flow 2.2),
+  words start to end counted from 0.
 """
 from __future__ import annotations
 
@@ -265,10 +268,11 @@ def library_sentences(exclude: pathlib.Path | None) -> dict[str, str]:
     return found
 
 
-def check_set(data: dict, path: pathlib.Path | None = None) -> dict[str, list[str]]:
+def check_set(data: dict, path: pathlib.Path | None = None, exclude: pathlib.Path | None = None) -> dict[str, list[str]]:
+    """`path`: the set's own file. `exclude`: a library copy of the set, so it doesn't count as repeating itself."""
     results: dict[str, list[str]] = {
         "spelling": [], "agreement": [], "verb": [], "shape": [],
-        "common": [], "repeats": [], "title": [], "lemmas": [],
+        "common": [], "repeats": [], "title": [], "lemmas": [], "phrases": [],
     }
     sentences = data.get("sentences", [])
     n = len(sentences)
@@ -305,6 +309,25 @@ def check_set(data: dict, path: pathlib.Path | None = None) -> dict[str, list[st
             if not str(w.get("meaning", "")).strip():
                 results["lemmas"].append(f'sentence {i}: "{w.get("word")}" has no English meaning')
 
+    # Every phrase meaning names two or more words that sit together in its sentence, with no overlaps.
+    for i, s in enumerate(sentences, 1):
+        listed = s.get("words") or []
+        taken = set()
+        for p in s.get("phrases") or []:
+            a, b = p.get("start"), p.get("end")
+            where = f'sentence {i}: phrase "{p.get("text")}"'
+            if not isinstance(a, int) or not isinstance(b, int) or a < 0 or b >= len(listed) or b - a < 1:
+                results["phrases"].append(f"{where} does not point at two or more of the sentence's words")
+                continue
+            words = " ".join(str(w.get("word", "")) for w in listed[a : b + 1])
+            if words.lower() != str(p.get("text", "")).lower():
+                results["phrases"].append(f'{where} does not match the words it points at ("{words}")')
+            if not str(p.get("meaning", "")).strip():
+                results["phrases"].append(f"{where} has no English meaning")
+            if taken & set(range(a, b + 1)):
+                results["phrases"].append(f"{where} overlaps another phrase")
+            taken |= set(range(a, b + 1))
+
     # At least 90% of the set's distinct words are common.
     common = common_lemmas()
     distinct: dict[str, bool] = {}
@@ -328,7 +351,7 @@ def check_set(data: dict, path: pathlib.Path | None = None) -> dict[str, list[st
             )
 
     # No sentence repeats one already in the library (or in this set).
-    others = library_sentences(path)
+    others = library_sentences(exclude or path)
     seen = set()
     for i, s in enumerate(sentences, 1):
         key = normalize(s.get("text", ""))
@@ -365,8 +388,10 @@ def main(argv: list[str]) -> int:
         job = json.loads(pathlib.Path(argv[1]).read_text(encoding="utf-8"))
         out = {"sets": {}, "sentences": []}
         for item in job.get("sets", []):
+            # in_library: the set is the library's own copy (it may name that copy's id), so it isn't a repeat of itself.
             path = (LIBRARY / f"{item['data']['id']}.json") if item.get("in_library") else None
-            out["sets"][item["name"]] = check_set(item["data"], path)
+            exclude = (LIBRARY / f"{item['library_id']}.json") if item.get("library_id") else None
+            out["sets"][item["name"]] = check_set(item["data"], path, exclude)
         for it in job.get("sentences", []):
             out["sentences"].append(check_sentence(it["text"], it.get("words")))
         print(json.dumps(out, ensure_ascii=False))
