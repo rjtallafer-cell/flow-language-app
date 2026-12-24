@@ -105,12 +105,16 @@ test.describe('Card view', () => {
     await openCard(page);
     // Look at many moments: during the title, mid-sentence, while a sentence dims away, across set changes.
     for (let k = 0; k < 80; k++) {
-      const set = await currentSet(page);
-      const all = (await page.getByTestId('card-view').evaluate((el) => (el as HTMLElement).innerText + '\n' + el.textContent))!;
+      // One snapshot of the card: its set, everything on it, and the sentence it shows, read at the same instant.
+      const { setId, all, shown } = await page.getByTestId('card-view').evaluate((el) => ({
+        setId: el.getAttribute('data-set')!,
+        all: (el as HTMLElement).innerText + '\n' + el.textContent,
+        shown: el.querySelector('[data-testid=sentence]')?.textContent ?? null,
+      }));
+      const set = SETS[setId];
       const present = set.sentences.filter((s) => all.includes(s.text));
       expect(present.length).toBeLessThanOrEqual(1);
-      const shown = await page.getByTestId('sentence').count();
-      if (shown) expect(present.map((s) => s.text)).toEqual([await page.getByTestId('sentence').textContent()]);
+      if (shown !== null) expect(present.map((s) => s.text)).toEqual([shown]);
       // No position markers of any kind.
       await expect(page.locator('[role=progressbar], [role=tablist], .dot, .dots, progress')).toHaveCount(0);
       expect(all).not.toMatch(/\b\d+\s*(\/|of|de)\s*\d+\b/);
