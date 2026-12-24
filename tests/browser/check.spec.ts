@@ -108,8 +108,13 @@ test.describe('Card view: depth label and Check', () => {
     await startCard(page);
     await holdTime(page);
     await page.getByRole('button', { name: 'Check' }).click();
+    await expect(page.getByTestId('card-view')).toHaveAttribute('data-checking', 'true');
     const x = (await wordsOnCard(page))[0];
+    // Let fonts and the words' entrance finish, so the finger lands on the word itself.
+    await page.evaluate(() => document.fonts.ready);
+    await x.el.evaluate((e) => Promise.all(e.closest('[data-testid=sentence]')!.getAnimations({ subtree: true }).map((a) => a.finished)));
     const b = (await x.el.boundingBox())!;
+    expect(await x.el.evaluate((e, p) => e.contains(document.elementFromPoint(p.x, p.y)), { x: b.x + b.width / 2, y: b.y + b.height / 2 }), 'the press lands on the word').toBe(true);
     const cdp = await page.context().newCDPSession(page);
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: b.x + b.width / 2, y: b.y + b.height / 2 }] });
     await page.clock.runFor(600);
