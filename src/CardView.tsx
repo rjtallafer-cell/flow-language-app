@@ -14,7 +14,6 @@ const SWIPE_DISTANCE = 55; // px a slow swipe must travel to change the sentence
 const SWIPE_FLICK = { distance: 22, speed: 0.35 }; // or a short, quick flick (px, px per ms)
 const SLIDE_OUT_MS = 220; // a button press: the old sentence slides out before the new one comes in
 const FLY_OFF_MS = 170; // a swipe: the sentence flies off the way it was pushed
-const HOLD_MS = 450; // holding a word this long shows its meaning
 
 /** The sentence split into plain text and its words, each word with its place in the word list. */
 function splitWords(s: Sentence): (string | { text: string; i: number })[] {
@@ -80,12 +79,6 @@ export function CardView({ sets, startSet, settings, known, onToggleKnown, onExi
   const swallowClick = useRef(false);
   const pendingIn = useRef<string | null>(null);
   const shownIn = useRef({ count: -1, cls: 'rise' });
-  // Long-press a word for its meaning; letting go hides it. Nothing moves on while it shows.
-  const [tip, setTip] = useState<{ text: string; x: number; y: number } | null>(null);
-  const tipRef = useRef(false);
-  tipRef.current = !!tip;
-  const holdTimer = useRef(0);
-  const flowRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => player.updateSettings(settings), [player, settings]);
 
@@ -96,7 +89,7 @@ export function CardView({ sets, startSet, settings, known, onToggleKnown, onExi
     const frame = (now: number) => {
       const dt = Math.min(1000, Math.max(0, now - last));
       last = now;
-      if (!panelRef.current && !busy.current && !tipRef.current && !drag.current?.dragging) player.advance(dt);
+      if (!panelRef.current && !busy.current && !drag.current?.dragging) player.advance(dt);
       const snap = player.snapshot();
       const leaving = snap.phase === 'sentence' && !snap.paused && snap.remainingMs < LEAVE_MS;
       const peek = performance.now() < peekUntil.current;
@@ -169,20 +162,6 @@ export function CardView({ sets, startSet, settings, known, onToggleKnown, onExi
   const onPointerDown = (e: PointerEvent) => {
     if (busy.current || !e.isPrimary || e.button > 0) return;
     swallowClick.current = false;
-    const word = (e.target as HTMLElement).closest<HTMLElement>('.w');
-    clearTimeout(holdTimer.current);
-    if (word) {
-      holdTimer.current = window.setTimeout(() => {
-        swallowClick.current = true; // a long press is not a tap
-        player.touch();
-        const w = sets[player.setIndex].sentences[player.sentence]?.words[Number(word.dataset.i)];
-        const r = word.getBoundingClientRect();
-        const f = flowRef.current!.getBoundingClientRect();
-        const half = Math.min(130, f.width * 0.4);
-        const x = Math.max(half, Math.min(f.width - half, r.left + r.width / 2 - f.left));
-        if (w) setTip({ text: `${w.word}: ${w.meaning}`, x, y: r.top - f.top - 6 });
-      }, HOLD_MS);
-    }
     if (computer) {
       drag.current = { x: e.clientX, y: e.clientY, t: e.timeStamp, inArea: false, dragging: false, dx: 0, id: e.pointerId };
       return;
@@ -198,8 +177,7 @@ export function CardView({ sets, startSet, settings, known, onToggleKnown, onExi
     if (!d || e.pointerId !== d.id) return;
     const dx = e.clientX - d.x;
     const dy = e.clientY - d.y;
-    if (!d.dragging && Math.hypot(dx, dy) > 10 && !tipRef.current) {
-      clearTimeout(holdTimer.current);
+    if (!d.dragging && Math.hypot(dx, dy) > 10) {
       swallowClick.current = true; // a drag is never a tap
       if (d.inArea && player.phase === 'sentence' && Math.abs(dx) > Math.abs(dy)) {
         d.dragging = true;
@@ -222,11 +200,6 @@ export function CardView({ sets, startSet, settings, known, onToggleKnown, onExi
   };
 
   const onPointerEnd = (e: PointerEvent) => {
-    clearTimeout(holdTimer.current);
-    if (tipRef.current) {
-      setTip(null);
-      sync();
-    }
     const d = drag.current;
     if (!d || e.pointerId !== d.id) return;
     drag.current = null;
@@ -299,7 +272,6 @@ export function CardView({ sets, startSet, settings, known, onToggleKnown, onExi
 
   return (
     <div
-      ref={flowRef}
       className={`flow ${computer ? 'computer' : 'phone'}`}
       data-testid="card-view"
       data-phase={snap.phase}
@@ -389,12 +361,6 @@ export function CardView({ sets, startSet, settings, known, onToggleKnown, onExi
           )}
         </div>
       </div>
-
-      {tip && (
-        <div className="tip" role="status" data-testid="meaning" style={{ left: tip.x, top: tip.y }}>
-          {tip.text}
-        </div>
-      )}
 
       {panel && (
         <div className="sheet" onClick={() => setPanel(false)}>

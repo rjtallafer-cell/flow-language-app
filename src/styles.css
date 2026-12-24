@@ -87,11 +87,6 @@ button.icon { width: 44px; padding: 0; border-color: transparent; background: no
 @keyframes from-left { from { opacity: 0; transform: translateX(-46px); } }
 .w { border-radius: 5px; padding: 0 2px; margin: 0 -2px; cursor: pointer; transition: background 0.25s, color 0.25s; -webkit-touch-callout: none; }
 .w.k { background: var(--known); color: var(--knownInk); }
-.tip {
-  position: absolute; z-index: 6; transform: translate(-50%, -100%); background: var(--ink); color: var(--bg);
-  font: 500 14px/1.35 Inter, sans-serif; padding: 7px 12px; border-radius: 10px; max-width: 80%; text-align: center;
-  pointer-events: none; white-space: nowrap;
-}
 .ctl { display: flex; align-items: center; gap: 10px; transition: opacity 0.3s; }
 .ctl button { min-width: 48px; }
 .ctl .pp { background: var(--ink); color: var(--bg); border-color: var(--ink); min-width: 110px; }

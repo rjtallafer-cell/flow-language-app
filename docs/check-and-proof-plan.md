@@ -77,8 +77,8 @@ Features are built one at a time in this order, each starting only once its deci
 
 0. **App shell**: installable app, offline start, test setup, automatic checks and publishing. Done Dec 20, 2026.
 1. **Content pipeline**: topic queue, fresh draft, broad rewrite, concrete checks and fresh-eyes review, starting with 3 sets from starter topics. Text first; audio waits on the Spanish voice compare. Text part done Dec 21, 2026 (3 sets accepted, 2 tossed); audio still waits on the voice compare.
-2. **Set engine and card view**, text only. Decisions made Dec 21, 2026. The stacked card and the new way to change sentences were built Dec 22, 2026. The swipe hint (the first sentence leaning once) waits on Robert's OK. Until the feed (step 5) exists, the hello screen gets a plain Start button and a settings icon (pace and in order only), and tapping outside the set returns to it. The say mark waits on its percent decision, and long-press meanings wait on step 3.
-3. **Known words, meanings and history**: marking words known, long-press meanings, and the record of what you did that the feed models will use. Waits on nothing. Marking known and meanings built Dec 24, 2026, converted from the changing-sentences sample's code (Robert's choice: reuse prototype code where appropriate); on the card, tapping a word marks it known, as in Flow 2.2. History still needs its checks written before it is built.
+2. **Set engine and card view**, text only. Decisions made Dec 21, 2026. The stacked card and the new way to change sentences were built Dec 22, 2026. The swipe hint (the first sentence leaning once) waits on Robert's OK. Until the feed (step 5) exists, the hello screen gets a plain Start button and a settings icon (pace and in order only), and tapping outside the set returns to it. The say mark waits on its percent decision.
+3. **Known words, meanings and history**: marking words known, long-press meanings, and the record of what you did that the feed models will use. Waits on nothing. Marking known built Dec 24, 2026, converted from the changing-sentences sample's code (Robert's choice: reuse prototype code where appropriate); on the card, tapping a word marks it known, as in Flow 2.2. Meanings moved into the Check button (Robert, Dec 24), which needs its checks written. History still needs its checks written before it is built.
 4. **Sound and listening mode**. Waits on: phone locking during listening, the iPhone silent switch.
 5. **Feed and start screen**. Waits on nothing.
 6. **Feed models**. Waits on: which models and their promises, how the feed handles few sets, the returning-set share, how a skipped set recovers, what counts as good footing.
@@ -197,13 +197,15 @@ The card view is proven on two fronts: Auto tests for what it shows and saves, a
 | When you change between Buttons and Swipe only, then the choice is still there after closing and reopening the app | Auto |
 | When you’re on a computer, then the buttons sit below the card on the left, and the left and right arrow keys work too | Auto; Video; You |
 | When you look at the card, then nothing shows position (no dots) and the upcoming sentence’s text is never visible | Auto; Video |
-| When you long-press a word, then its meaning appears, and letting go hides it | Auto; You |
+| When you hold or tap a word on the card, then no meaning appears there (meanings live only inside Check) | Auto; You |
 | When you tap a word on the card, then it turns known (tap again: not known), and you stay on the set | Auto; You |
 | When you mark a word known, then it shows as known in every set and after closing and reopening the app | Auto |
 | When you tap outside the set, then you return to the set feed | Auto; You |
 | When a set’s known percent passes the threshold, then the say mark appears in the “Read it all” depth label, whatever the label reads | Auto |
 | When a set is below the threshold, then the say mark is absent | Auto |
 | When you tap the set title, then a panel shows facts and a target-language description, with no stats | Auto; Video |
+
+Word meanings are not on the card: they sit only inside the Check button, as in Flow 2.2 (Robert, Dec 24, 2026). Check is not built yet; its checks (what it shows, how long it stays, how it closes) need writing first.
 
 Changing sentences takes a reach on purpose, chosen by Robert on Dec 21, 2026: easy switching pulls attention away from the sentence. Never add an easy way to switch near the thumb. “Phone” means a touch screen, and “computer” means a mouse or trackpad. Buttons is the default on a phone (Claude’s suggestion, because Swipe only shows no sign that sentences can be changed and has no pause; Robert can change it). A swipe may start on the buttons’ row, even on a button; a press that doesn’t move is still a press. The working sample’s swipe hint (the first sentence leans once) is not built until Robert confirms it. A working sample and pictures are in `docs/reference/changing-sentences/`.
 

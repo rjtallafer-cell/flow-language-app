@@ -57,33 +57,27 @@ async function touchHold(page: Page, x: number, y: number, ms: number) {
 }
 
 test.describe('Known words and meanings', () => {
-  test('When you long-press a word, then its meaning appears, and letting go hides it', async ({ page }) => {
+  test('When you hold or tap a word on the card, then no meaning appears there (meanings live only inside Check)', async ({ page }) => {
     await openHeld(page);
-    const before = await page.getByTestId('sentence').textContent();
-    const words = await wordsOnScreen(page);
-    for (const k of [0, words.length - 1]) {
-      const { el, info } = words[k];
-      const w = await info;
+    const set = await currentSet(page);
+    const meanings = set.sentences.flatMap((s) => s.words.map((w) => w.meaning));
+    const noMeaningShown = async () => {
+      const text = await page.getByTestId('card-view').innerText();
+      // No tooltip or box, and none of the set's English meanings anywhere on screen
+      // (only whole meanings that can't also be Spanish words in the sentence).
+      await expect(page.locator('[role=tooltip], [role=status], .tip, rt, ruby')).toHaveCount(0);
+      for (const m of meanings) if (m.includes(' ')) expect(text).not.toContain(m);
+    };
+    for (const { el } of await wordsOnScreen(page)) {
       const b = (await el.boundingBox())!;
-      const letGo = await touchHold(page, b.x + b.width / 2, b.y + b.height / 2, 700);
-      await expect(page.getByTestId('meaning')).toHaveText(`${w.word}: ${w.meaning}`);
-      // The meaning sits above the word.
-      const m = (await page.getByTestId('meaning').boundingBox())!;
-      expect(m.y + m.height).toBeLessThanOrEqual(b.y + 2);
-      // While it shows, the sentence stays.
-      await page.clock.runFor(10_000);
-      await expect(page.getByTestId('sentence')).toHaveText(before!);
+      const letGo = await touchHold(page, b.x + b.width / 2, b.y + b.height / 2, 1500);
+      await noMeaningShown();
       await letGo();
-      await expect(page.getByTestId('meaning')).toHaveCount(0);
-      // A long press is not a tap: the word did not turn known.
-      await expect(el).not.toHaveClass(/\bk\b/);
+      await noMeaningShown();
     }
-    // A short press shows nothing.
-    const { el } = words[0];
-    const b = (await el.boundingBox())!;
-    const letGo = await touchHold(page, b.x + b.width / 2, b.y + b.height / 2, 200);
-    await expect(page.getByTestId('meaning')).toHaveCount(0);
-    await letGo();
+    const { el } = (await wordsOnScreen(page))[0];
+    await el.tap();
+    await noMeaningShown();
   });
 
   test('When you tap a word on the card, then it turns known (tap again: not known), and you stay on the set', async ({ page }) => {
