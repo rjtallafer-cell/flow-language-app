@@ -33,7 +33,7 @@ Rules:
 
 ## Reference prototypes
 
-`docs/reference/` holds the Flow 2.2 and Flow Listener prototypes. Read its README before building anything with a screen. Use them for look, feel, motion and wording; their code may also be converted into the app where appropriate (Robert, Dec 24, 2026), but every behavior still needs its check and test. The plan wins wherever they differ, and their timings and thresholds are not decisions.
+`docs/reference/` holds the Flow 2.2 and Flow Listener prototypes. Read its README before building anything with a screen. Use them for look, feel, motion and wording; their code may also be converted into the app where appropriate (Robert, Dec 24, 2026), but every behavior still needs its check and test. Since Dec 24, 2026, Flow 2.2 is the baseline: where the plan is silent or undecided, Flow 2.2's behavior, timings and amounts are the starting choice, written into the plan as checks marked "as in Flow 2.2". Robert's own decisions in the plan win wherever they differ.
 
 ## Build report (end every piece of work with this)
 

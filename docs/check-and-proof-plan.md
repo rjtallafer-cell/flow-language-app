@@ -35,6 +35,15 @@ Ground rules:
 - **Real devices.** Gesture and timing checks are proven on your phone, plus at least one iPhone and one Android if the app is shared with others.
 - **Your data is sacred.** Any change that touches saved data (known words, history) must prove nothing is lost when updating from the previous version.
 
+## Flow 2.2 is the baseline
+
+Recalibrated by Robert on Dec 24, 2026: the app starts as Flow 2.2 (`docs/reference/flow-2.2.html`), and we choose what to look at, test or change from there, instead of deciding each piece before it exists.
+
+- **Where this plan is silent or undecided, Flow 2.2’s behavior is the starting choice**, including its timings and amounts. Those choices are written below as checks (marked “as in Flow 2.2”), so each one is still built with a test.
+- **Robert’s own decisions win where they differ from Flow 2.2.** So far: an untouched set moves on once each sentence has shown once (Flow 2.2 stays on one set); the set title plays first, then shrinks; the buttons above the card or the swipe at the top replace Flow 2.2’s buttons on a phone; word meanings appear only inside Check; the sets come from the content pipeline, not Flow 2.2’s six sample sets; data is saved in IndexedDB.
+- **Flow 2.2 starting choices don’t block building.** In the table below they are marked “Flow 2.2 start”. Any of them can come back as a compare once Robert has tried it.
+- **Parts Flow 2.2 doesn’t have** (the export backup, the feed’s returning sets and skips, the feed’s long-press gesture, replaying a read-aloud run by tapping it) still wait on their decisions, but only those parts wait.
+
 ## Decisions to compare
 
 Any behavior that isn’t decided yet gets a compare before it gets a check: you choose between working options, and the checks are written from your choice.
@@ -51,43 +60,45 @@ If a choice later feels wrong in real use, it comes back here as a new compare r
 
 | Undecided behavior | Options the compare will show | Checks go into | Chosen |
 | --- | --- | --- | --- |
-| How long a sentence stays before auto-advance | Calm (8–14 s), medium (5–9 s), brisk (3–6 s), or scaled to sentence length | Set engine | Scaled to length, as in Flow 2.2: (1.8 s + 0.42 s per word, + 1.2 s with sound on) × a random 0.7–1.45, divided by pace. A pace slider in settings, 0.6× to 1.6×, default 0.9×. Robert, Dec 21, 2026 |
+| How long a sentence stays before auto-advance | Calm (8–14 s), medium (5–9 s), brisk (3–6 s), or scaled to sentence length | Set engine | Scaled to length, as in Flow 2.2: (1.8 s + 0.42 s per word, + 1.2 s with sound on) × a random 0.7–1.45, divided by pace. A pace slider in settings, 0.6× to 1.6×, default 0.9×. Robert, Dec 21, 2026. The random spread (0.7–1.45) is still open: Robert is on the fence and may want more compares before he OKs it (Dec 24, 2026). Flow 2.2’s spread stays in the app until then |
 | When the idle pause appears | After 2, 3 or 5 sets with no interaction, or after a set amount of time | Set engine | After 90 seconds with no touch (5 minutes during a read-aloud run), as in Flow 2.2. An untouched set moves on once each of its sentences has shown once. Robert, Dec 21, 2026 |
 | When a set you’re staying on goes quiet into the idle pause | After a number of full cycles, or after a set amount of time | Set engine | The same 90 seconds with no touch. Robert, Dec 21, 2026 |
-| What happens when the phone locks during listening | Pause everything, or keep audio playing like a podcast | Sound and listening mode |  |
-| iPhone silent switch on while listening | Play anyway, or show a small notice | Sound and listening mode |  |
-| Which feed models exist, and each one’s one-line promise (described by the objective it serves) | Candidates: Nearby (default; building your core), Wander (widening out), Revisit (practicing what you’ve taken in, e.g. read-aloud), Random (no steering), each shown running on a simulated history | Feed models |  |
-| How the feed handles having only a few sets | Repeat with a minimum gap before any set comes back, repeat freely, or show a gentle “that’s all for now” | Feed models |  |
-| How large a share of the feed returning sets may take | At most 1 in 5, 1 in 4 or 1 in 3 of the sets shown, each shown running on a simulated history | Feed models |  |
-| How long a quickly skipped set stays less likely, and how it recovers | For a day, for three days, or until a number of other sets have been shown; recovering all at once or gradually | Feed models |  |
-| What counts as good footing in a set | A share of its words marked known (for example 60%, 70% or 80%), or that share plus having stayed with the set before, tried on real sets | Feed models; Feed and start screen |  |
-| Default known-percent for the say mark | 70%, 80% or 90% known, tried on real sets | Card view; Read-aloud |  |
-| Read-aloud phrase pace | Fixed time per phrase, scaled by phrase length, or next phrase on tap | Read-aloud |  |
-| What stays on screen after a read-aloud run | A small icon, a faded outline of the run, or a soft marker | Read-aloud |  |
-| Which non-performance stats to show | Candidates such as time spent with a set, sets returned to, first and latest visit | Settings and stats |  |
-| How your data gets backed up before syncing exists | Manual export button only, or export plus an occasional reminder | Data safety |  |
+| What happens when the phone locks during listening | Pause everything, or keep audio playing like a podcast | Sound and listening mode | Flow 2.2 start: everything pauses and carries on where it left off, as the set engine does |
+| iPhone silent switch on while listening | Play anyway, or show a small notice | Sound and listening mode | Flow 2.2 start: nothing special; the phone decides, and no notice shows |
+| Which feed models exist, and each one’s one-line promise (described by the objective it serves) | Candidates: Nearby (default; building your core), Wander (widening out), Revisit (practicing what you’ve taken in, e.g. read-aloud), Random (no steering), each shown running on a simulated history | Feed models | Flow 2.2 start: two, Nearby (default) and Random, picked in settings under “How sets are picked”. Wander and Revisit wait on a compare |
+| How the feed handles having only a few sets | Repeat with a minimum gap before any set comes back, repeat freely, or show a gentle “that’s all for now” | Feed models | Flow 2.2 start: sets repeat, but never the set just shown or the two before it (when there are enough sets) |
+| How large a share of the feed returning sets may take | At most 1 in 5, 1 in 4 or 1 in 3 of the sets shown, each shown running on a simulated history | Feed models | (Not in Flow 2.2: still open) |
+| How long a quickly skipped set stays less likely, and how it recovers | For a day, for three days, or until a number of other sets have been shown; recovering all at once or gradually | Feed models | (Not in Flow 2.2: still open) |
+| What counts as good footing in a set | A share of its words marked known (for example 60%, 70% or 80%), or that share plus having stayed with the set before, tried on real sets | Feed models; Feed and start screen | Flow 2.2 start: the closer a set is to 80% of its words known, the better its footing |
+| Default known-percent for the say mark | 70%, 80% or 90% known, tried on real sets | Card view; Read-aloud | Flow 2.2 start: 90%, changeable in settings from 60% to 100% in steps of 5 |
+| Read-aloud phrase pace | Fixed time per phrase, scaled by phrase length, or next phrase on tap | Read-aloud | Flow 2.2 start: scaled by length; each word gets 0.34 s + 0.03 s per letter, with a small random spread (0.92–1.08), divided by pace, and 0.16 s between phrases |
+| What stays on screen after a read-aloud run | A small icon, a faded outline of the run, or a soft marker | Read-aloud | Flow 2.2 start: a faint echo, one soft bar per word (sized by its length), grouped by phrase, fading out before the next sentence |
+| Which non-performance stats to show | Candidates such as time spent with a set, sets returned to, first and latest visit | Settings and stats | Flow 2.2 start: Ready to read (sets with only a word or two new), Familiar strangers (words you’ve met most but not marked known) and Known words per set, with numbers blurred until you accept the disclaimer |
+| How your data gets backed up before syncing exists | Manual export button only, or export plus an occasional reminder | Data safety | (Not in Flow 2.2: still open) |
 | How you change sentences on the card (switching too easily is what distracts, so it should take a reach) | Many placements of buttons and swipes, tried in the plan chat on Dec 21 | Card view | On a phone: an option in settings, either Buttons (back, Pause and next above the card on the left, with a swipe up there too) or Swipe only (no buttons, swipe at the top). On a computer: the same buttons below the card on the left, as in Flow 2.2. The set sits on Flow 2.2’s stacked card. Robert, Dec 21, 2026 |
-| Which Spanish voice reads the audio | 3–4 voices reading the same set | Content pipeline (audio) | |
+| What long-pressing white space in the feed does (the “hidden power gesture”) | To be proposed: what it switches, and how it shows it worked | Feed and start screen | (Not in Flow 2.2: still open) |
+| The swipe hint: the first sentence leans once to show it can be swiped | Lean once, or no hint | Card view | (In the changing-sentences sample, not confirmed) |
+| Which Spanish voice reads the audio | 3–4 voices reading the same set | Content pipeline (audio) | Flow 2.2 start: the phone’s own Spanish voice, until recorded audio replaces it (needs Robert’s OK, since the technical choices say pre-made audio files) |
 
-The options listed are starting points. Add a row any time you hit something you aren’t sure about, and it gets a compare.
+The options listed are starting points. “Flow 2.2 start” means the app is built that way now and the row stays open for a compare whenever Robert wants one. Add a row any time you hit something you aren’t sure about.
 
 ## Build order
 
-Features are built one at a time in this order, each starting only once its decisions are made and its checks are written. Step 0 is done.
+Features are built one at a time in this order, each starting once its checks are written. Since Dec 24, 2026 the checks come from Flow 2.2 wherever the plan was silent, so most steps no longer wait on a compare.
 
 0. **App shell**: installable app, offline start, test setup, automatic checks and publishing. Done Dec 20, 2026.
-1. **Content pipeline**: topic queue, fresh draft, broad rewrite, concrete checks and fresh-eyes review, starting with 3 sets from starter topics. Text first; audio waits on the Spanish voice compare. Text part done Dec 21, 2026 (3 sets accepted, 2 tossed); audio still waits on the voice compare.
-2. **Set engine and card view**, text only. Decisions made Dec 21, 2026. The stacked card and the new way to change sentences were built Dec 22, 2026. The swipe hint (the first sentence leaning once) waits on Robert's OK. Until the feed (step 5) exists, the hello screen gets a plain Start button and a settings icon (pace and in order only), and tapping outside the set returns to it. The say mark waits on its percent decision.
-3. **Known words, meanings and history**: marking words known, long-press meanings, and the record of what you did that the feed models will use. Waits on nothing. Marking known built Dec 24, 2026, converted from the changing-sentences sample's code (Robert's choice: reuse prototype code where appropriate); on the card, tapping a word marks it known, as in Flow 2.2. Meanings moved into the Check button (Robert, Dec 24), which needs its checks written. History still needs its checks written before it is built.
-4. **Sound and listening mode**. Waits on: phone locking during listening, the iPhone silent switch.
-5. **Feed and start screen**. Waits on nothing.
-6. **Feed models**. Waits on: which models and their promises, how the feed handles few sets, the returning-set share, how a skipped set recovers, what counts as good footing.
-7. **Read-aloud**. Waits on: the say mark's default percent, phrase pace, what stays on screen after a run.
-8. **Settings, stats, offline, data safety and a short tutorial**. Waits on: which non-performance stats, how backup works. The export backup must be in the first release Robert relies on.
+1. **Content pipeline**: topic queue, fresh draft, broad rewrite, concrete checks and fresh-eyes review. Text done Dec 21, 2026. Audio: the phone’s own voice is the Flow 2.2 start (step 4); recorded audio waits on the voice compare.
+2. **Set engine and card view**, text only. Built Dec 21–22, 2026, including the stacked card and the chosen ways to change sentences. Until the start screen (step 5) exists, the hello screen has a plain Start button and a settings icon, and tapping outside the set returns to it.
+3. **Known words, Check and history**: marking words known (built Dec 24, 2026), then Flow 2.2’s depth label and Check with its meanings, and the record of what you did (last sentence per set, recent sets, words met).
+4. **Sound and listening mode**, as in Flow 2.2, with the phone’s own Spanish voice.
+5. **Start screen, feed, search and the idle screen’s way home**, as in Flow 2.2. The feed’s long-press gesture waits on its decision.
+6. **Feed models**: Flow 2.2’s Nearby and Random first. Returning sets, skips and other models wait on their decisions.
+7. **Read-aloud**, as in Flow 2.2. Replaying a run by tapping it waits on a decision (Flow 2.2 doesn’t have it).
+8. **Settings, stats, offline, data safety and a short tutorial**: Flow 2.2’s settings, stats and “How it works” text. The export backup waits on its decision and must be in the first release Robert relies on.
 
-When a step is blocked, the next unblocked step can go first. Steps 3 and 5 can start any time after step 2.
+When a step is blocked, the next unblocked step can go first.
 
-The Flow 2.2 prototype and Flow Listener are kept in `docs/reference/` as references for look and feel. Where a prototype and this plan differ, this plan wins.
+The Flow 2.2 prototype and Flow Listener are kept in `docs/reference/`. Flow 2.2 is the baseline (see above); where Robert has decided differently, this plan wins.
 
 ## App shell
 
@@ -166,7 +177,7 @@ The set engine is the heart of the app, so it is proven mostly by Auto tests tha
 | When a set plays, then its sentences come in random order, and over many runs every sentence appears roughly equally | Auto: 1,000 simulated runs |
 | When a set plays, then the same sentence never shows twice in a row | Auto |
 | When “in order” is on in settings, then sentences play first to last, every time | Auto |
-| When nothing is touched, then each sentence stays (1.8 s + 0.42 s per word) × a random 0.7–1.45, divided by pace, never outside that range | Auto: timing measured; You: does the pace feel natural? |
+| When nothing is touched, then each sentence stays (1.8 s + 0.42 s per word) × a random 0.7–1.45, divided by pace, never outside that range | Auto (the random range may change after a compare): timing measured; You: does the pace feel natural? |
 | When sound is on, then each sentence stays 1.2 s longer before the random spread and pace are applied | Auto |
 | When you have never moved the pace slider, then pace is 0.9× | Auto |
 | When you move the pace slider (0.6× to 1.6×), then higher pace makes sentences stay less long and lower pace longer | Auto |
@@ -178,7 +189,7 @@ The set engine is the heart of the app, so it is proven mostly by Auto tests tha
 
 Timing, the pace slider and the idle pause follow Flow 2.2, chosen by Robert on Dec 21, 2026 (see Decisions to compare).
 
-## Card view, known words and meanings
+## Card view, known words, Check and history
 
 The card view is proven on two fronts: Auto tests for what it shows and saves, and your hands-on checks for how its gestures and fades feel.
 
@@ -204,8 +215,17 @@ The card view is proven on two fronts: Auto tests for what it shows and saves, a
 | When a set’s known percent passes the threshold, then the say mark appears in the “Read it all” depth label, whatever the label reads | Auto |
 | When a set is below the threshold, then the say mark is absent | Auto |
 | When you tap the set title, then a panel shows facts and a target-language description, with no stats | Auto; Video |
+| When you look at the card, then a depth label at its top left shows four bars and a name set by how much of the sentence you know: under 65% “Catch one word”, from 65% “Gist + targets”, from 85% “Close read”, from 95% “Read it all” (as in Flow 2.2) | Auto |
+| When you tap Check, then for 7 seconds the sentence shows its words to work out in yellow (1, 2, 3 or 3 not-known words for the four depths, the most common in the library first), every other not-known word with its English meaning above it, and known words in green, and the sentence doesn’t dim or move on (as in Flow 2.2) | Auto; Video; You |
+| When Check is open and you hold a word, then its meaning shows above it for 3 seconds (as in Flow 2.2) | Auto; You |
+| When Check is open and you tap a word, then it turns known or not known as usual, and the check redraws to match (as in Flow 2.2) | Auto |
+| When Check closes, after 7 seconds or by tapping Check again, then the sentence gets a full fresh stay before moving on (as in Flow 2.2) | Auto |
+| When you’re on a computer, then Space opens and closes Check and P pauses and plays (as in Flow 2.2) | Auto |
+| When a sentence shows, then each of its words counts as met once more, and the count is still there after reopening the app (as in Flow 2.2; used by Familiar strangers) | Auto |
+| When you open a set, then it goes to the top of your recent sets (up to 20), and the sentence you were last on is remembered for that set (as in Flow 2.2) | Auto |
+| When the app updates, then your recent sets, last sentences and word counts survive | Auto: upgrade from the previous version with real saved data |
 
-Word meanings are not on the card: they sit only inside the Check button, as in Flow 2.2 (Robert, Dec 24, 2026). Check is not built yet; its checks (what it shows, how long it stays, how it closes) need writing first.
+Word meanings are not on the card: they sit only inside the Check button, as in Flow 2.2 (Robert, Dec 24, 2026). Check sits at the bottom of the card, and the depth label at its top left. Flow 2.2 also shows one meaning for a group of words that belong together (for example “a lo mejor”); that needs group meanings in the content first, so until the content pipeline adds them, Check shows word meanings only.
 
 Changing sentences takes a reach on purpose, chosen by Robert on Dec 21, 2026: easy switching pulls attention away from the sentence. Never add an easy way to switch near the thumb. “Phone” means a touch screen, and “computer” means a mouse or trackpad. Buttons is the default on a phone (Claude’s suggestion, because Swipe only shows no sign that sentences can be changed and has no pause; Robert can change it). A swipe may start on the buttons’ row, even on a button; a press that doesn’t move is still a press. The working sample’s swipe hint (the first sentence leans once) is not built until Robert confirms it. A working sample and pictures are in `docs/reference/changing-sentences/`.
 
@@ -218,10 +238,18 @@ Sound mode is proven by checking that one tap on the card’s speaker changes th
 | When you tap the speaker on the card, then audio starts and the card, feed and start screen all switch to listening | Auto: every screen checked; Video |
 | When you mute, then every screen returns to text | Auto; Video |
 | When listening is on, then each sentence’s audio plays fully before the next one, never overlapping | Auto; You |
-| When you close and reopen the app, then it opens in the mode you left it in | Auto |
+| When you close and reopen the app, then it opens in the mode you left it in, on the start screen, with nothing playing (as in Flow 2.2) | Auto |
 | When Check is used in listening, then it works as Sound check did in Flow Listener | You: side by side with Flow Listener |
+| When sound turns on or off, then the words dissolve one by one and come back in the other form (as in Flow 2.2) | Video; You |
+| When listening is on, then every word shows as a shape sized by its length (the same shape for the same word everywhere), and tapping a shape still marks the word known (as in Flow 2.2) | Auto; Video |
+| When a sentence is spoken, then each shape lights up as its word is said (as in Flow 2.2) | Video; You |
+| When listening is on, then the Check button reads Sound, and Sound stays open 10 seconds: one not-known word stays a yellow shape for your ear, every other new word shows its meaning and spelling above its shape, a small speaker under each shape plays that word slowly, and Replay and Slow buttons replay the sentence (as in Flow 2.2) | Auto; Video; You |
+| When listening is on, then sentences are spoken by the phone’s own Spanish voice, until recorded audio replaces it (as in Flow 2.2) | You |
+| When you’re on a computer, then S turns sound on and off (as in Flow 2.2) | Auto |
 | When the phone is on silent or headphones are unplugged, then the app behaves sensibly and says so | You: iPhone and Android |
 | When the network is off, then audio for already-loaded sets still plays | Auto; You: airplane mode |
+
+Until the voice compare is done, sound uses the phone’s own Spanish voice, as Flow 2.2 does. The technical choices say pre-made audio files, so the phone voice is a stand-in Robert needs to agree to (see Decisions to compare). Flow 2.2’s Read/Listen opening chooser is switched off in Flow 2.2 itself, so it is not built.
 
 The first-tap rule matters: phones block sound until you tap something, so the speaker tap itself must be what starts audio. This is proven on a real iPhone, where it most often fails.
 
@@ -237,9 +265,18 @@ The feed and start screen are proven mainly by video and by your thumb, because 
 | When you scroll up from the start screen, then the set feed appears above it | Auto; You |
 | When you scroll the feed, then it moves only when you scroll, one set per swipe, and snaps cleanly | Video; You |
 | When you tap a word in the feed, then it toggles known or unknown, and the change shows everywhere | Auto |
-| When you long-press white space in the feed, then the mode-switch gesture works, and does nothing unwanted elsewhere | Auto; You |
+| When you long-press white space in the feed, then the mode-switch gesture works, and does nothing unwanted elsewhere | Auto; You (waits on its decision: not in Flow 2.2) |
 | When you open search, then recent sets show first, with “see more” | Auto; Video |
+| When you type two or more letters in search, then up to 6 sentences show whose Spanish contains them (accents ignored), or, from three letters, whose English meaning starts with them; tapping one opens its set at that sentence (as in Flow 2.2) | Auto |
 | When the idle screen shows its dashboard button, then going to the dashboard asks for confirmation, and tapping elsewhere continues | Auto; You |
+| When you open the app, then the start screen shows Flow, “Spanish”, a settings icon and a search icon, Start with “scroll a little” under it, and “swipe up for more sets” at the bottom (as in Flow 2.2) | Auto; Video |
+| When the start screen comes alive, then the set’s title and one sentence show behind Start, changing to another of its sentences after each stay (as in Flow 2.2) | Auto; Video |
+| When you return to the start screen, then the set you left waits behind Start (as in Flow 2.2) | Auto |
+| When a feed page shows, then it has the set’s title (shown on tap or hover at the top), one sentence, and “Tap a word you know · tap elsewhere to step in” (as in Flow 2.2) | Auto; Video |
+| When a feed page stays on screen, then its sentence changes to another sentence of the same set after each stay, until 90 seconds pass with no touch (as in Flow 2.2) | Auto |
+| When you tap a feed page away from its words, then that set opens on the card at the sentence you saw (as in Flow 2.2) | Auto; You |
+| When you tap outside the card, then the card sinks back and the feed shows that set first (as in Flow 2.2) | Auto; Video |
+| When the card is open, then a small home button (and Escape on a computer) asks “Back to the start screen?” with Stay and Go (as in Flow 2.2) | Auto |
 | When scrolling fast on an older phone, then it stays smooth | You: your phone; Auto: frame-rate measure in the test browser |
 
 ## Feed models
@@ -254,6 +291,8 @@ Feed models are proven with made-up usage histories: we describe a learner in wo
 | When you quickly skip a set, then its odds drop for a while and then recover | Auto: simulated history |
 | When the start screen picks a set, then it is always one you have good footing in | Auto: simulated history |
 | When the feed is choosing sets, then nothing in its choice rewards time spent or number of taps | Auto: simulated history |
+| When Nearby is chosen (the default), then the next set favors sets sharing words with the one before and sets near 80% known, loosening as you scroll further (as in Flow 2.2) | Auto: simulated history |
+| When the feed picks a set, then it is never the set you just left or one of the two sets before it, when there are enough sets (as in Flow 2.2) | Auto |
 | When the Revisit model is chosen, then well-known sets suitable for read-aloud show up more | Auto: simulated history |
 | When “fully random” is chosen, then every set has an equal chance | Auto: 1,000 draws |
 | When you switch models, then the feed changes on the next sets, and your history is untouched | Auto |
@@ -263,7 +302,7 @@ Feed models are proven with made-up usage histories: we describe a learner in wo
 | When a model is chosen in settings, then there are no sliders or tweaks, only the choice of model | Auto; Video |
 | When you use a model for a week, then the feed feels like the model’s description | You: one-week diary note per model |
 
-A model is a phase you’re in, switched when your objectives change (for example, wanting more read-aloud practice), not a day-to-day pick. Which models exist and their one-sentence promises are decided by a compare (see Decisions to compare); each promise is what that model’s tests check.
+Flow 2.2 has two models, Nearby and Random, under “How sets are picked” in settings; they are built first. Returning sets, skips and Wander or Revisit wait on their decisions. A model is a phase you’re in, switched when your objectives change (for example, wanting more read-aloud practice), not a day-to-day pick. Which models exist and their one-sentence promises are decided by a compare (see Decisions to compare); each promise is what that model’s tests check.
 
 ## Read-aloud
 
@@ -271,14 +310,18 @@ Read-aloud is proven by checking the phrase-by-phrase run never shows the whole 
 
 | Check (when … then …) | Proof |
 | --- | --- |
-| When you tap the say mark, then read-aloud starts on that set | Auto; Video |
+| When you tap the say mark, then three soft beats count in and read-aloud starts on that set; tapping the label again, or leaving the card, stops it (as in Flow 2.2) | Auto; Video |
+| When read-aloud starts with sound on, then sound turns off first, since you are the voice (as in Flow 2.2) | Auto |
 | When a sentence runs, then it appears phrase by phrase, and the whole sentence never shows at the end | Auto: every frame of a run checked; Video |
 | When a run ends, then the visual left on screen stays, not a blank screen | Video |
-| When you click the finished run, then that sentence replays | Auto; You |
+| When you click the finished run, then that sentence replays | Auto; You (waits on its decision: not in Flow 2.2) |
+| When a sentence runs, then each phrase is up to about four words, always breaking at punctuation, and known words stay highlighted in it (as in Flow 2.2) | Auto |
+| When you open Check after a run, then the whole sentence shows with the usual check and Hear it, for 7 seconds; when it closes, the echo returns (as in Flow 2.2) | Auto; Video |
+| When you pause or the idle pause appears during a run, then on resume the sentence runs again from its start (as in Flow 2.2) | Auto |
 | When you open the check, then “hear it” and word meanings are there, and not on the main view | Auto; Video |
 | When known words appear, then they stay highlighted, and the known/unknown toggle visibly can’t be changed here | Auto; You |
 | When “in order” is on, then sentences run first to last | Auto |
-| When “head start” is on, then the previous sentence’s icon stays while the next run starts below it | Video; You |
+| When “head start” is on, then the previous sentence’s echo moves up and stays while the next run starts below it, and Check opens the previous sentence (as in Flow 2.2) | Auto; Video; You |
 | When the threshold is changed in start-screen settings, then the say mark appears or disappears to match | Auto |
 | When a read-aloud run gets no touch for 5 minutes, then the idle pause appears | Auto |
 | When you read aloud through 3 real sets, then the phrase pace leaves time to speak but doesn’t drag | You |
@@ -294,11 +337,15 @@ These are the checks that protect you as a user: settings that stick, honest sta
 | When you change any setting, then it is still set after closing and reopening the app | Auto: every setting |
 | When you open stats, then the disclaimer shows first: stats aren’t evidence of progress, actual change is | Auto; Video |
 | When you add common words as known, then a confirmation step appears first | Auto |
+| When you open settings, then it has two tabs, Settings and Stats; Settings shows: Sound (on or off, switched on the card), How sets are picked (Nearby or Random), Known words (count, Add common words, Clear all), Reading (language, voice, pace), Reading aloud (offer at a percent known, In order, Head start), and How it works (as in Flow 2.2) | Auto; Video |
+| When you clear all known words, then it asks first and says it can’t be undone (as in Flow 2.2) | Auto |
+| When you open Stats, then the numbers are blurred; tapping one shows the disclaimer with Not now and I understand, and only I understand unblurs them (as in Flow 2.2) | Auto; Video |
+| When the numbers are shown, then Stats lists Ready to read, Familiar strangers and Known words per set (with “Only N words left” when 4 or fewer remain), and tapping any row opens that set (as in Flow 2.2) | Auto |
 | When per-set known words are shown, then the counts match what you actually marked | Auto |
 | When you install the app to your home screen, then it opens full-screen like an app | You: iPhone and Android |
 | When you’re offline, then sets you’ve opened before still work, text and audio | Auto; You: airplane mode |
 | When the app updates, then your known words, history and settings survive | Auto: upgrade from the previous version with real saved data |
-| When you export your data, then you get a file, and importing it on another device restores everything | Auto; You: once |
+| When you export your data, then you get a file, and importing it on another device restores everything | Auto; You: once (waits on the backup decision: not in Flow 2.2) |
 | When storage is cleared by the phone, then you are warned beforehand where possible, and an export backup exists | You |
 
 Until syncing exists, your known words live only on your phone. A one-tap export is part of the first release for that reason.
@@ -322,7 +369,7 @@ Standing phone checklist (run before calling any version finished):
 - [ ] Change sentences with the buttons at the top, then with Swipe only; tap outside to reach the feed
 - [ ] Scroll the feed; it snaps cleanly and feels smooth
 - [ ] Tap a word known in the feed; it shows known in the card view too
-- [ ] Long-press a word; the meaning appears and hides
+- [ ] Tap Check; the yellow words and meanings appear, then close by themselves
 - [ ] Turn sound on; every screen follows. Mute; every screen returns to text
 - [ ] Leave it untouched; the idle pause appears and only a tap resumes
 - [ ] Read one well-known set aloud via the say mark; the pace works
