@@ -11,8 +11,9 @@ For the set below, answer each question with PASS or FAIL and one short reason:
 1. Would a native speaker say each sentence this way? Flag anything stiff, odd or translated-sounding.
 2. Does each sentence make sense alone, without the others?
 3. Do all the sentences clearly belong to the same scene?
-4. Is every English meaning correct for how the word is used in that sentence?
-   Is every phrase meaning correct for that group of words, and is any obvious group (like "a lo mejor") missing one?
+4. The set's "meaning_style" says how its meanings are meant to work. Judge them by that style:
+   - "word-by-word": is every word's meaning a correct plain meaning of that word (not a wrong one, like "eres" = "are you" in a statement)? Does every group whose sense the single words don't give ("otra vez", "se abre", "tenía hambre") have a correct group meaning?
+   - "in-sentence": is every English meaning correct for how the word is used in that sentence? Is every phrase meaning correct, and is any obvious group (like "a lo mejor") missing one?
 5. Is the dictionary form (lemma) of every word correct?
 6. Is the title fitting and the description a correct, natural Spanish sentence?
 

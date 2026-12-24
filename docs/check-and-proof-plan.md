@@ -141,6 +141,7 @@ House rules, applied in the rewrite, not the draft:
 - A short Spanish title and a one-sentence Spanish description.
 - For every word, its dictionary form and a short English meaning as used in that sentence.
 - For groups of two or more words that mean something together (“a lo mejor” = “maybe”, “al final” = “in the end”), one phrase meaning, as in Flow 2.2. Added Dec 24, 2026.
+- Meanings come in one of two styles, and each set says which (Robert, Dec 24, 2026: either may be used, and the checks allow both). **Word by word**, like Robert’s short stories in `docs/reference/short-stories.md`: each word gets its plain meaning (“otra” = “another”, “vez” = “time”) and groups carry the real sense (“otra vez” = “again”, “se abre” = “opens”, “tenía hambre” = “I was hungry”); this is the default for new sets. **In the sentence**: each word gets the meaning it has there (“tengo” = “I have”, “a” = “(marks people)”), with groups only for fixed expressions. Either way, a meaning is four words or fewer and a name says “(name)”. The known-groups list (`pipeline/data/known-groups-es.txt`, from Flow 2.2 and the short stories) names groups a word-by-word set must give a meaning wherever they appear; it grows as sets bring new ones. Whether a meaning is actually right stays with the fresh-eyes review.
 - A verb's dictionary form is always the plain infinitive, also with an attached or separate pronoun ("me siento" and "sentarse" both count as "sentar"), so a known verb is tracked once. Articles are "el"/"un"; pronouns and "al"/"del" are their own dictionary form. Added Dec 21, 2026 after a review found sets mixing the two; the dictionary-form check enforces it.
 
 | Check (when … then …) | Proof |
@@ -154,6 +155,8 @@ House rules, applied in the rewrite, not the draft:
 | When a set is checked, then its title and description are Spanish | Auto: spelling dictionary |
 | When a set is checked, then every word links to a dictionary form that exists | Auto |
 | When a set is checked, then every phrase meaning names two or more words that sit together in its sentence, with no overlaps (as in Flow 2.2) | Auto |
+| When a set is checked, then it names one of the two meaning styles (in-sentence or word-by-word) and its meanings follow that style: each meaning four words or fewer, names marked “(name)”, and in a word-by-word set a plain meaning for every word and a group meaning wherever a known group appears | Auto |
+| When the meaning checks run on the short stories Robert picked as the word-by-word example, then their meanings all pass | Auto |
 | When the checks run on planted bad sentences (misspellings, wrong gender, English words, no verb, too long), then every one is caught | Auto, on every change |
 | When the checks run on the prototype's sample sets, then all of them pass | Auto, on every change |
 | When a set passes the checks, then it still reads naturally and its meanings are right | Fresh-eyes review |

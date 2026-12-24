@@ -33,6 +33,13 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 LIBRARY = ROOT / "content" / "sets"
 DICTIONARY = ROOT / "node_modules" / "dictionary-es" / "index"
 COMMON = ROOT / "pipeline" / "data" / "common-lemmas-es.txt"
+KNOWN_GROUPS = ROOT / "pipeline" / "data" / "known-groups-es.txt"
+
+# The two meaning styles a set may use (Robert, Dec 24, 2026).
+# "in-sentence": each word's meaning fits how it is used in that sentence; groups are optional.
+# "word-by-word": each word gets its plain meaning, and groups carry the real sense (as in Flow 2.2's short stories).
+MEANING_STYLES = {"in-sentence", "word-by-word"}
+MAX_MEANING_WORDS = 4
 
 # House rules.
 MIN_SENTENCES, MAX_SENTENCES = 6, 8
@@ -251,6 +258,70 @@ def check_sentence(text: str, words: list[dict] | None = None) -> dict[str, list
     }
 
 
+# ---------------------------------------------------------------- meaning style
+
+_known_groups = None
+
+
+def known_groups() -> dict[str, str]:
+    global _known_groups
+    if _known_groups is None:
+        _known_groups = {}
+        for line in KNOWN_GROUPS.read_text(encoding="utf-8").splitlines():
+            if line.strip() and not line.startswith("#"):
+                group, meaning = line.split(" = ", 1)
+                _known_groups[group.strip().lower()] = meaning.strip()
+    return _known_groups
+
+
+def starts_clause(text: str, listed: list, k: int) -> bool:
+    """True when word k comes right after . ! ? ¡ ¿ … (so its capital letter starts a new clause, not a name)."""
+    pos = 0
+    for j, w in enumerate(listed):
+        at = text.find(str(w.get("word", "")), pos)
+        if at < 0:
+            return False
+        if j == k:
+            before = text[:at].rstrip()
+            return before == "" or before[-1] in ".!?¡¿…:"
+        pos = at + len(str(w.get("word", "")))
+    return False
+
+
+def check_meanings(data: dict) -> list[str]:
+    """The set names its meaning style, and its meanings follow that style's concrete rules."""
+    style = data.get("meaning_style")
+    if style not in MEANING_STYLES:
+        return [f'meaning_style is {style!r}; it must be one of: {", ".join(sorted(MEANING_STYLES))}']
+    problems = []
+    for i, s in enumerate(data.get("sentences", []), 1):
+        listed = s.get("words") or []
+        for k, w in enumerate(listed):
+            word = str(w.get("word", ""))
+            meaning = str(w.get("meaning", ""))
+            outside = re.sub(r"\([^)]*\)", " ", meaning)
+            n = max((len(re.findall(r"[A-Za-z']+", alt)) for alt in outside.split("/")), default=0)
+            if n > MAX_MEANING_WORDS:
+                problems.append(f'sentence {i}: "{word}" = "{meaning}" is longer than {MAX_MEANING_WORDS} words (each alternative)')
+            # A name inside a sentence (capital letter, not first) says it is a name.
+            if k > 0 and word[:1].isupper() and not starts_clause(s.get("text", ""), listed, k) and "name" not in meaning.lower():
+                problems.append(f'sentence {i}: "{word}" looks like a name, but its meaning doesn\'t say "(name)"')
+            # Word by word: every word gets a plain meaning, not only a hint in brackets.
+            if style == "word-by-word" and meaning.strip() and n == 0 and "name" not in meaning.lower():
+                problems.append(f'sentence {i}: "{word}" = "{meaning}" is only a hint in brackets; word by word needs its plain meaning')
+        if style == "word-by-word":
+            low = [str(w.get("word", "")).lower() for w in listed]
+            spans = [(p.get("start"), p.get("end")) for p in s.get("phrases") or []]
+            for group, meaning in known_groups().items():
+                gw = group.split()
+                for a in range(len(low) - len(gw) + 1):
+                    if low[a : a + len(gw)] == gw and not any(
+                        isinstance(x, int) and isinstance(y, int) and x <= a and a + len(gw) - 1 <= y for x, y in spans
+                    ):
+                        problems.append(f'sentence {i}: contains the known group "{group}" ({meaning}) but gives it no group meaning')
+    return problems
+
+
 # ---------------------------------------------------------------- set checks
 
 
@@ -272,7 +343,7 @@ def check_set(data: dict, path: pathlib.Path | None = None, exclude: pathlib.Pat
     """`path`: the set's own file. `exclude`: a library copy of the set, so it doesn't count as repeating itself."""
     results: dict[str, list[str]] = {
         "spelling": [], "agreement": [], "verb": [], "shape": [],
-        "common": [], "repeats": [], "title": [], "lemmas": [], "phrases": [],
+        "common": [], "repeats": [], "title": [], "lemmas": [], "phrases": [], "meanings": [],
     }
     sentences = data.get("sentences", [])
     n = len(sentences)
@@ -327,6 +398,8 @@ def check_set(data: dict, path: pathlib.Path | None = None, exclude: pathlib.Pat
             if taken & set(range(a, b + 1)):
                 results["phrases"].append(f"{where} overlaps another phrase")
             taken |= set(range(a, b + 1))
+
+    results["meanings"] += check_meanings(data)
 
     # At least 90% of the set's distinct words are common.
     common = common_lemmas()
@@ -392,6 +465,7 @@ def main(argv: list[str]) -> int:
             path = (LIBRARY / f"{item['data']['id']}.json") if item.get("in_library") else None
             exclude = (LIBRARY / f"{item['library_id']}.json") if item.get("library_id") else None
             out["sets"][item["name"]] = check_set(item["data"], path, exclude)
+        out["meanings"] = {st["title"]: check_meanings(st) for st in job.get("meaning_examples", [])}
         for it in job.get("sentences", []):
             out["sentences"].append(check_sentence(it["text"], it.get("words")))
         print(json.dumps(out, ensure_ascii=False))

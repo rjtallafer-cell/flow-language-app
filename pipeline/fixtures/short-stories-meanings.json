@@ -1,0 +1,1424 @@
+{
+ "_about": "Flow 2.2's five short stories with their meanings exactly as Robert likes them (docs/reference/short-stories.md). Only the meaning checks run on them: they are not sets and break the house rules on length.",
+ "stories": [
+  {
+   "title": "El vecino y la escalera",
+   "meaning_style": "word-by-word",
+   "sentences": [
+    {
+     "text": "¿Otra vez tú?",
+     "words": [
+      {
+       "word": "Otra",
+       "meaning": "another"
+      },
+      {
+       "word": "vez",
+       "meaning": "time"
+      },
+      {
+       "word": "tú",
+       "meaning": "you"
+      }
+     ],
+     "phrases": [
+      {
+       "start": 0,
+       "end": 1,
+       "text": "Otra vez",
+       "meaning": "again"
+      }
+     ]
+    },
+    {
+     "text": "Necesito la escalera.",
+     "words": [
+      {
+       "word": "Necesito",
+       "meaning": "I need"
+      },
+      {
+       "word": "la",
+       "meaning": "the"
+      },
+      {
+       "word": "escalera",
+       "meaning": "ladder"
+      }
+     ]
+    },
+    {
+     "text": "Ya tienes mi escalera.",
+     "words": [
+      {
+       "word": "Ya",
+       "meaning": "already"
+      },
+      {
+       "word": "tienes",
+       "meaning": "you have"
+      },
+      {
+       "word": "mi",
+       "meaning": "my"
+      },
+      {
+       "word": "escalera",
+       "meaning": "ladder"
+      }
+     ]
+    },
+    {
+     "text": "Necesito otra.",
+     "words": [
+      {
+       "word": "Necesito",
+       "meaning": "I need"
+      },
+      {
+       "word": "otra",
+       "meaning": "another"
+      }
+     ]
+    },
+    {
+     "text": "¿Para qué?",
+     "words": [
+      {
+       "word": "Para",
+       "meaning": "for"
+      },
+      {
+       "word": "qué",
+       "meaning": "what"
+      }
+     ],
+     "phrases": [
+      {
+       "start": 0,
+       "end": 1,
+       "text": "Para qué",
+       "meaning": "what for"
+      }
+     ]
+    },
+    {
+     "text": "Hay un gato.",
+     "words": [
+      {
+       "word": "Hay",
+       "meaning": "there is"
+      },
+      {
+       "word": "un",
+       "meaning": "a"
+      },
+      {
+       "word": "gato",
+       "meaning": "cat"
+      }
+     ]
+    },
+    {
+     "text": "¿Qué gato?",
+     "words": [
+      {
+       "word": "Qué",
+       "meaning": "what"
+      },
+      {
+       "word": "gato",
+       "meaning": "cat"
+      }
+     ]
+    },
+    {
+     "text": "Está en el techo.",
+     "words": [
+      {
+       "word": "Está",
+       "meaning": "is"
+      },
+      {
+       "word": "en",
+       "meaning": "in"
+      },
+      {
+       "word": "el",
+       "meaning": "the"
+      },
+      {
+       "word": "techo",
+       "meaning": "roof"
+      }
+     ]
+    },
+    {
+     "text": "Ese gato es mío.",
+     "words": [
+      {
+       "word": "Ese",
+       "meaning": "that"
+      },
+      {
+       "word": "gato",
+       "meaning": "cat"
+      },
+      {
+       "word": "es",
+       "meaning": "is"
+      },
+      {
+       "word": "mío",
+       "meaning": "mine"
+      }
+     ]
+    },
+    {
+     "text": "No baja.",
+     "words": [
+      {
+       "word": "No",
+       "meaning": "not"
+      },
+      {
+       "word": "baja",
+       "meaning": "comes down"
+      }
+     ]
+    },
+    {
+     "text": "Tu gato tiene mi cena.",
+     "words": [
+      {
+       "word": "Tu",
+       "meaning": "your"
+      },
+      {
+       "word": "gato",
+       "meaning": "cat"
+      },
+      {
+       "word": "tiene",
+       "meaning": "has"
+      },
+      {
+       "word": "mi",
+       "meaning": "my"
+      },
+      {
+       "word": "cena",
+       "meaning": "dinner"
+      }
+     ]
+    },
+    {
+     "text": "La escalera también está en el techo.",
+     "words": [
+      {
+       "word": "La",
+       "meaning": "the"
+      },
+      {
+       "word": "escalera",
+       "meaning": "ladder"
+      },
+      {
+       "word": "también",
+       "meaning": "too"
+      },
+      {
+       "word": "está",
+       "meaning": "is"
+      },
+      {
+       "word": "en",
+       "meaning": "in"
+      },
+      {
+       "word": "el",
+       "meaning": "the"
+      },
+      {
+       "word": "techo",
+       "meaning": "roof"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "La puerta de Diego",
+   "meaning_style": "word-by-word",
+   "sentences": [
+    {
+     "text": "La llave no entra.",
+     "words": [
+      {
+       "word": "La",
+       "meaning": "the"
+      },
+      {
+       "word": "llave",
+       "meaning": "key"
+      },
+      {
+       "word": "no",
+       "meaning": "not"
+      },
+      {
+       "word": "entra",
+       "meaning": "goes in"
+      }
+     ]
+    },
+    {
+     "text": "Qué raro.",
+     "words": [
+      {
+       "word": "Qué",
+       "meaning": "what"
+      },
+      {
+       "word": "raro",
+       "meaning": "strange"
+      }
+     ],
+     "phrases": [
+      {
+       "start": 0,
+       "end": 1,
+       "text": "Qué raro",
+       "meaning": "how strange"
+      }
+     ]
+    },
+    {
+     "text": "Hay luz dentro.",
+     "words": [
+      {
+       "word": "Hay",
+       "meaning": "there is"
+      },
+      {
+       "word": "luz",
+       "meaning": "light"
+      },
+      {
+       "word": "dentro",
+       "meaning": "inside"
+      }
+     ]
+    },
+    {
+     "text": "Oigo música.",
+     "words": [
+      {
+       "word": "Oigo",
+       "meaning": "I hear"
+      },
+      {
+       "word": "música",
+       "meaning": "music"
+      }
+     ]
+    },
+    {
+     "text": "¿Quién está en mi casa?",
+     "words": [
+      {
+       "word": "Quién",
+       "meaning": "who"
+      },
+      {
+       "word": "está",
+       "meaning": "is"
+      },
+      {
+       "word": "en",
+       "meaning": "in"
+      },
+      {
+       "word": "mi",
+       "meaning": "my"
+      },
+      {
+       "word": "casa",
+       "meaning": "house"
+      }
+     ]
+    },
+    {
+     "text": "Alguien viene.",
+     "words": [
+      {
+       "word": "Alguien",
+       "meaning": "someone"
+      },
+      {
+       "word": "viene",
+       "meaning": "is coming"
+      }
+     ]
+    },
+    {
+     "text": "La puerta se abre.",
+     "words": [
+      {
+       "word": "La",
+       "meaning": "the"
+      },
+      {
+       "word": "puerta",
+       "meaning": "door"
+      },
+      {
+       "word": "se",
+       "meaning": "itself"
+      },
+      {
+       "word": "abre",
+       "meaning": "opens"
+      }
+     ],
+     "phrases": [
+      {
+       "start": 2,
+       "end": 3,
+       "text": "se abre",
+       "meaning": "opens"
+      }
+     ]
+    },
+    {
+     "text": "Es una mujer mayor.",
+     "words": [
+      {
+       "word": "Es",
+       "meaning": "is"
+      },
+      {
+       "word": "una",
+       "meaning": "a"
+      },
+      {
+       "word": "mujer",
+       "meaning": "woman"
+      },
+      {
+       "word": "mayor",
+       "meaning": "older"
+      }
+     ]
+    },
+    {
+     "text": "¿Buscas a alguien?",
+     "words": [
+      {
+       "word": "Buscas",
+       "meaning": "you're looking for"
+      },
+      {
+       "word": "a",
+       "meaning": "to"
+      },
+      {
+       "word": "alguien",
+       "meaning": "someone"
+      }
+     ]
+    },
+    {
+     "text": "Esta es mi casa.",
+     "words": [
+      {
+       "word": "Esta",
+       "meaning": "this"
+      },
+      {
+       "word": "es",
+       "meaning": "is"
+      },
+      {
+       "word": "mi",
+       "meaning": "my"
+      },
+      {
+       "word": "casa",
+       "meaning": "house"
+      }
+     ]
+    },
+    {
+     "text": "Huele a sopa.",
+     "words": [
+      {
+       "word": "Huele",
+       "meaning": "smells"
+      },
+      {
+       "word": "a",
+       "meaning": "to"
+      },
+      {
+       "word": "sopa",
+       "meaning": "soup"
+      }
+     ],
+     "phrases": [
+      {
+       "start": 0,
+       "end": 1,
+       "text": "Huele a",
+       "meaning": "smells of"
+      }
+     ]
+    },
+    {
+     "text": "Tu casa está arriba, Diego.",
+     "words": [
+      {
+       "word": "Tu",
+       "meaning": "your"
+      },
+      {
+       "word": "casa",
+       "meaning": "house"
+      },
+      {
+       "word": "está",
+       "meaning": "is"
+      },
+      {
+       "word": "arriba",
+       "meaning": "upstairs"
+      },
+      {
+       "word": "Diego",
+       "meaning": "Diego (name)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "El pastel de Ana",
+   "meaning_style": "word-by-word",
+   "sentences": [
+    {
+     "text": "¿Dónde está el pastel?",
+     "words": [
+      {
+       "word": "Dónde",
+       "meaning": "where"
+      },
+      {
+       "word": "está",
+       "meaning": "is"
+      },
+      {
+       "word": "el",
+       "meaning": "the"
+      },
+      {
+       "word": "pastel",
+       "meaning": "cake"
+      }
+     ]
+    },
+    {
+     "text": "Era para hoy.",
+     "words": [
+      {
+       "word": "Era",
+       "meaning": "was"
+      },
+      {
+       "word": "para",
+       "meaning": "for"
+      },
+      {
+       "word": "hoy",
+       "meaning": "today"
+      }
+     ]
+    },
+    {
+     "text": "Yo no fui.",
+     "words": [
+      {
+       "word": "Yo",
+       "meaning": "I"
+      },
+      {
+       "word": "no",
+       "meaning": "not"
+      },
+      {
+       "word": "fui",
+       "meaning": "I was"
+      }
+     ],
+     "phrases": [
+      {
+       "start": 0,
+       "end": 2,
+       "text": "Yo no fui",
+       "meaning": "it wasn't me"
+      }
+     ]
+    },
+    {
+     "text": "Tienes chocolate en la camisa.",
+     "words": [
+      {
+       "word": "Tienes",
+       "meaning": "you have"
+      },
+      {
+       "word": "chocolate",
+       "meaning": "chocolate"
+      },
+      {
+       "word": "en",
+       "meaning": "in"
+      },
+      {
+       "word": "la",
+       "meaning": "the"
+      },
+      {
+       "word": "camisa",
+       "meaning": "shirt"
+      }
+     ]
+    },
+    {
+     "text": "No es chocolate.",
+     "words": [
+      {
+       "word": "No",
+       "meaning": "not"
+      },
+      {
+       "word": "es",
+       "meaning": "is"
+      },
+      {
+       "word": "chocolate",
+       "meaning": "chocolate"
+      }
+     ]
+    },
+    {
+     "text": "Es café.",
+     "words": [
+      {
+       "word": "Es",
+       "meaning": "is"
+      },
+      {
+       "word": "café",
+       "meaning": "coffee"
+      }
+     ]
+    },
+    {
+     "text": "Tú no tomas café.",
+     "words": [
+      {
+       "word": "Tú",
+       "meaning": "you"
+      },
+      {
+       "word": "no",
+       "meaning": "not"
+      },
+      {
+       "word": "tomas",
+       "meaning": "you drink"
+      },
+      {
+       "word": "café",
+       "meaning": "coffee"
+      }
+     ]
+    },
+    {
+     "text": "Está bien, fui yo.",
+     "words": [
+      {
+       "word": "Está",
+       "meaning": "is"
+      },
+      {
+       "word": "bien",
+       "meaning": "well"
+      },
+      {
+       "word": "fui",
+       "meaning": "I was"
+      },
+      {
+       "word": "yo",
+       "meaning": "I"
+      }
+     ],
+     "phrases": [
+      {
+       "start": 0,
+       "end": 1,
+       "text": "Está bien",
+       "meaning": "all right"
+      },
+      {
+       "start": 2,
+       "end": 3,
+       "text": "fui yo",
+       "meaning": "it was me"
+      }
+     ]
+    },
+    {
+     "text": "Solo un trozo.",
+     "words": [
+      {
+       "word": "Solo",
+       "meaning": "only"
+      },
+      {
+       "word": "un",
+       "meaning": "a"
+      },
+      {
+       "word": "trozo",
+       "meaning": "piece"
+      }
+     ]
+    },
+    {
+     "text": "Tenía hambre.",
+     "words": [
+      {
+       "word": "Tenía",
+       "meaning": "I had"
+      },
+      {
+       "word": "hambre",
+       "meaning": "hunger"
+      }
+     ],
+     "phrases": [
+      {
+       "start": 0,
+       "end": 1,
+       "text": "Tenía hambre",
+       "meaning": "I was hungry"
+      }
+     ]
+    },
+    {
+     "text": "¿Para quién era?",
+     "words": [
+      {
+       "word": "Para",
+       "meaning": "for"
+      },
+      {
+       "word": "quién",
+       "meaning": "who"
+      },
+      {
+       "word": "era",
+       "meaning": "was"
+      }
+     ]
+    },
+    {
+     "text": "El pastel era para ti, Luis.",
+     "words": [
+      {
+       "word": "El",
+       "meaning": "the"
+      },
+      {
+       "word": "pastel",
+       "meaning": "cake"
+      },
+      {
+       "word": "era",
+       "meaning": "was"
+      },
+      {
+       "word": "para",
+       "meaning": "for"
+      },
+      {
+       "word": "ti",
+       "meaning": "you"
+      },
+      {
+       "word": "Luis",
+       "meaning": "Luis (name)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Un mensaje a las tres",
+   "meaning_style": "word-by-word",
+   "sentences": [
+    {
+     "text": "Suena el teléfono.",
+     "words": [
+      {
+       "word": "Suena",
+       "meaning": "rings"
+      },
+      {
+       "word": "el",
+       "meaning": "the"
+      },
+      {
+       "word": "teléfono",
+       "meaning": "phone"
+      }
+     ]
+    },
+    {
+     "text": "Es un mensaje.",
+     "words": [
+      {
+       "word": "Es",
+       "meaning": "is"
+      },
+      {
+       "word": "un",
+       "meaning": "a"
+      },
+      {
+       "word": "mensaje",
+       "meaning": "message"
+      }
+     ]
+    },
+    {
+     "text": "No conozco este número.",
+     "words": [
+      {
+       "word": "No",
+       "meaning": "not"
+      },
+      {
+       "word": "conozco",
+       "meaning": "I know"
+      },
+      {
+       "word": "este",
+       "meaning": "this"
+      },
+      {
+       "word": "número",
+       "meaning": "number"
+      }
+     ]
+    },
+    {
+     "text": "Ya estoy aquí.",
+     "words": [
+      {
+       "word": "Ya",
+       "meaning": "already"
+      },
+      {
+       "word": "estoy",
+       "meaning": "I am"
+      },
+      {
+       "word": "aquí",
+       "meaning": "here"
+      }
+     ]
+    },
+    {
+     "text": "¿Aquí dónde?",
+     "words": [
+      {
+       "word": "Aquí",
+       "meaning": "here"
+      },
+      {
+       "word": "dónde",
+       "meaning": "where"
+      }
+     ]
+    },
+    {
+     "text": "Estoy en la puerta.",
+     "words": [
+      {
+       "word": "Estoy",
+       "meaning": "I am"
+      },
+      {
+       "word": "en",
+       "meaning": "in"
+      },
+      {
+       "word": "la",
+       "meaning": "the"
+      },
+      {
+       "word": "puerta",
+       "meaning": "door"
+      }
+     ]
+    },
+    {
+     "text": "No oigo nada.",
+     "words": [
+      {
+       "word": "No",
+       "meaning": "not"
+      },
+      {
+       "word": "oigo",
+       "meaning": "I hear"
+      },
+      {
+       "word": "nada",
+       "meaning": "nothing"
+      }
+     ]
+    },
+    {
+     "text": "¿Quién eres?",
+     "words": [
+      {
+       "word": "Quién",
+       "meaning": "who"
+      },
+      {
+       "word": "eres",
+       "meaning": "are you"
+      }
+     ]
+    },
+    {
+     "text": "Soy yo, mamá.",
+     "words": [
+      {
+       "word": "Soy",
+       "meaning": "I am"
+      },
+      {
+       "word": "yo",
+       "meaning": "I"
+      },
+      {
+       "word": "mamá",
+       "meaning": "mom"
+      }
+     ],
+     "phrases": [
+      {
+       "start": 0,
+       "end": 1,
+       "text": "Soy yo",
+       "meaning": "it's me"
+      }
+     ]
+    },
+    {
+     "text": "No soy tu mamá.",
+     "words": [
+      {
+       "word": "No",
+       "meaning": "not"
+      },
+      {
+       "word": "soy",
+       "meaning": "I am"
+      },
+      {
+       "word": "tu",
+       "meaning": "your"
+      },
+      {
+       "word": "mamá",
+       "meaning": "mom"
+      }
+     ]
+    },
+    {
+     "text": "Perdón, número equivocado.",
+     "words": [
+      {
+       "word": "Perdón",
+       "meaning": "sorry"
+      },
+      {
+       "word": "número",
+       "meaning": "number"
+      },
+      {
+       "word": "equivocado",
+       "meaning": "wrong"
+      }
+     ],
+     "phrases": [
+      {
+       "start": 1,
+       "end": 2,
+       "text": "número equivocado",
+       "meaning": "wrong number"
+      }
+     ]
+    },
+    {
+     "text": "Llama a tu mamá, es tarde.",
+     "words": [
+      {
+       "word": "Llama",
+       "meaning": "calls"
+      },
+      {
+       "word": "a",
+       "meaning": "to"
+      },
+      {
+       "word": "tu",
+       "meaning": "your"
+      },
+      {
+       "word": "mamá",
+       "meaning": "mom"
+      },
+      {
+       "word": "es",
+       "meaning": "is"
+      },
+      {
+       "word": "tarde",
+       "meaning": "afternoon"
+      }
+     ],
+     "phrases": [
+      {
+       "start": 0,
+       "end": 3,
+       "text": "Llama a tu mamá",
+       "meaning": "call your mom"
+      },
+      {
+       "start": 4,
+       "end": 5,
+       "text": "es tarde",
+       "meaning": "it's late"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "La mesa siete",
+   "meaning_style": "word-by-word",
+   "sentences": [
+    {
+     "text": "Clara espera en la mesa siete.",
+     "words": [
+      {
+       "word": "Clara",
+       "meaning": "name"
+      },
+      {
+       "word": "espera",
+       "meaning": "waits"
+      },
+      {
+       "word": "en",
+       "meaning": "in"
+      },
+      {
+       "word": "la",
+       "meaning": "the"
+      },
+      {
+       "word": "mesa",
+       "meaning": "table"
+      },
+      {
+       "word": "siete",
+       "meaning": "seven"
+      }
+     ]
+    },
+    {
+     "text": "Clara mira la puerta y luego el reloj.",
+     "words": [
+      {
+       "word": "Clara",
+       "meaning": "name"
+      },
+      {
+       "word": "mira",
+       "meaning": "looks at"
+      },
+      {
+       "word": "la",
+       "meaning": "the"
+      },
+      {
+       "word": "puerta",
+       "meaning": "door"
+      },
+      {
+       "word": "y",
+       "meaning": "and"
+      },
+      {
+       "word": "luego",
+       "meaning": "then"
+      },
+      {
+       "word": "el",
+       "meaning": "the"
+      },
+      {
+       "word": "reloj",
+       "meaning": "clock"
+      }
+     ]
+    },
+    {
+     "text": "¿Está libre esta silla?",
+     "words": [
+      {
+       "word": "Está",
+       "meaning": "is"
+      },
+      {
+       "word": "libre",
+       "meaning": "free"
+      },
+      {
+       "word": "esta",
+       "meaning": "this"
+      },
+      {
+       "word": "silla",
+       "meaning": "chair"
+      }
+     ]
+    },
+    {
+     "text": "¡Por fin! ¿Eres Pablo?",
+     "words": [
+      {
+       "word": "Por",
+       "meaning": "by"
+      },
+      {
+       "word": "fin",
+       "meaning": "end"
+      },
+      {
+       "word": "Eres",
+       "meaning": "are you"
+      },
+      {
+       "word": "Pablo",
+       "meaning": "name"
+      }
+     ],
+     "phrases": [
+      {
+       "start": 0,
+       "end": 1,
+       "text": "Por fin",
+       "meaning": "finally"
+      }
+     ]
+    },
+    {
+     "text": "Andrés tarda un poco en contestar.",
+     "words": [
+      {
+       "word": "Andrés",
+       "meaning": "name"
+      },
+      {
+       "word": "tarda",
+       "meaning": "takes time"
+      },
+      {
+       "word": "un",
+       "meaning": "a"
+      },
+      {
+       "word": "poco",
+       "meaning": "little"
+      },
+      {
+       "word": "en",
+       "meaning": "in"
+      },
+      {
+       "word": "contestar",
+       "meaning": "to answer"
+      }
+     ],
+     "phrases": [
+      {
+       "start": 1,
+       "end": 4,
+       "text": "tarda un poco en",
+       "meaning": "takes a moment to"
+      }
+     ]
+    },
+    {
+     "text": "Sí, soy Pablo.",
+     "words": [
+      {
+       "word": "Sí",
+       "meaning": "yes"
+      },
+      {
+       "word": "soy",
+       "meaning": "I am"
+      },
+      {
+       "word": "Pablo",
+       "meaning": "name"
+      }
+     ]
+    },
+    {
+     "text": "Los dos hablan y ríen durante una hora.",
+     "words": [
+      {
+       "word": "Los",
+       "meaning": "the"
+      },
+      {
+       "word": "dos",
+       "meaning": "two"
+      },
+      {
+       "word": "hablan",
+       "meaning": "talk"
+      },
+      {
+       "word": "y",
+       "meaning": "and"
+      },
+      {
+       "word": "ríen",
+       "meaning": "laugh"
+      },
+      {
+       "word": "durante",
+       "meaning": "for"
+      },
+      {
+       "word": "una",
+       "meaning": "a"
+      },
+      {
+       "word": "hora",
+       "meaning": "hour"
+      }
+     ],
+     "phrases": [
+      {
+       "start": 0,
+       "end": 1,
+       "text": "Los dos",
+       "meaning": "the two of them"
+      }
+     ]
+    },
+    {
+     "text": "Un hombre con una flor entra en el restaurante.",
+     "words": [
+      {
+       "word": "Un",
+       "meaning": "a"
+      },
+      {
+       "word": "hombre",
+       "meaning": "man"
+      },
+      {
+       "word": "con",
+       "meaning": "with"
+      },
+      {
+       "word": "una",
+       "meaning": "a"
+      },
+      {
+       "word": "flor",
+       "meaning": "flower"
+      },
+      {
+       "word": "entra",
+       "meaning": "goes in"
+      },
+      {
+       "word": "en",
+       "meaning": "in"
+      },
+      {
+       "word": "el",
+       "meaning": "the"
+      },
+      {
+       "word": "restaurante",
+       "meaning": "restaurant"
+      }
+     ]
+    },
+    {
+     "text": "Hola, soy Pablo.",
+     "words": [
+      {
+       "word": "Hola",
+       "meaning": "hi"
+      },
+      {
+       "word": "soy",
+       "meaning": "I am"
+      },
+      {
+       "word": "Pablo",
+       "meaning": "name"
+      }
+     ]
+    },
+    {
+     "text": "Clara mira a los dos hombres.",
+     "words": [
+      {
+       "word": "Clara",
+       "meaning": "name"
+      },
+      {
+       "word": "mira",
+       "meaning": "looks at"
+      },
+      {
+       "word": "a",
+       "meaning": "to"
+      },
+      {
+       "word": "los",
+       "meaning": "the"
+      },
+      {
+       "word": "dos",
+       "meaning": "two"
+      },
+      {
+       "word": "hombres",
+       "meaning": "men"
+      }
+     ],
+     "phrases": [
+      {
+       "start": 3,
+       "end": 4,
+       "text": "los dos",
+       "meaning": "the two of them"
+      }
+     ]
+    },
+    {
+     "text": "¿Y tú quién eres?",
+     "words": [
+      {
+       "word": "Y",
+       "meaning": "and"
+      },
+      {
+       "word": "tú",
+       "meaning": "you"
+      },
+      {
+       "word": "quién",
+       "meaning": "who"
+      },
+      {
+       "word": "eres",
+       "meaning": "are you"
+      }
+     ]
+    },
+    {
+     "text": "Soy Andrés. Solo quería la silla.",
+     "words": [
+      {
+       "word": "Soy",
+       "meaning": "I am"
+      },
+      {
+       "word": "Andrés",
+       "meaning": "name"
+      },
+      {
+       "word": "Solo",
+       "meaning": "only"
+      },
+      {
+       "word": "quería",
+       "meaning": "I wanted"
+      },
+      {
+       "word": "la",
+       "meaning": "the"
+      },
+      {
+       "word": "silla",
+       "meaning": "chair"
+      }
+     ]
+    },
+    {
+     "text": "Clara le pide otra silla al camarero.",
+     "words": [
+      {
+       "word": "Clara",
+       "meaning": "name"
+      },
+      {
+       "word": "le",
+       "meaning": "(to) him / her"
+      },
+      {
+       "word": "pide",
+       "meaning": "asks for"
+      },
+      {
+       "word": "otra",
+       "meaning": "another"
+      },
+      {
+       "word": "silla",
+       "meaning": "chair"
+      },
+      {
+       "word": "al",
+       "meaning": "to the"
+      },
+      {
+       "word": "camarero",
+       "meaning": "waiter"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

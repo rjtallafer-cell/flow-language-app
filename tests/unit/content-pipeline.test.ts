@@ -11,8 +11,8 @@ import { join } from 'node:path';
 type Word = { word: string; lemma: string; meaning: string };
 type Phrase = { start: number; end: number; text: string; meaning: string };
 type Sentence = { text: string; words?: Word[]; phrases?: Phrase[] };
-type SetData = { id: string; language: string; title: string; description?: string; sentences: Sentence[] };
-type CheckName = 'spelling' | 'agreement' | 'verb' | 'shape' | 'common' | 'repeats' | 'title' | 'lemmas' | 'phrases';
+type SetData = { id: string; language: string; title: string; description?: string; meaning_style?: string; sentences: Sentence[] };
+type CheckName = 'spelling' | 'agreement' | 'verb' | 'shape' | 'common' | 'repeats' | 'title' | 'lemmas' | 'phrases' | 'meanings';
 type Results = Record<CheckName, string[]>;
 
 const python = process.env.FLOW_PYTHON ?? (existsSync('.venv/bin/python') ? '.venv/bin/python' : 'python3');
@@ -21,6 +21,10 @@ const library: SetData[] = readdirSync('content/sets')
   .sort()
   .map((f) => JSON.parse(readFileSync(join('content/sets', f), 'utf8')));
 const prototype: SetData[] = JSON.parse(readFileSync('pipeline/fixtures/prototype-sets.json', 'utf8')).sets;
+// Flow 2.2's short stories with their meanings exactly as Robert likes them: the word-by-word example (docs/reference/short-stories.md).
+const shortStories: { title: string; meaning_style: string; sentences: Sentence[] }[] = JSON.parse(
+  readFileSync('pipeline/fixtures/short-stories-meanings.json', 'utf8'),
+).stories;
 const planted: (Sentence & { kind: string; catch: CheckName })[] = JSON.parse(
   readFileSync('pipeline/fixtures/planted-bad-sentences.json', 'utf8'),
 );
@@ -116,11 +120,31 @@ const bad: Record<string, SetData> = {
   }),
 };
 
+// Meaning style: one bad example per rule, on an in-sentence set (base) and on a word-by-word one.
+const wordByWord = library.find((l) => l.meaning_style === 'word-by-word')!;
+const withWord = (set: SetData, id: string, k: number, change: Partial<Word>): SetData => {
+  const copy = { ...structuredClone(set), id };
+  copy.sentences[0].words![k] = { ...copy.sentences[0].words![k], ...change };
+  return copy;
+};
+Object.assign(bad, {
+  noStyle: variant('bad-no-style', { meaning_style: undefined }),
+  otherStyle: variant('bad-other-style', { meaning_style: 'loose' }),
+  longMeaning: withWord(base, 'bad-long-meaning', 1, { meaning: 'the thing that you sit on at dinner' }),
+  unmarkedName: withWord(base, 'bad-unmarked-name', 1, { word: 'Marta', meaning: 'Marta' }),
+  hintOnlyWordByWord: withWord(wordByWord, 'bad-hint-only', 0, { meaning: '(marks people)' }),
+  missedGroup: { ...structuredClone(wordByWord), id: 'bad-missed-group', sentences: [
+    ...wordByWord.sentences.slice(1),
+    { text: 'Otra vez llueve en la ciudad.', words: words('Otra vez llueve en la ciudad.', { llueve: 'llover' }) },
+  ] },
+});
+
 // The Flow 2.2 sample sets are also in the library (imported Dec 24, 2026): each is checked as that library copy.
 const libraryCopy = (p: SetData) => library.find((l) => l.sentences[0].text === p.sentences[0].text)?.id;
 
 let sets: Record<string, Results> = {};
 let sentences: Results[] = [];
+let meaningExamples: Record<string, string[]> = {};
 
 beforeAll(() => {
   const dir = mkdtempSync(join(tmpdir(), 'flow-checks-'));
@@ -131,6 +155,7 @@ beforeAll(() => {
       ...Object.entries(bad).map(([name, data]) => ({ name: `bad:${name}`, data })),
     ],
     sentences: planted.map(({ text, words }) => ({ text, words })),
+    meaning_examples: shortStories,
   };
   writeFileSync(join(dir, 'job.json'), JSON.stringify(job));
   const run = spawnSync(python, ['pipeline/check.py', '--batch', join(dir, 'job.json')], {
@@ -141,6 +166,7 @@ beforeAll(() => {
   const out = JSON.parse(run.stdout);
   sets = out.sets;
   sentences = out.sentences;
+  meaningExamples = out.meanings;
 }, 180_000);
 
 const libraryPasses = (check: CheckName) => {
@@ -231,6 +257,31 @@ describe('Content pipeline', () => {
     caught('phraseWrongWords', 'phrases');
     caught('phraseNoMeaning', 'phrases');
     caught('phraseOverlap', 'phrases');
+  });
+
+  test('When a set is checked, then it names one of the two meaning styles (in-sentence or word-by-word) and its meanings follow that style: each meaning four words or fewer, names marked “(name)”, and in a word-by-word set a plain meaning for every word and a group meaning wherever a known group appears', () => {
+    libraryPasses('meanings');
+    // Both styles are in use in the library.
+    expect(new Set(library.map((l) => l.meaning_style))).toEqual(new Set(['in-sentence', 'word-by-word']));
+    caught('noStyle', 'meanings');
+    caught('otherStyle', 'meanings');
+    caught('longMeaning', 'meanings');
+    caught('unmarkedName', 'meanings');
+    caught('hintOnlyWordByWord', 'meanings');
+    caught('missedGroup', 'meanings');
+    expect(sets['bad:missedGroup'].meanings.join(' ')).toContain('otra vez');
+    // A bracket hint alone is fine in an in-sentence set ("a" = "(marks people)").
+    expect(library.find((l) => l.id === 'es-0001')!.sentences.some((s) => s.words!.some((w) => w.meaning === '(marks people)'))).toBe(true);
+  });
+
+  test('When the meaning checks run on the short stories Robert picked as the word-by-word example, then their meanings all pass', () => {
+    expect(shortStories.length).toBe(5);
+    expect(Object.keys(meaningExamples).sort()).toEqual(shortStories.map((s) => s.title).sort());
+    for (const s of shortStories) expect(meaningExamples[s.title], s.title).toEqual([]);
+    // The example really is word by word: plain word meanings, with groups carrying the sense.
+    const otraVez = shortStories[0].sentences[0];
+    expect(otraVez.words!.map((w) => w.meaning)).toEqual(['another', 'time', 'you']);
+    expect(otraVez.phrases).toEqual([{ start: 0, end: 1, text: 'Otra vez', meaning: 'again' }]);
   });
 
   test('When the checks run on planted bad sentences (misspellings, wrong gender, English words, no verb, too long), then every one is caught', () => {

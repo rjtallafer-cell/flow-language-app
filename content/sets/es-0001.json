@@ -4,6 +4,7 @@
  "topic": "A rainy afternoon at home",
  "title": "Una tarde de lluvia",
  "description": "Alguien se queda en casa toda la tarde mientras llueve sin parar.",
+ "meaning_style": "in-sentence",
  "sentences": [
   {
    "text": "Hoy llueve sin parar y prefiero quedarme en casa.",

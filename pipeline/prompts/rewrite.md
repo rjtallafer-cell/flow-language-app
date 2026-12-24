@@ -1,6 +1,6 @@
 # Broad rewrite prompt
 
-Give the rewriter the draft and this prompt. On a second attempt, also give it the failure reasons from the checks.
+Give the rewriter the draft, this prompt and the meaning style to use: "word-by-word" unless the topic says "in-sentence" (Robert, Dec 24, 2026: either style may be used; his short stories in `docs/reference/short-stories.md` are the example he likes). On a second attempt, also give it the failure reasons from the checks.
 
 ---
 
@@ -21,10 +21,11 @@ Reply in exactly this JSON shape and nothing else:
 {
   "title": "...",
   "description": "...",
+  "meaning_style": "{meaning style}",
   "sentences": [
     {
       "text": "...",
-      "words": [ { "word": "...", "lemma": "...", "meaning": "short English meaning as used here" } ],
+      "words": [ { "word": "...", "lemma": "...", "meaning": "short English meaning (see the meaning style below)" } ],
       "phrases": [ { "start": 0, "end": 1, "text": "...", "meaning": "short English meaning of the group" } ]
     }
   ]
@@ -33,6 +34,17 @@ Reply in exactly this JSON shape and nothing else:
 List every word of each sentence, in order, in "words" (not punctuation). "lemma" is the dictionary form: infinitive for verbs, masculine singular for adjectives, singular for nouns. For verbs, always the plain infinitive: "me siento" is "sentar" (with "me" as its own word), "levantarla" is "levantar", a past participle such as "hecho" is "hacer". Articles are "el" or "un"; pronouns such as "me", "se", "lo" and the contractions "al" and "del" are their own dictionary form.
 
 "phrases" lists groups of two or more words that mean something together, beyond their single words ("a lo mejor" = "maybe", "tengo ganas de" = "I feel like", "otra vez" = "again", "al final" = "in the end"). "start" and "end" count the sentence's words from 0, and "text" is exactly those words. Groups never overlap. Leave a sentence's "phrases" out if it has none.
+
+Every meaning is four English words or fewer (two short alternatives may be joined with " / "). A person's name is its name followed by "(name)", e.g. "Diego (name)".
+
+Meaning style {meaning style}:
+
+- **word-by-word**: give each word its plain, everyday meaning, the one a learner would look up ("otra" = "another", "vez" = "time", "tenía" = "I had", "hambre" = "hunger", "se" = "itself"). Never only a hint in brackets. The real sense of a group goes in "phrases", and groups are generous: fixed expressions ("otra vez" = "again", "por fin" = "finally"), a verb with its "se" ("se abre" = "opens"), and short pieces that only make sense together ("tenía hambre" = "I was hungry", "yo no fui" = "it wasn't me", "es tarde" = "it's late"). Every group in `pipeline/data/known-groups-es.txt` that appears in a sentence must be listed. Example (from Robert's short stories):
+
+  ¿Otra vez tú? → words: otra = another · vez = time · tú = you; phrases: otra vez = again
+  Tenía hambre. → words: tenía = I had · hambre = hunger; phrases: tenía hambre = I was hungry
+
+- **in-sentence**: give each word the meaning it has in this sentence ("tengo" = "I have", "a" before a person = "(marks people)"). List groups only for fixed expressions whose words don't add up ("a lo mejor" = "maybe").
 
 {if retry: These problems were found in the last version. Rewrite the whole set again so none of them happen: {failure reasons}}
 
