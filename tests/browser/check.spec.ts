@@ -177,6 +177,67 @@ test.describe('Card view: depth label and Check', () => {
     await expect(page.getByTestId('card-view')).toHaveAttribute('data-checking', 'true');
   });
 
+  test('When Check is open, then every English meaning stays together, centered over the word or phrase it belongs to, instead of spreading out across it', async ({ page }) => {
+    // Measured from the picture itself: the browser reports the full box for a meaning, even when its words are spread out.
+    await openApp(page);
+    let phrases = 0;
+    let first = true;
+    for (const [id, n] of [['es-0006', 6], ['es-0006', 0], ['es-0008', 1], ['es-0011', 2]] as const) {
+      if (!first) await page.goto('/');
+      first = false;
+      await openSentence(page, id, n);
+      await pass(page, 3000);
+      await holdTime(page);
+      await page.getByRole('button', { name: 'Pause' }).click();
+      await page.getByRole('button', { name: 'Check' }).click();
+      const sentence = page.getByTestId('sentence');
+      await expect(sentence.locator('rt').first()).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
+      // Only the meanings are drawn, in pure red on white; nothing moves.
+      await page.addStyleTag({
+        content: `* { transition: none !important; animation: none !important; }
+          .card, .card * { background: #fff !important; color: transparent !important; box-shadow: none !important; border-color: transparent !important; }
+          .card rt { color: #f00 !important; opacity: 1 !important; }`,
+      });
+      const shot = (await page.screenshot({ scale: 'css' })).toString('base64');
+      const found = await sentence.evaluate(async (el, data) => {
+        const img = new Image();
+        img.src = `data:image/png;base64,${data}`;
+        await img.decode();
+        const c = document.createElement('canvas');
+        c.width = img.width;
+        c.height = img.height;
+        const g = c.getContext('2d')!;
+        g.drawImage(img, 0, 0);
+        return [...el.querySelectorAll('rt')].map((rt) => {
+          const box = rt.getBoundingClientRect();
+          const over = rt.parentElement!.getBoundingClientRect();
+          const x0 = Math.floor(Math.min(box.left, over.left));
+          const w = Math.ceil(Math.max(box.right, over.right)) - x0;
+          const d = g.getImageData(x0, Math.floor(box.top), w, Math.ceil(box.height)).data;
+          let left = Infinity;
+          let right = -1;
+          for (let i = 0; i < d.length; i += 4)
+            if (d[i + 1] < 160) {
+              const x = (i / 4) % w;
+              left = Math.min(left, x);
+              right = Math.max(right, x);
+            }
+          g.font = getComputedStyle(rt).font;
+          return { meaning: rt.textContent!, phrase: rt.parentElement!.classList.contains('ph'), drawn: right - left + 1, natural: g.measureText(rt.textContent!).width, off: x0 + (left + right) / 2 - (over.left + over.width / 2) };
+        });
+      }, shot);
+      expect(found.length).toBeGreaterThan(3);
+      for (const f of found) {
+        if (f.phrase && f.meaning.includes(' ')) phrases++;
+        expect(f.drawn, `“${f.meaning}” is drawn`).toBeGreaterThan(f.natural - 6);
+        expect(f.drawn, `“${f.meaning}” stays together`).toBeLessThan(f.natural + 4);
+        expect(Math.abs(f.off), `“${f.meaning}” is centered`).toBeLessThan(4);
+      }
+    }
+    expect(phrases).toBeGreaterThanOrEqual(5);
+  });
+
   test('When you hold a word in Check, then under the word and its meaning the tip shows its likely grouping, underlined (a small linking word like “la” or “de” goes with the word after it, but a joining word like “y” or “pero” doesn’t), and a phrase with its own meaning shows exactly its own words with that meaning', async ({ page }) => {
     // "De repente sale el sol y la calle se llena de luz." Phrases: "De repente" = suddenly, "se llena de" = fills with.
     await openApp(page);

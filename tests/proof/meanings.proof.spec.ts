@@ -34,6 +34,20 @@ test.describe('Meanings', () => {
     await save(page, 'check-phrase-meaning');
   });
 
+  test('When Check is open, then every English meaning stays together, centered over the word or phrase it belongs to, instead of spreading out across it', async ({ page }) => {
+    mkdirSync('proofs', { recursive: true });
+    await page.goto('/');
+    await openSentence(page, 'es-0006', 0); // “Esta tarde llueve y no tengo ganas de salir.”
+    await page.waitForTimeout(3300);
+    await page.getByRole('button', { name: 'Pause' }).click();
+    await page.getByRole('button', { name: 'Check' }).click();
+    await expect(page.locator('ruby.ph rt').filter({ hasText: 'I feel like' })).toBeVisible();
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: 'proofs/check-meanings-centered.png' });
+    await page.waitForTimeout(1500);
+    await save(page, 'check-meanings-centered');
+  });
+
   test('When you hold a word in Check, then under the word and its meaning the tip shows its likely grouping, underlined (a small linking word like “la” or “de” goes with the word after it, but a joining word like “y” or “pero” doesn’t), and a phrase with its own meaning shows exactly its own words with that meaning', async ({ page }) => {
     mkdirSync('proofs', { recursive: true });
     await page.goto('/');

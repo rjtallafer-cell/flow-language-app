@@ -131,6 +131,8 @@ button.icon { width: 44px; padding: 0; border-color: transparent; background: no
 .chk[disabled] { opacity: 0.35; cursor: default; }
 .ahear { border-radius: 999px; background: none; color: var(--knownInk); border-color: var(--knownInk); }
 .hint { color: var(--mute); font-size: 14px; margin-top: 14px; text-align: center; min-height: 22px; }
+/* Browsers spread a short meaning out over a wider word or phrase; keep it together, centered. */
+ruby, rt { ruby-align: center; }
 rt { font: 500 13px/1 Inter, sans-serif; color: var(--gloss); display: none; }
 .card.on .s { line-height: 2.4; opacity: 1; }
 .card.on .w.t { background: var(--learn); color: var(--learnInk); font-weight: 600; }
