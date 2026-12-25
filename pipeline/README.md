@@ -15,6 +15,6 @@ A generation run:
 
 1. Take topics from the top of "Waiting" in `content/topics.md`.
 2. Draft with `prompts/draft.md`, save it in `drafts/`, rewrite with `prompts/rewrite.md` into `content/sets/<id>.json`.
-3. `.venv/bin/python pipeline/check.py content/sets/<id>.json`. On failure: one more broad rewrite with the reasons, then toss (move to `content/tossed/`, log in `content/tossed.md`).
-4. Fresh-eyes review in a separate subagent with `prompts/review.md`; log it in `content/review-log.md`. A rejection counts as a failure in step 3.
+3. `.venv/bin/python pipeline/check.py content/sets/<id>.json`. On failure: one more broad rewrite with the reasons, then toss (move to `content/tossed/`, log in `content/tossed.md`). A line starting with DOUBT is not a failure: pass that sentence to the review in step 4.
+4. Fresh-eyes review in a separate subagent with `prompts/review.md`; log it in `content/review-log.md`, including how each doubtful sentence was settled. A rejection counts as a failure in step 3.
 5. `node pipeline/release.mjs` to record the accepted sets, then `npm test`.

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { openSentence } from './helpers';
 
 // Each test's name is its check sentence from docs/check-and-proof-plan.md ("Card view, known words and meanings").
 // The page clock is held still, so nothing moves on by itself while a check runs.
@@ -97,6 +98,7 @@ test.describe('Known words and meanings', () => {
   });
 
   test('When you mark a word known, then it shows as known in every set and after closing and reopening the app', async ({ page }) => {
+    test.setTimeout(150_000); // it visits every set in the library, one by one
     // A dictionary form that appears in every set.
     const lemmaSets = Object.values(SETS).map((s) => new Set(s.sentences.flatMap((x) => x.words.map((w) => w.lemma))));
     const lemma = [...lemmaSets[0]].find((l) => lemmaSets.every((s) => s.has(l)))!;
@@ -114,17 +116,14 @@ test.describe('Known words and meanings', () => {
       }
       throw new Error(`no sentence with "${lemma}" found`);
     };
-    /** Tap outside the set (back to the feed), then step into the next set in the feed. */
-    const leave = async () => {
+    /** Tap outside the set (back to the feed), then open a sentence of the given set that has the word, through search. */
+    const visit = async (id: string) => {
       const vp = page.viewportSize()!;
       await page.touchscreen.tap(vp.width / 2, vp.height - 20); // outside the set
       await page.clock.runFor(500);
       await expect(page.getByTestId('feed-page').first()).toBeInViewport();
-      await page.getByTestId('home').evaluate((f) => f.scrollBy(0, f.clientHeight));
-      await page.clock.runFor(500);
-      const next = page.getByTestId('feed-page').nth(1);
-      await expect(next).toBeInViewport();
-      await next.locator('.fhint').tap();
+      const n = SETS[id].sentences.findIndex((x) => x.words.some((w) => w.lemma === lemma));
+      await openSentence(page, id, n);
     };
 
     // Mark it known in the first set.
@@ -133,14 +132,14 @@ test.describe('Known words and meanings', () => {
     await hits[0].tap();
     await expect(hits[0]).toHaveClass(/\bk\b/);
 
-    // Visit every set: the word shows as known in each.
+    // Visit every set (each one opened directly, so none is left to chance): the word shows as known in each.
     const seen = new Set([first.id]);
-    for (let tries = 0; seen.size < released.length && tries < 60; tries++) {
-      await leave();
+    for (const id of released.filter((r) => r !== first.id)) {
+      await visit(id);
       await page.clock.runFor(3000); // the title plays first
       await expect(page.getByTestId('sentence')).toBeVisible();
       const set = await currentSet(page);
-      if (seen.has(set.id)) continue;
+      expect(set.id).toBe(id);
       for (const el of await findWord()) await expect(el, `"${lemma}" known in ${set.id}`).toHaveClass(/\bk\b/);
       seen.add(set.id);
     }

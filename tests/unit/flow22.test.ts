@@ -4,7 +4,7 @@ import type { FlowSet } from '../../src/content';
 import { AloudRun, COUNT_MS } from '../../src/engine/aloud';
 import { Player } from '../../src/engine/player';
 import { ALOUD_IDLE_MS, CHECK_MS, DEFAULT_PACE, stayRange } from '../../src/engine/timing';
-import { Library, READY_CAP, level, phrases, pickSet, splitWords } from '../../src/words';
+import { JOINING, LINKING, Library, READY_CAP, groupings, level, phrases, pickSet, splitWords } from '../../src/words';
 
 // Each test's name is its check sentence from docs/check-and-proof-plan.md (the parts converted from Flow 2.2).
 // Logic runs on simulated time and seeded random numbers, so it can be checked thousands of times.
@@ -165,11 +165,40 @@ describe('Feed models', () => {
   });
 });
 
+describe('Likely groupings', () => {
+  test('When a word is held in any set, then its likely grouping never puts a phrase’s meaning on extra words, and never takes in a joining word like “y” or “pero” unless that word is part of the phrase', () => {
+    const show = (id: string, n: number) => {
+      const x = SETS.find((y) => y.id === id)!.sentences[n];
+      return groupings(x).ties.map((t) => x.words.slice(t.a, t.b + 1).map((w) => w.word).join(' '));
+    };
+    // "Esta tarde llueve y no tengo ganas de salir."
+    expect(show('es-0006', 0)).toEqual(['Esta tarde', 'llueve', 'y', 'no', 'tengo ganas de', 'salir']);
+    // "Le digo que hoy no puedo, pero a lo mejor mañana."
+    expect(show('es-0006', 4)).toEqual(['Le digo', 'que', 'hoy', 'no puedo', 'pero', 'a lo mejor', 'mañana']);
+    let phrasesSeen = 0;
+    for (const set of SETS)
+      for (const x of set.sentences) {
+        const { ties } = groupings(x);
+        // Every word is in exactly one grouping, in order.
+        expect(ties.flatMap((t) => Array.from({ length: t.b - t.a + 1 }, (_, k) => t.a + k))).toEqual(x.words.map((_, k) => k));
+        for (const t of ties) {
+          const p = (x.phrases ?? []).find((q) => q.start <= t.b && q.end >= t.a);
+          if (p) {
+            phrasesSeen++;
+            expect([t.a, t.b], `${x.text}: ${p.text}`).toEqual([p.start, p.end]);
+          } else if (t.b > t.a)
+            for (let k = t.a; k <= t.b; k++) expect(JOINING.has(x.words[k].word.toLowerCase()), `${x.text}: ${x.words[k].word}`).toBe(false);
+        }
+      }
+    expect(phrasesSeen).toBeGreaterThan(20);
+  });
+});
+
 describe('Read-aloud', () => {
   const text = 'Hoy llueve sin parar, y prefiero quedarme en casa con un libro muy bueno.';
   const words = text.match(/\p{L}+/gu)!;
 
-  test('When a sentence runs, then each phrase is up to about four words, always breaking at punctuation, and known words stay highlighted in it (as in Flow 2.2)', () => {
+  test('When a sentence runs, then each phrase is up to about four words, always breaking at punctuation, never splitting a phrase meaning’s words or a small linking word from the word after it, and known words stay highlighted in it (as in Flow 2.2)', () => {
     // (Highlighting is checked in the browser; here, the grouping.)
     const s = { text, words: words.map((w) => ({ word: w, lemma: w.toLowerCase(), meaning: w })) };
     const ph = phrases(s, DEFAULT_PACE, seeded(1));
@@ -178,12 +207,46 @@ describe('Read-aloud', () => {
     // A break always follows "parar," and no phrase carries punctuation inside it.
     expect(ph.some((p) => p.words[p.words.length - 1].text === 'parar')).toBe(true);
     for (const p of ph) for (const w of p.words.slice(0, -1)) expect(w.tail).not.toMatch(/[,;:.!?]/);
+    // A linking word leans on the next word, and a phrase meaning's words stay together.
+    const g = phrases(
+      {
+        text: 'Le digo que a lo mejor voy mañana con la familia.',
+        words: 'Le digo que a lo mejor voy mañana con la familia'.split(' ').map((w) => ({ word: w, lemma: w.toLowerCase(), meaning: w })),
+        phrases: [
+          { start: 0, end: 1, text: 'Le digo', meaning: 'I tell him' },
+          { start: 3, end: 5, text: 'a lo mejor', meaning: 'maybe' },
+        ],
+      },
+      DEFAULT_PACE,
+      seeded(1),
+    ).map((p) => p.words.map((w) => w.text).join(' '));
+    expect(g).toEqual(['Le digo', 'que a lo mejor', 'voy mañana', 'con la familia']);
+    let splitLinking = 0;
+    let phraseCount = 0;
     for (const set of SETS)
       for (const x of set.sentences) {
         const all = phrases(x, DEFAULT_PACE);
         expect(all.flatMap((p) => p.words.map((w) => w.i))).toEqual(splitWords(x).filter((y) => typeof y !== 'string').map((y) => (y as { i: number }).i));
-        for (const p of all) expect(p.words.length).toBeLessThanOrEqual(4);
+        const { chunks } = groupings(x);
+        for (const p of all) {
+          // Up to four words, unless one grouping is longer on its own.
+          const a = p.words[0].i;
+          const b = p.words[p.words.length - 1].i;
+          expect(p.words.length <= 4 || chunks.some((c) => c.a === a && c.b === b), `${x.text}: ${p.words.map((w) => w.text).join(' ')}`).toBe(true);
+          // Never ends on a small linking word that has a word after it in the same clause.
+          const last = p.words[p.words.length - 1];
+          if (b < x.words.length - 1 && LINKING.has(last.text.toLowerCase()) && !/[,;:()—–"«».!?]/.test(last.tail)) {
+            const phrase = (x.phrases ?? []).find((q) => b >= q.start && b <= q.end);
+            if (!phrase) splitLinking++;
+          }
+        }
+        for (const q of x.phrases ?? []) {
+          phraseCount++;
+          expect(all.some((p) => p.words[0].i <= q.start && p.words[p.words.length - 1].i >= q.end), `${x.text}: ${q.text} kept together`).toBe(true);
+        }
       }
+    expect(splitLinking).toBe(0);
+    expect(phraseCount).toBeGreaterThan(20);
   });
 
   const makeRun = (opts: { inOrder: boolean; headStart: boolean }, n = 6, start = 0, seed = 1) =>
@@ -203,7 +266,7 @@ describe('Read-aloud', () => {
     for (let t = 0; t < 60_000 && a.runs.length === before; t += 50) a.advance(50);
   };
 
-  test('When “in order” is on, then sentences run first to last', () => {
+  test('When “in order” is on, then sentences run first to last in read-aloud too', () => {
     const a = makeRun({ inOrder: true, headStart: false }, 6, 2);
     a.advance(COUNT_MS + 1);
     for (let k = 0; k < 14; k++) untilNextRun(a);

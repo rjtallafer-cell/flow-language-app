@@ -19,7 +19,6 @@ export interface Settings {
   pick: 'near' | 'rand';
   /** Reading aloud is offered once this percent of a set's words are known. */
   aloudAt: number;
-  aloudInOrder: boolean;
   aloudHeadStart: boolean;
 }
 
@@ -30,7 +29,6 @@ export const DEFAULT_SETTINGS: Settings = {
   sound: false,
   pick: 'near',
   aloudAt: 90,
-  aloudInOrder: false,
   aloudHeadStart: false,
 };
 
@@ -70,6 +68,17 @@ class FlowDB extends Dexie {
     this.version(1).stores({ settings: 'key' });
     this.version(2).stores({ settings: 'key', known: 'id, language' });
     this.version(3).stores({ settings: 'key', known: 'id, language', met: 'id', visits: 'setId, at' });
+    // "In order" became one switch for the whole app (Robert, Dec 23): read aloud's own switch, saved by the Dec 24
+    // version, folds into it once, so either one being on keeps it on.
+    this.version(4)
+      .stores({ settings: 'key', known: 'id, language', met: 'id', visits: 'setId, at' })
+      .upgrade(async (tx) => {
+        const table = tx.table<SettingRow, string>('settings');
+        const old = await table.get('aloudInOrder');
+        if (!old) return;
+        if (old.value === true) await table.put({ key: 'inOrder', value: true });
+        await table.delete('aloudInOrder');
+      });
   }
 }
 
@@ -91,7 +100,6 @@ export async function loadSettings(): Promise<Settings> {
       typeof saved.aloudAt === 'number' && saved.aloudAt >= 60 && saved.aloudAt <= 100
         ? Math.round(saved.aloudAt / 5) * 5
         : DEFAULT_SETTINGS.aloudAt,
-    aloudInOrder: typeof saved.aloudInOrder === 'boolean' ? saved.aloudInOrder : DEFAULT_SETTINGS.aloudInOrder,
     aloudHeadStart: typeof saved.aloudHeadStart === 'boolean' ? saved.aloudHeadStart : DEFAULT_SETTINGS.aloudHeadStart,
   };
 }

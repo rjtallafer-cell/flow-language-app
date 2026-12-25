@@ -105,12 +105,16 @@ test.describe('Card view', () => {
     await openCard(page);
     // Look at many moments: during the title, mid-sentence, while a sentence dims away, across set changes.
     for (let k = 0; k < 80; k++) {
-      const set = await currentSet(page);
-      const all = (await page.getByTestId('card-view').evaluate((el) => (el as HTMLElement).innerText + '\n' + el.textContent))!;
+      // One snapshot of the card: its set, everything on it, and the sentence it shows, read at the same instant.
+      const { setId, all, shown } = await page.getByTestId('card-view').evaluate((el) => ({
+        setId: el.getAttribute('data-set')!,
+        all: (el as HTMLElement).innerText + '\n' + el.textContent,
+        shown: el.querySelector('[data-testid=sentence]')?.textContent ?? null,
+      }));
+      const set = SETS[setId];
       const present = set.sentences.filter((s) => all.includes(s.text));
       expect(present.length).toBeLessThanOrEqual(1);
-      const shown = await page.getByTestId('sentence').count();
-      if (shown) expect(present.map((s) => s.text)).toEqual([await page.getByTestId('sentence').textContent()]);
+      if (shown !== null) expect(present.map((s) => s.text)).toEqual([shown]);
       // No position markers of any kind.
       await expect(page.locator('[role=progressbar], [role=tablist], .dot, .dots, progress')).toHaveCount(0);
       expect(all).not.toMatch(/\b\d+\s*(\/|of|de)\s*\d+\b/);
@@ -152,23 +156,21 @@ test.describe('Settings', () => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Settings' }).click();
     await page.getByLabel('Pace').fill('1.3');
-    await page.getByLabel('In order', { exact: true }).check();
+    await page.getByLabel('Sentences in order').check();
     await expect(page.getByTestId('pace-value')).toHaveText('1.3×');
     // The settings converted from Flow 2.2 too (sound is switched on the card; checked in its own test).
     await page.getByRole('radio', { name: 'Random' }).click();
     await page.getByLabel('Offer it once').fill('75');
-    await page.getByLabel('Read aloud in order').check();
     await page.getByLabel('Head start').check();
     await page.waitForTimeout(300); // let the save finish
     await page.reload();
     await page.getByRole('button', { name: 'Settings' }).click();
     await expect(page.getByLabel('Pace')).toHaveValue('1.3');
     await expect(page.getByTestId('pace-value')).toHaveText('1.3×');
-    await expect(page.getByLabel('In order', { exact: true })).toBeChecked();
+    await expect(page.getByLabel('Sentences in order')).toBeChecked();
     await expect(page.getByRole('radio', { name: 'Random' })).toHaveAttribute('aria-checked', 'true');
     await expect(page.getByLabel('Offer it once')).toHaveValue('75');
     await expect(page.getByTestId('aloud-at-value')).toHaveText('75%');
-    await expect(page.getByLabel('Read aloud in order')).toBeChecked();
     await expect(page.getByLabel('Head start')).toBeChecked();
     // And the saved setting is what the card view plays with: in order means the first sentence first.
     await page.getByRole('button', { name: 'Close' }).click();

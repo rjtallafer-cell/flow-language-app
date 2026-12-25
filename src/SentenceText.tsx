@@ -1,6 +1,6 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import type { FlowSet, Sentence } from './content';
-import { idOf, shapeOf, splitWords, type Library } from './words';
+import { groupings, idOf, shapeOf, splitWords, type Library } from './words';
 
 export type TextMode = 'text' | 'check' | 'shapes' | 'sound';
 
@@ -92,25 +92,68 @@ export function SentenceText({ set, sentence, known, lib, mode, lit = -1, locked
     );
   }
 
+  // Text and Check (as in Flow 2.2): words sit in their likely groupings; in Check, a phrase with a new word in it
+  // gets one meaning across its words, and every other new word not left to work out gets its own.
+  const { phraseAt, ties, tail } = groupings(sentence);
+  const needs = (i: number) => !known.has(a.ids[i]) && !a.ready.has(a.ids[i]);
+  const check = mode === 'check';
+  const lead = typeof parts[0] === 'string' ? parts[0] : '';
+  const wordEl = (i: number) => (
+    <span key={`w${i}`} className={wordClass(i)} {...common(i)} data-p={phraseAt[i]?.meaning} style={fadeStyle()}>
+      {sentence.words[i].word}
+    </span>
+  );
   return (
     <>
-      {parts.map((p, k) => {
-        if (typeof p === 'string') return p;
-        const w = sentence.words[p.i];
-        const id = a.ids[p.i];
-        const span = (
-          <span key={k} className={wordClass(p.i)} {...common(p.i)} style={fadeStyle()}>
-            {p.text}
-          </span>
-        );
-        if (mode === 'check' && !known.has(id) && !a.ready.has(id))
-          return (
-            <ruby key={k}>
-              {span}
-              <rt data-testid="meaning">{w.meaning}</rt>
-            </ruby>
+      {lead}
+      {ties.map((c) => {
+        const inner: ReactNode[] = [];
+        for (let i = c.a; i <= c.b; ) {
+          const p = phraseAt[i];
+          if (p && p.start === i) {
+            const end = Math.min(p.end, c.b);
+            const kids: ReactNode[] = [];
+            for (let j = i; j <= end; j++) {
+              kids.push(wordEl(j));
+              if (j < end) kids.push(tail[j]);
+            }
+            let any = false;
+            for (let j = i; j <= end; j++) any = any || needs(j);
+            inner.push(
+              check && any ? (
+                <ruby key={`p${i}`} className="ph">
+                  {kids}
+                  <rt data-testid="phrase-meaning">{p.meaning}</rt>
+                </ruby>
+              ) : (
+                <span key={`p${i}`} className="ph">
+                  {kids}
+                </span>
+              ),
+            );
+            if (end < c.b) inner.push(tail[end]);
+            i = end + 1;
+            continue;
+          }
+          inner.push(
+            check && !p && needs(i) ? (
+              <ruby key={`r${i}`}>
+                {wordEl(i)}
+                <rt data-testid="meaning">{sentence.words[i].meaning}</rt>
+              </ruby>
+            ) : (
+              wordEl(i)
+            ),
           );
-        return span;
+          if (i < c.b) inner.push(tail[i]);
+          i++;
+        }
+        return [
+          <span key={`c${c.a}`} className="ch" data-testid="grouping">
+            {inner}
+          </span>,
+          tail[c.b],
+        ];
       })}
     </>
   );

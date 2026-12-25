@@ -16,7 +16,10 @@ Usage:
 
 A set file looks like:
   {"id": "...", "language": "es", "title": "...", "description": "...",
-   "sentences": [{"text": "...", "words": [{"word": "...", "lemma": "...", "meaning": "..."}]}]}
+   "sentences": [{"text": "...", "words": [{"word": "...", "lemma": "...", "meaning": "..."}],
+                  "phrases": [{"start": 0, "end": 1, "text": "...", "meaning": "..."}]}]}
+  "phrases" is optional: groups of words with one meaning, like "a lo mejor" = "maybe" (as in Flow 2.2),
+  words start to end counted from 0.
 """
 from __future__ import annotations
 
@@ -30,6 +33,13 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 LIBRARY = ROOT / "content" / "sets"
 DICTIONARY = ROOT / "node_modules" / "dictionary-es" / "index"
 COMMON = ROOT / "pipeline" / "data" / "common-lemmas-es.txt"
+KNOWN_GROUPS = ROOT / "pipeline" / "data" / "known-groups-es.txt"
+
+# The two meaning styles a set may use (Robert, Dec 24, 2026).
+# "in-sentence": each word's meaning fits how it is used in that sentence; groups are optional.
+# "word-by-word": each word gets its plain meaning, and groups carry the real sense (as in Flow 2.2's short stories).
+MEANING_STYLES = {"in-sentence", "word-by-word"}
+MAX_MEANING_WORDS = 4
 
 # House rules.
 MIN_SENTENCES, MAX_SENTENCES = 6, 8
@@ -200,8 +210,26 @@ def _could_be_finite_form(word: str, lemma: str) -> bool:
     return False
 
 
+def read_sentence(text: str):
+    """Reads a sentence with the grammar analyzer. Returns its reading and any doubt for the reviewer.
+
+    A first word always has a capital letter, so the analyzer sometimes takes a verb for a name ("Cierro la puerta")
+    and splits the sentence after it. When it splits, the sentence is read again with a small first letter. If it
+    still looks split, that is a guess, not a rule: the reviewer decides (Robert, Dec 24, 2026). Two end marks or a
+    missing capital are still plain failures (see SENTENCE_SHAPE)."""
+    doc = nlp()(text)
+    first = WORD_RE.search(text)
+    if len(list(doc.sents)) == 1 or not first:
+        return doc, []
+    at = first.start()
+    again = nlp()(text[:at] + text[at].lower() + text[at + 1 :])
+    if len(list(again.sents)) == 1:
+        return again, []
+    return doc, ["may be more than one sentence (the grammar analyzer splits it); the reviewer decides"]
+
+
 def check_one_sentence(text: str, doc, words: list[dict] | None) -> list[str]:
-    """Every sentence has a conjugated verb and reads as one sentence."""
+    """Every sentence has a conjugated verb and has one sentence's capital and end mark."""
     problems = []
     if not SENTENCE_SHAPE.match(text):
         problems.append("does not read as one sentence (capital at the start, one end mark at the end)")
@@ -209,8 +237,6 @@ def check_one_sentence(text: str, doc, words: list[dict] | None) -> list[str]:
         problems.append("question has no opening ¿")
     elif text.endswith("!") and "¡" not in text:
         problems.append("exclamation has no opening ¡")
-    if len(list(doc.sents)) != 1:
-        problems.append("the grammar analyzer reads more than one sentence")
     has_verb = any("Fin" in t.morph.get("VerbForm") for t in doc)
     if not has_verb and words:
         # The analyzer sometimes reads a verb as a noun ("Mi abuela cocina mejor que nadie").
@@ -239,13 +265,78 @@ def check_length(text: str) -> list[str]:
 
 
 def check_sentence(text: str, words: list[dict] | None = None) -> dict[str, list[str]]:
-    doc = nlp()(text)
+    doc, doubts = read_sentence(text)
     return {
         "spelling": check_spelling(text),
         "agreement": check_agreement(doc),
         "verb": check_one_sentence(text, doc, words),
         "shape": check_length(text),
+        "doubts": doubts,
     }
+
+
+# ---------------------------------------------------------------- meaning style
+
+_known_groups = None
+
+
+def known_groups() -> dict[str, str]:
+    global _known_groups
+    if _known_groups is None:
+        _known_groups = {}
+        for line in KNOWN_GROUPS.read_text(encoding="utf-8").splitlines():
+            if line.strip() and not line.startswith("#"):
+                group, meaning = line.split(" = ", 1)
+                _known_groups[group.strip().lower()] = meaning.strip()
+    return _known_groups
+
+
+def starts_clause(text: str, listed: list, k: int) -> bool:
+    """True when word k comes right after . ! ? ¡ ¿ … (so its capital letter starts a new clause, not a name)."""
+    pos = 0
+    for j, w in enumerate(listed):
+        at = text.find(str(w.get("word", "")), pos)
+        if at < 0:
+            return False
+        if j == k:
+            before = text[:at].rstrip()
+            return before == "" or before[-1] in ".!?¡¿…:"
+        pos = at + len(str(w.get("word", "")))
+    return False
+
+
+def check_meanings(data: dict) -> list[str]:
+    """The set names its meaning style, and its meanings follow that style's concrete rules."""
+    style = data.get("meaning_style")
+    if style not in MEANING_STYLES:
+        return [f'meaning_style is {style!r}; it must be one of: {", ".join(sorted(MEANING_STYLES))}']
+    problems = []
+    for i, s in enumerate(data.get("sentences", []), 1):
+        listed = s.get("words") or []
+        for k, w in enumerate(listed):
+            word = str(w.get("word", ""))
+            meaning = str(w.get("meaning", ""))
+            outside = re.sub(r"\([^)]*\)", " ", meaning)
+            n = max((len(re.findall(r"[A-Za-z']+", alt)) for alt in outside.split("/")), default=0)
+            if n > MAX_MEANING_WORDS:
+                problems.append(f'sentence {i}: "{word}" = "{meaning}" is longer than {MAX_MEANING_WORDS} words (each alternative)')
+            # A name inside a sentence (capital letter, not first) says it is a name.
+            if k > 0 and word[:1].isupper() and not starts_clause(s.get("text", ""), listed, k) and "name" not in meaning.lower():
+                problems.append(f'sentence {i}: "{word}" looks like a name, but its meaning doesn\'t say "(name)"')
+            # Word by word: every word gets a plain meaning, not only a hint in brackets.
+            if style == "word-by-word" and meaning.strip() and n == 0 and "name" not in meaning.lower():
+                problems.append(f'sentence {i}: "{word}" = "{meaning}" is only a hint in brackets; word by word needs its plain meaning')
+        if style == "word-by-word":
+            low = [str(w.get("word", "")).lower() for w in listed]
+            spans = [(p.get("start"), p.get("end")) for p in s.get("phrases") or []]
+            for group, meaning in known_groups().items():
+                gw = group.split()
+                for a in range(len(low) - len(gw) + 1):
+                    if low[a : a + len(gw)] == gw and not any(
+                        isinstance(x, int) and isinstance(y, int) and x <= a and a + len(gw) - 1 <= y for x, y in spans
+                    ):
+                        problems.append(f'sentence {i}: contains the known group "{group}" ({meaning}) but gives it no group meaning')
+    return problems
 
 
 # ---------------------------------------------------------------- set checks
@@ -265,10 +356,13 @@ def library_sentences(exclude: pathlib.Path | None) -> dict[str, str]:
     return found
 
 
-def check_set(data: dict, path: pathlib.Path | None = None) -> dict[str, list[str]]:
+def check_set(data: dict, path: pathlib.Path | None = None, exclude: pathlib.Path | None = None) -> dict[str, list[str]]:
+    """`path`: the set's own file. `exclude`: a library copy of the set, so it doesn't count as repeating itself."""
     results: dict[str, list[str]] = {
         "spelling": [], "agreement": [], "verb": [], "shape": [],
-        "common": [], "repeats": [], "title": [], "lemmas": [],
+        "common": [], "repeats": [], "title": [], "lemmas": [], "phrases": [], "meanings": [],
+        # Not failures: sentences the analyzer is unsure about, for the fresh-eyes review to settle.
+        "doubts": [],
     }
     sentences = data.get("sentences", [])
     n = len(sentences)
@@ -305,6 +399,27 @@ def check_set(data: dict, path: pathlib.Path | None = None) -> dict[str, list[st
             if not str(w.get("meaning", "")).strip():
                 results["lemmas"].append(f'sentence {i}: "{w.get("word")}" has no English meaning')
 
+    # Every phrase meaning names two or more words that sit together in its sentence, with no overlaps.
+    for i, s in enumerate(sentences, 1):
+        listed = s.get("words") or []
+        taken = set()
+        for p in s.get("phrases") or []:
+            a, b = p.get("start"), p.get("end")
+            where = f'sentence {i}: phrase "{p.get("text")}"'
+            if not isinstance(a, int) or not isinstance(b, int) or a < 0 or b >= len(listed) or b - a < 1:
+                results["phrases"].append(f"{where} does not point at two or more of the sentence's words")
+                continue
+            words = " ".join(str(w.get("word", "")) for w in listed[a : b + 1])
+            if words.lower() != str(p.get("text", "")).lower():
+                results["phrases"].append(f'{where} does not match the words it points at ("{words}")')
+            if not str(p.get("meaning", "")).strip():
+                results["phrases"].append(f"{where} has no English meaning")
+            if taken & set(range(a, b + 1)):
+                results["phrases"].append(f"{where} overlaps another phrase")
+            taken |= set(range(a, b + 1))
+
+    results["meanings"] += check_meanings(data)
+
     # At least 90% of the set's distinct words are common.
     common = common_lemmas()
     distinct: dict[str, bool] = {}
@@ -328,7 +443,7 @@ def check_set(data: dict, path: pathlib.Path | None = None) -> dict[str, list[st
             )
 
     # No sentence repeats one already in the library (or in this set).
-    others = library_sentences(path)
+    others = library_sentences(exclude or path)
     seen = set()
     for i, s in enumerate(sentences, 1):
         key = normalize(s.get("text", ""))
@@ -365,8 +480,11 @@ def main(argv: list[str]) -> int:
         job = json.loads(pathlib.Path(argv[1]).read_text(encoding="utf-8"))
         out = {"sets": {}, "sentences": []}
         for item in job.get("sets", []):
+            # in_library: the set is the library's own copy (it may name that copy's id), so it isn't a repeat of itself.
             path = (LIBRARY / f"{item['data']['id']}.json") if item.get("in_library") else None
-            out["sets"][item["name"]] = check_set(item["data"], path)
+            exclude = (LIBRARY / f"{item['library_id']}.json") if item.get("library_id") else None
+            out["sets"][item["name"]] = check_set(item["data"], path, exclude)
+        out["meanings"] = {st["title"]: check_meanings(st) for st in job.get("meaning_examples", [])}
         for it in job.get("sentences", []):
             out["sentences"].append(check_sentence(it["text"], it.get("words")))
         print(json.dumps(out, ensure_ascii=False))
@@ -386,16 +504,18 @@ def main(argv: list[str]) -> int:
             key = name if len(sets) == 1 else f"{name}#{k + 1}"
             results = check_set(one, path if len(sets) == 1 else None)
             report[key] = results
-            failed = failed or any(results.values())
+            failed = failed or any(v for k, v in results.items() if k != "doubts")
     if as_json:
         print(json.dumps(report, ensure_ascii=False, indent=1))
     else:
         for key, results in report.items():
-            bad = {k: v for k, v in results.items() if v}
+            bad = {k: v for k, v in results.items() if v and k != "doubts"}
             print(f"{'FAIL' if bad else 'PASS'}: {key}")
             for check, problems in bad.items():
                 for p in problems:
                     print(f"  [{check}] {p}")
+            for p in results["doubts"]:
+                print(f"  DOUBT for the reviewer: {p}")
     return 1 if failed else 0
 
 

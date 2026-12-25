@@ -19,7 +19,7 @@ async function openStats(page: Page) {
 }
 
 test.describe('Settings and stats', () => {
-  test('When you open settings, then it has two tabs, Settings and Stats; Settings shows: Sound (on or off, switched on the card), How sets are picked (Nearby or Random), Known words (count, Add common words, Clear all), Reading (language, voice, pace), Reading aloud (offer at a percent known, In order, Head start), and How it works (as in Flow 2.2)', async ({ page }) => {
+  test('When you open settings, then it has two tabs, Settings and Stats; Settings shows: Sound (on or off, switched on the card), How sets are picked (Nearby or Random), Sentences in order, Known words (count, Add common words, Clear all), Reading (language, voice, pace), Reading aloud (offer at a percent known, Head start), and How it works (as in Flow 2.2)', async ({ page }) => {
     await openApp(page);
     await openSettings(page);
     await expect(page.getByRole('tab')).toHaveText(['Settings', 'Stats']);
@@ -41,7 +41,8 @@ test.describe('Settings and stats', () => {
     await expect(page.getByLabel('Offer it once')).toHaveAttribute('min', '60');
     await expect(page.getByLabel('Offer it once')).toHaveAttribute('max', '100');
     await expect(page.getByLabel('Offer it once')).toHaveAttribute('step', '5');
-    await expect(page.getByLabel('Read aloud in order')).not.toBeChecked();
+    await expect(page.getByLabel('Sentences in order')).not.toBeChecked();
+    await expect(dlg.locator('.grp').filter({ has: page.locator('h3', { hasText: 'Sets' }) }).getByLabel('Sentences in order')).toBeVisible();
     await expect(page.getByLabel('Head start')).not.toBeChecked();
     await expect(page.getByTestId('how-it-works')).toContainText('The speaker on the card turns sound on');
     // With sound on (switched on the card), the line says so.
@@ -50,7 +51,7 @@ test.describe('Settings and stats', () => {
     await page.getByRole('button', { name: 'Turn sound on' }).click();
     await page.waitForTimeout(1500);
     await page.getByRole('button', { name: 'Back to the start screen' }).click();
-    await page.getByRole('button', { name: 'Go' }).click();
+    await page.getByRole('button', { name: 'Go', exact: true }).click();
     await openSettings(page);
     await expect(page.getByTestId('sound-line')).toHaveText('On · switch it on the card');
   });
@@ -132,7 +133,7 @@ test.describe('Settings and stats', () => {
     await page.getByRole('button', { name: 'Start' }).click();
     for (let k = 0; k < 4; k++) await page.clock.fastForward(1000);
     await page.getByRole('button', { name: 'Back to the start screen' }).click();
-    await page.getByRole('button', { name: 'Go' }).click();
+    await page.getByRole('button', { name: 'Go', exact: true }).click();
     await openStats(page);
     await page.getByTestId('pct').first().click();
     await page.getByRole('button', { name: 'I understand' }).click();
@@ -188,7 +189,7 @@ test.describe('Offline', () => {
     const set = (await view.getAttribute('data-set'))!;
     await page.waitForTimeout(3300);
     await page.getByRole('button', { name: 'Back to the start screen' }).click();
-    await page.getByRole('button', { name: 'Go' }).click();
+    await page.getByRole('button', { name: 'Go', exact: true }).click();
     // Now offline, and the app is closed and reopened.
     await context.setOffline(true);
     await page.reload();

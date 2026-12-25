@@ -9,9 +9,10 @@ import { join } from 'node:path';
 // Every check is tested both ways: the library's sets pass it, and a bad example fails it.
 
 type Word = { word: string; lemma: string; meaning: string };
-type Sentence = { text: string; words?: Word[] };
-type SetData = { id: string; language: string; title: string; description?: string; sentences: Sentence[] };
-type CheckName = 'spelling' | 'agreement' | 'verb' | 'shape' | 'common' | 'repeats' | 'title' | 'lemmas';
+type Phrase = { start: number; end: number; text: string; meaning: string };
+type Sentence = { text: string; words?: Word[]; phrases?: Phrase[] };
+type SetData = { id: string; language: string; title: string; description?: string; meaning_style?: string; sentences: Sentence[] };
+type CheckName = 'spelling' | 'agreement' | 'verb' | 'shape' | 'common' | 'repeats' | 'title' | 'lemmas' | 'phrases' | 'meanings' | 'doubts';
 type Results = Record<CheckName, string[]>;
 
 const python = process.env.FLOW_PYTHON ?? (existsSync('.venv/bin/python') ? '.venv/bin/python' : 'python3');
@@ -20,9 +21,19 @@ const library: SetData[] = readdirSync('content/sets')
   .sort()
   .map((f) => JSON.parse(readFileSync(join('content/sets', f), 'utf8')));
 const prototype: SetData[] = JSON.parse(readFileSync('pipeline/fixtures/prototype-sets.json', 'utf8')).sets;
+// Flow 2.2's short stories with their meanings exactly as Robert likes them: the word-by-word example (docs/reference/short-stories.md).
+const shortStories: { title: string; meaning_style: string; sentences: Sentence[] }[] = JSON.parse(
+  readFileSync('pipeline/fixtures/short-stories-meanings.json', 'utf8'),
+).stories;
 const planted: (Sentence & { kind: string; catch: CheckName })[] = JSON.parse(
   readFileSync('pipeline/fixtures/planted-bad-sentences.json', 'utf8'),
 );
+
+// Correct sentences whose first word the grammar analyzer takes for a name, one it still splits on a second reading,
+// and real double sentences starting with the same words.
+const misread = ['Cierro los ojos porque tengo un poco de miedo.', 'Cierro la puerta cuando llego a casa.', 'Muevo los platos porque hace mucho calor.'];
+const doubtful = 'Limpio los platos cuando llego a casa.';
+const reallyTwo = ['Cierro la puerta. Mi hermano duerme.', 'Limpio los platos. Mi padre lee el periódico.', '¡Cierro la puerta! Hace mucho frío.'];
 
 const words = (text: string, lemmas: Record<string, string> = {}): Word[] =>
   (text.match(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/g) ?? []).map((w) => ({
@@ -88,20 +99,82 @@ const bad: Record<string, SetData> = {
   wordListMismatch: variant('bad-word-list', {
     sentences: base.sentences.map((s, i) => (i === 0 ? { ...s, words: s.words!.slice(1) } : s)),
   }),
+  phrasePastTheEnd: variant('bad-phrase-end', {
+    sentences: base.sentences.map((s, i) => (i === 0 ? { ...s, phrases: [{ start: s.words!.length - 1, end: s.words!.length, text: 'casa x', meaning: 'x' }] } : s)),
+  }),
+  phraseOneWord: variant('bad-phrase-one', {
+    sentences: base.sentences.map((s, i) => (i === 0 ? { ...s, phrases: [{ start: 0, end: 0, text: s.words![0].word, meaning: 'x' }] } : s)),
+  }),
+  phraseWrongWords: variant('bad-phrase-words', {
+    sentences: base.sentences.map((s, i) => (i === 0 ? { ...s, phrases: [{ start: 0, end: 1, text: 'sin parar', meaning: 'nonstop' }] } : s)),
+  }),
+  phraseNoMeaning: variant('bad-phrase-meaning', {
+    sentences: base.sentences.map((s, i) => (i === 0 ? { ...s, phrases: [{ start: 0, end: 1, text: `${s.words![0].word} ${s.words![1].word}`, meaning: ' ' }] } : s)),
+  }),
+  phraseOverlap: variant('bad-phrase-overlap', {
+    sentences: base.sentences.map((s, i) =>
+      i === 0
+        ? {
+            ...s,
+            phrases: [
+              { start: 0, end: 1, text: `${s.words![0].word} ${s.words![1].word}`, meaning: 'x' },
+              { start: 1, end: 2, text: `${s.words![1].word} ${s.words![2].word}`, meaning: 'y' },
+            ],
+          }
+        : s,
+    ),
+  }),
 };
+
+// Not a bad example: a library set with one doubtful sentence swapped in, checked as a copy of that set.
+const oneDoubt = variant('one-doubt', {
+  sentences: [
+    ...base.sentences.slice(1),
+    { text: doubtful, words: words(doubtful, { limpio: 'limpiar', llego: 'llegar', los: 'el', platos: 'plato' }) },
+  ],
+});
+
+// Meaning style: one bad example per rule, on an in-sentence set (base) and on a word-by-word one.
+const wordByWord = library.find((l) => l.meaning_style === 'word-by-word')!;
+const withWord = (set: SetData, id: string, k: number, change: Partial<Word>): SetData => {
+  const copy = { ...structuredClone(set), id };
+  copy.sentences[0].words![k] = { ...copy.sentences[0].words![k], ...change };
+  return copy;
+};
+Object.assign(bad, {
+  noStyle: variant('bad-no-style', { meaning_style: undefined }),
+  otherStyle: variant('bad-other-style', { meaning_style: 'loose' }),
+  longMeaning: withWord(base, 'bad-long-meaning', 1, { meaning: 'the thing that you sit on at dinner' }),
+  unmarkedName: withWord(base, 'bad-unmarked-name', 1, { word: 'Marta', meaning: 'Marta' }),
+  hintOnlyWordByWord: withWord(wordByWord, 'bad-hint-only', 0, { meaning: '(marks people)' }),
+  missedGroup: { ...structuredClone(wordByWord), id: 'bad-missed-group', sentences: [
+    ...wordByWord.sentences.slice(1),
+    { text: 'Otra vez llueve en la ciudad.', words: words('Otra vez llueve en la ciudad.', { llueve: 'llover' }) },
+  ] },
+});
+
+// The Flow 2.2 sample sets are also in the library (imported Dec 24, 2026): each is checked as that library copy.
+const libraryCopy = (p: SetData) => library.find((l) => l.sentences[0].text === p.sentences[0].text)?.id;
 
 let sets: Record<string, Results> = {};
 let sentences: Results[] = [];
+let openings: Results[] = [];
+let meaningExamples: Record<string, string[]> = {};
 
 beforeAll(() => {
   const dir = mkdtempSync(join(tmpdir(), 'flow-checks-'));
   const job = {
     sets: [
       ...library.map((data) => ({ name: `library:${data.id}`, data, in_library: true })),
-      ...prototype.map((data) => ({ name: `prototype:${data.id}`, data })),
+      ...prototype.map((data) => ({ name: `prototype:${data.id}`, data, library_id: libraryCopy(data) })),
+      { name: 'oneDoubt', data: oneDoubt, library_id: base.id },
       ...Object.entries(bad).map(([name, data]) => ({ name: `bad:${name}`, data })),
     ],
-    sentences: planted.map(({ text, words }) => ({ text, words })),
+    sentences: [
+      ...planted.map(({ text, words }) => ({ text, words })),
+      ...[...misread, doubtful, ...reallyTwo].map((text) => ({ text, words: words(text, { cierro: 'cerrar', muevo: 'mover', limpio: 'limpiar' }) })),
+    ],
+    meaning_examples: shortStories,
   };
   writeFileSync(join(dir, 'job.json'), JSON.stringify(job));
   const run = spawnSync(python, ['pipeline/check.py', '--batch', join(dir, 'job.json')], {
@@ -111,7 +184,9 @@ beforeAll(() => {
   if (run.status !== 0) throw new Error(`content checks did not run:\n${run.stderr}`);
   const out = JSON.parse(run.stdout);
   sets = out.sets;
-  sentences = out.sentences;
+  sentences = out.sentences.slice(0, planted.length);
+  openings = out.sentences.slice(planted.length);
+  meaningExamples = out.meanings;
 }, 180_000);
 
 const libraryPasses = (check: CheckName) => {
@@ -136,6 +211,26 @@ describe('Content pipeline', () => {
     libraryPasses('verb');
     caught('noVerb', 'verb');
     caught('twoSentences', 'verb');
+  });
+
+  test('When the grammar analyzer splits a correct sentence because it takes the first word for a name (like “Cierro la puerta”), then it reads the sentence again with a small first letter, and the sentence passes', () => {
+    misread.forEach((text, i) => {
+      for (const [check, problems] of Object.entries(openings[i])) expect(problems, `${text} ${check}`).toEqual([]);
+    });
+  });
+
+  test('When a sentence still looks split after the second reading, then it is marked doubtful for the reviewer and doesn’t fail the set, while two sentences with their own end marks still fail', () => {
+    const r = openings[misread.length];
+    expect(r.doubts.length).toBe(1);
+    expect(r.verb).toEqual([]);
+    // In a whole set: one doubt, nothing failed.
+    const { doubts, ...failures } = sets.oneDoubt;
+    expect(doubts.length).toBe(1);
+    expect(doubts[0]).toContain(doubtful);
+    for (const [check, problems] of Object.entries(failures)) expect(problems, check).toEqual([]);
+    reallyTwo.forEach((text, i) => expect(openings[misread.length + 1 + i].verb.length, text).toBeGreaterThan(0));
+    // The library has no sentence still in doubt.
+    libraryPasses('doubts');
   });
 
   test('When a set is checked, then sentence count and lengths are within the house rules', () => {
@@ -183,6 +278,50 @@ describe('Content pipeline', () => {
     caught('fakeLemma', 'lemmas');
     caught('reflexiveLemma', 'lemmas');
     caught('wordListMismatch', 'lemmas');
+  });
+
+  test('When a set is checked, then every phrase meaning names two or more words that sit together in its sentence, with no overlaps (as in Flow 2.2)', () => {
+    libraryPasses('phrases');
+    // The library really has phrase meanings, and each one names the words it points at.
+    let n = 0;
+    for (const s of library)
+      for (const sentence of s.sentences)
+        for (const p of sentence.phrases ?? []) {
+          n++;
+          expect(sentence.words!.slice(p.start, p.end + 1).map((w) => w.word).join(' ')).toBe(p.text);
+          expect(p.meaning.trim().length).toBeGreaterThan(0);
+        }
+    expect(n).toBeGreaterThan(20);
+    caught('phrasePastTheEnd', 'phrases');
+    caught('phraseOneWord', 'phrases');
+    caught('phraseWrongWords', 'phrases');
+    caught('phraseNoMeaning', 'phrases');
+    caught('phraseOverlap', 'phrases');
+  });
+
+  test('When a set is checked, then it names one of the two meaning styles (in-sentence or word-by-word) and its meanings follow that style: each meaning four words or fewer, names marked “(name)”, and in a word-by-word set a plain meaning for every word and a group meaning wherever a known group appears', () => {
+    libraryPasses('meanings');
+    // Both styles are in use in the library.
+    expect(new Set(library.map((l) => l.meaning_style))).toEqual(new Set(['in-sentence', 'word-by-word']));
+    caught('noStyle', 'meanings');
+    caught('otherStyle', 'meanings');
+    caught('longMeaning', 'meanings');
+    caught('unmarkedName', 'meanings');
+    caught('hintOnlyWordByWord', 'meanings');
+    caught('missedGroup', 'meanings');
+    expect(sets['bad:missedGroup'].meanings.join(' ')).toContain('otra vez');
+    // A bracket hint alone is fine in an in-sentence set ("a" = "(marks people)").
+    expect(library.find((l) => l.id === 'es-0001')!.sentences.some((s) => s.words!.some((w) => w.meaning === '(marks people)'))).toBe(true);
+  });
+
+  test('When the meaning checks run on the short stories Robert picked as the word-by-word example, then their meanings all pass', () => {
+    expect(shortStories.length).toBe(5);
+    expect(Object.keys(meaningExamples).sort()).toEqual(shortStories.map((s) => s.title).sort());
+    for (const s of shortStories) expect(meaningExamples[s.title], s.title).toEqual([]);
+    // The example really is word by word: plain word meanings, with groups carrying the sense.
+    const otraVez = shortStories[0].sentences[0];
+    expect(otraVez.words!.map((w) => w.meaning)).toEqual(['another', 'time', 'you']);
+    expect(otraVez.phrases).toEqual([{ start: 0, end: 1, text: 'Otra vez', meaning: 'again' }]);
   });
 
   test('When the checks run on planted bad sentences (misspellings, wrong gender, English words, no verb, too long), then every one is caught', () => {

@@ -111,7 +111,7 @@ test.describe('Start screen and feed', () => {
     await page.getByRole('button', { name: 'Start' }).click();
     await page.waitForTimeout(3300);
     await page.getByRole('button', { name: 'Back to the start screen' }).click();
-    await page.getByRole('button', { name: 'Go' }).click();
+    await page.getByRole('button', { name: 'Go', exact: true }).click();
     await page.getByRole('button', { name: 'Find by what you remember' }).click();
     await page.waitForTimeout(600);
     await page.screenshot({ path: 'proofs/search-recent.png' });
@@ -121,7 +121,7 @@ test.describe('Start screen and feed', () => {
     await save(page, 'search');
   });
 
-  test('When you open settings, then it has two tabs, Settings and Stats; Settings shows: Sound (on or off, switched on the card), How sets are picked (Nearby or Random), Known words (count, Add common words, Clear all), Reading (language, voice, pace), Reading aloud (offer at a percent known, In order, Head start), and How it works (as in Flow 2.2)', async ({ page }) => {
+  test('When you open settings, then it has two tabs, Settings and Stats; Settings shows: Sound (on or off, switched on the card), How sets are picked (Nearby or Random), Sentences in order, Known words (count, Add common words, Clear all), Reading (language, voice, pace), Reading aloud (offer at a percent known, Head start), and How it works (as in Flow 2.2)', async ({ page }) => {
     await open(page);
     await page.getByRole('button', { name: 'Settings and stats' }).click();
     await page.waitForTimeout(500);

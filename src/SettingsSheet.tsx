@@ -84,6 +84,19 @@ export function SettingsSheet(props: Props) {
                 Nearby favors sets that share words with the last one and sets you mostly know. Random gives every
                 set the same chance.
               </p>
+              <label className="line">
+                <span>Sentences in order</span>
+                <input
+                  type="checkbox"
+                  className="cbx"
+                  checked={settings.inOrder}
+                  onChange={(e) => onChange('inOrder', e.target.checked)}
+                />
+              </label>
+              <p className="note">
+                Plays each set in its written order and loops, whether you are reading, listening or reading aloud. Off,
+                sentences come in random order.
+              </p>
             </section>
 
             <section className="grp">
@@ -141,16 +154,6 @@ export function SettingsSheet(props: Props) {
                 </span>
               </div>
               <p className="note">Higher pace means sentences stay a little less long, everywhere.</p>
-              <label className="line">
-                <span>In order</span>
-                <input
-                  type="checkbox"
-                  className="cbx"
-                  checked={settings.inOrder}
-                  onChange={(e) => onChange('inOrder', e.target.checked)}
-                />
-              </label>
-              <p className="note">Plays a set's sentences in their written order, then loops.</p>
             </section>
 
             {!computer && (
@@ -201,15 +204,6 @@ export function SettingsSheet(props: Props) {
                 …of a set's words are marked known. Then a small say mark appears inside the card's depth label.
               </p>
               <label className="line">
-                <span>Read aloud in order</span>
-                <input
-                  type="checkbox"
-                  className="cbx"
-                  checked={settings.aloudInOrder}
-                  onChange={(e) => onChange('aloudInOrder', e.target.checked)}
-                />
-              </label>
-              <label className="line">
                 <span>Head start</span>
                 <input
                   type="checkbox"
@@ -219,8 +213,7 @@ export function SettingsSheet(props: Props) {
                 />
               </label>
               <p className="note">
-                In order plays a set's sentences in their written order and loops. Head start moves the echo of what
-                you just said up, and the next sentence starts right below it.
+                Head start moves the echo of what you just said up, and the next sentence starts right below it.
               </p>
             </section>
 

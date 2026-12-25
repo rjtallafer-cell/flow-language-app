@@ -109,7 +109,7 @@ export function CardView(props: Props) {
   const [rise, setRise] = useState(true);
   const [fade, setFade] = useState<'out' | 'in' | null>(null);
   const [lit, setLit] = useState(-1);
-  const [tip, setTip] = useState<{ text: string; x: number; y: number } | null>(null);
+  const [tip, setTip] = useState<{ text: string; note: string; x: number; y: number } | null>(null);
   const holdsRef = useRef({ panel: false, confirm: false, sink: false, fade: false });
   holdsRef.current = { panel, confirm, sink, fade: fade === 'out' };
   const busy = useRef(false);
@@ -125,7 +125,7 @@ export function CardView(props: Props) {
 
   useEffect(() => player.updateSettings(settings), [player, settings]);
   useEffect(
-    () => aloudRef.current?.setOptions({ inOrder: settings.aloudInOrder, headStart: settings.aloudHeadStart }),
+    () => aloudRef.current?.setOptions({ inOrder: settings.inOrder, headStart: settings.aloudHeadStart }),
     [settings],
   );
   useEffect(() => {
@@ -294,6 +294,7 @@ export function CardView(props: Props) {
       player.openCheck(sound ? SOUND_CHECK_MS : CHECK_MS);
     }
     setTip(null);
+    document.querySelectorAll('.ch.lp').forEach((x) => x.classList.remove('lp'));
     sync();
   };
 
@@ -346,7 +347,7 @@ export function CardView(props: Props) {
     const start = Math.max(0, player.sentence);
     aloudRef.current = new AloudRun(
       st.sentences.length,
-      { inOrder: s.aloudInOrder, headStart: s.aloudHeadStart },
+      { inOrder: s.inOrder, headStart: s.aloudHeadStart },
       start,
       (i) => {
         const ph = phrases(st.sentences[i], cb.current.settings.pace);
@@ -426,9 +427,31 @@ export function CardView(props: Props) {
     if (!w) return;
     const st = stageRef.current.getBoundingClientRect();
     const r = el.getBoundingClientRect();
-    setTip({ text: `${w.word} — ${w.meaning}`, x: r.left - st.left + r.width / 2, y: r.top - st.top - 6 });
+    // As in Flow 2.2: the word and its meaning, then its likely grouping (with the phrase's meaning) or its phrase.
+    const p = el.dataset.p;
+    const chunk = el.closest<HTMLElement>('.ch');
+    const inChunk = chunk ? [...chunk.querySelectorAll<HTMLElement>('.w')] : [];
+    const multi = inChunk.length > 1;
+    const note = multi
+      ? `likely grouping: ${inChunk.map((x) => x.textContent).join(' ')}${p ? ` = ${p}` : ''}`
+      : p
+        ? `in this phrase: ${p}`
+        : '';
+    const clearLine = () => document.querySelectorAll('.ch.lp').forEach((x) => x.classList.remove('lp'));
+    clearLine();
+    if (multi) chunk!.classList.add('lp');
+    const half = Math.min(130, st.width * 0.4);
+    setTip({
+      text: `${w.word.toLocaleLowerCase('es')} — ${w.meaning.trim() || 'no meaning saved'}`,
+      note,
+      x: Math.max(half, Math.min(st.width - half, r.left - st.left + r.width / 2)),
+      y: r.top - st.top - 6,
+    });
     clearTimeout(tipTimer.current);
-    tipTimer.current = setTimeout(() => setTip(null), TIP_MS);
+    tipTimer.current = setTimeout(() => {
+      setTip(null);
+      clearLine();
+    }, TIP_MS);
     if (aloudRef.current) aloudRef.current.extendCheck();
     else player.extendCheck(TIP_MS, 5000);
   };
@@ -591,6 +614,7 @@ export function CardView(props: Props) {
       data-testid="card-view"
       data-phase={snap.phase}
       data-engaged={snap.engaged}
+      data-paused={!playing}
       data-set={set.id}
       data-sentence={shownSentence}
       data-checking={checking}
@@ -806,6 +830,7 @@ export function CardView(props: Props) {
         {tip && (
           <div className="tip" role="status" style={{ left: tip.x, top: tip.y }} data-testid="tip">
             {tip.text}
+            {tip.note && <small data-testid="tip-note">{tip.note}</small>}
           </div>
         )}
       </div>

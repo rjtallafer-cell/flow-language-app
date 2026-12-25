@@ -4,6 +4,7 @@
  "topic": "Watching a football match with friends",
  "title": "Fútbol en casa",
  "description": "Unos amigos se reúnen en casa para ver un partido de fútbol.",
+ "meaning_style": "in-sentence",
  "sentences": [
   {
    "text": "Los domingos mis amigos vienen a casa a ver el fútbol.",
@@ -63,6 +64,20 @@
      "lemma": "fútbol",
      "meaning": "football, soccer"
     }
+   ],
+   "phrases": [
+    {
+     "start": 0,
+     "end": 1,
+     "text": "Los domingos",
+     "meaning": "on Sundays"
+    },
+    {
+     "start": 4,
+     "end": 6,
+     "text": "vienen a casa",
+     "meaning": "come over"
+    }
    ]
   },
   {
@@ -117,6 +132,14 @@
      "word": "cocina",
      "lemma": "cocina",
      "meaning": "kitchen"
+    }
+   ],
+   "phrases": [
+    {
+     "start": 4,
+     "end": 6,
+     "text": "algo de comer",
+     "meaning": "something to eat"
     }
    ]
   },
@@ -173,6 +196,20 @@
      "lemma": "nada",
      "meaning": "nothing"
     }
+   ],
+   "phrases": [
+    {
+     "start": 2,
+     "end": 3,
+     "text": "primera parte",
+     "meaning": "first half"
+    },
+    {
+     "start": 6,
+     "end": 9,
+     "text": "casi no pasa nada",
+     "meaning": "almost nothing happens"
+    }
    ]
   },
   {
@@ -227,6 +264,14 @@
      "word": "sofá",
      "lemma": "sofá",
      "meaning": "sofa"
+    }
+   ],
+   "phrases": [
+    {
+     "start": 3,
+     "end": 5,
+     "text": "marca un gol",
+     "meaning": "scores a goal"
     }
    ]
   },
@@ -298,6 +343,20 @@
      "lemma": "habitación",
      "meaning": "room"
     }
+   ],
+   "phrases": [
+    {
+     "start": 3,
+     "end": 5,
+     "text": "tan fuerte que",
+     "meaning": "so loud that"
+    },
+    {
+     "start": 8,
+     "end": 9,
+     "text": "se va",
+     "meaning": "goes off"
+    }
    ]
   },
   {
@@ -348,6 +407,14 @@
      "lemma": "empatar",
      "meaning": "to tie the score"
     }
+   ],
+   "phrases": [
+    {
+     "start": 0,
+     "end": 3,
+     "text": "En el último minuto",
+     "meaning": "in the last minute"
+    }
    ]
   },
   {
@@ -397,6 +464,20 @@
      "word": "bien",
      "lemma": "bien",
      "meaning": "well"
+    }
+   ],
+   "phrases": [
+    {
+     "start": 0,
+     "end": 1,
+     "text": "Al final",
+     "meaning": "in the end"
+    },
+    {
+     "start": 5,
+     "end": 8,
+     "text": "lo pasamos muy bien",
+     "meaning": "we have a great time"
     }
    ]
   }

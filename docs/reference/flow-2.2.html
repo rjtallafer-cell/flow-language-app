@@ -150,7 +150,9 @@ input[type=search]{width:100%;font:16px Inter,sans-serif;min-height:46px;padding
       <section class="grp"><h3>Sets</h3>
         <div class="line"><span>Sound</span><span id="mnow"></span></div>
         <p class="sub">How sets are picked</p>
-        <div><div class="seg" id="segPick"><button data-v="near">Nearby</button><button data-v="rand">Random</button></div></div></section>
+        <div><div class="seg" id="segPick"><button data-v="near">Nearby</button><button data-v="rand">Random</button></div></div>
+        <label class="line"><span>Sentences in order</span><input type="checkbox" class="cbx" id="rdord"></label>
+        <p class="note">Plays each set in its written order and loops, whether you are reading, listening or reading aloud. Off, sentences come in random order.</p></section>
       <section class="grp"><h3>Known words</h3><p class="note" id="kc"></p>
         <div class="btns" id="kbtns"><button id="starter">Add common words</button><button id="reset">Clear all</button></div>
         <div class="confirm" id="kconf" hidden><p id="kq"></p><div class="btns"><button id="kno">Cancel</button><button class="pri" id="kyes"></button></div></div></section>
@@ -162,10 +164,9 @@ input[type=search]{width:100%;font:16px Inter,sans-serif;min-height:46px;padding
       <section class="grp"><h3>Reading aloud</h3>
         <div class="line"><label for="rdth">Offer it once</label><span class="pacev"><input type="range" id="rdth" min="60" max="100" step="5"><b id="rdthv"></b></span></div>
         <p class="note">…of a set's words are marked known. Then a small say mark appears inside the card's depth label.</p>
-        <label class="line"><span>In order</span><input type="checkbox" class="cbx" id="rdord"></label>
         <label class="line"><span>Head start</span><input type="checkbox" class="cbx" id="rdahead"></label>
-        <p class="note">In order plays a set's sentences in their written order and loops. Head start moves the echo of what you just said up, and the next sentence starts right below it.</p></section>
-      <section class="grp"><h3>How it works</h3><p class="note">Six sample sets written for this prototype. Everything is one place. The speaker on the card turns sound on: the words dissolve into their listening shapes, sentences are spoken, and the whole app (card, feed and start screen) turns to listening; turn it off and everything is text again (S on a keyboard). The app opens the way you left it. Known words, pace and stats are shared. On each start screen, scroll a little and the set behind Start comes alive. On the card: tap a word to mark it known, Check shows ready words and meanings (long-press for a word's meaning); in Listen, Check is Sound: the yellow shape is left to your ear, other new words show their meaning and spelling above, the small speaker under a shape plays it, and you can replay the whole sentence or slowly; ← → under the card step between sentences and Pause holds the card on one sentence (P on a keyboard), tap outside the card for more sets. Hover over or tap the top edge to see a set's title. Reading aloud: on a set where enough words are marked known (see Reading aloud above), the depth label at the top of the card gets a small say mark. Tap the label and, after three soft beats, each sentence arrives a phrase at a time at speaking pace for you to read aloud, then leaves only a faint echo. Check shows the whole sentence, with Hear it. Tap the label again, or leave the card, to stop.</p></section>
+        <p class="note">Head start moves the echo of what you just said up, and the next sentence starts right below it.</p></section>
+      <section class="grp"><h3>How it works</h3><p class="note">Eleven sample sets written for this prototype. One, La mesa siete, is set out like a script: a small name shows who is speaking, and the narrator is in italics. Four are made of very short sentences. Everything is one place. The speaker on the card turns sound on: the words dissolve into their listening shapes, sentences are spoken, and the whole app (card, feed and start screen) turns to listening; turn it off and everything is text again (S on a keyboard). The app opens the way you left it. Known words, pace and stats are shared. On each start screen, scroll a little and the set behind Start comes alive. On the card: tap a word to mark it known, Check shows ready words and meanings (long-press for a word's meaning); in Listen, Check is Sound: the yellow shape is left to your ear, other new words show their meaning and spelling above, the small speaker under a shape plays it, and you can replay the whole sentence or slowly; ← → under the card step between sentences and Pause holds the card on one sentence (P on a keyboard), tap outside the card for more sets. Hover over or tap the top edge to see a set's title. Reading aloud: on a set where enough words are marked known (see Reading aloud above), the depth label at the top of the card gets a small say mark. Tap the label and, after three soft beats, each sentence arrives a phrase at a time at speaking pace for you to read aloud, then leaves only a faint echo. Check shows the whole sentence, with Hear it. Tap the label again, or leave the card, to stop.</p></section>
     </div>
     <div id="pstats" hidden></div>
   </div>
@@ -215,7 +216,7 @@ input[type=search]{width:100%;font:16px Inter,sans-serif;min-height:46px;padding
 .sndb button{border-radius:999px;font-size:14px;color:var(--mute);background:none;min-height:40px}
 .ch.lp{border-bottom:2.5px solid var(--gloss)}
 .hint{color:var(--mute);font-size:14px;margin-top:14px;text-align:center;min-height:22px}
-.foot{display:flex;justify-content:center;align-items:center;gap:18px;padding:0 0 18px}
+.foot{position:relative;display:flex;justify-content:center;align-items:center;gap:18px;padding:0 0 18px}
 .chk{border-radius:999px;color:var(--mute);background:none;min-width:120px}
 .cardv.on .chk{border-color:var(--learn);color:var(--ink)}
 .ctl{width:100%;max-width:880px;margin:24px auto 0;display:flex;align-items:center;gap:8px 10px}
@@ -245,6 +246,8 @@ input[type=search]{width:100%;font:16px Inter,sans-serif;min-height:46px;padding
 .chk[aria-pressed=true]{border-color:var(--learn);color:var(--ink)}
 .ahear{border-radius:999px;background:none;color:var(--knownInk);border-color:var(--knownInk);margin-left:8px}
 .cbx{width:22px;height:22px;accent-color:var(--knownInk)}
+.nar{font-style:italic}.who{display:block;flex-basis:100%;text-align:center;font:500 15px/1.3 Inter,sans-serif;color:var(--mute);margin-bottom:6px}.hit .who{text-align:start;font-size:13px;margin:0}
+.cardv.snd{place-items:stretch}
 .tip{position:absolute;z-index:4;transform:translate(-50%,-100%);background:var(--ink);color:var(--bg);font:500 14px/1.35 Inter,sans-serif;padding:8px 12px;border-radius:10px;max-width:min(260px,80%);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
 .tip.show{opacity:1}.tip small{display:block;opacity:.75;font-size:12px;margin-top:2px}
 .feed{position:fixed;inset:0;z-index:1;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;background:var(--bg);transition:background .5s}
@@ -286,10 +289,19 @@ const RAW=[
 ["Los domingos voy al mercado con mi madre.","Ella compra fruta y pan para toda la semana.","Yo prefiero mirar los puestos de flores.","Un señor nos regala dos naranjas.","Mi madre le da las gracias y sigue caminando.","Al final siempre compramos más de lo que necesitamos."],
 ["Esta noche hay un partido importante.","Mis amigos vienen a mi casa para verlo.","Preparamos comida y abrimos unas bebidas.","En el primer tiempo nadie marca un gol.","De repente, nuestro equipo marca y todos gritan.","Los vecinos golpean la pared, pero no nos importa."],
 ["Mi abuela cocina mejor que nadie.","Cada sábado hacemos una sopa juntos.","Ella me dice qué verduras tengo que cortar.","Nunca usa recetas, todo está en su cabeza.","La casa huele a ajo y a cebolla.","Después comemos despacio y hablamos de la familia."],
-["Mañana salgo de viaje en tren.","Tengo que levantarme muy temprano.","Me gusta mirar por la ventana mientras el tren avanza.","Veo campos, pueblos pequeños y montañas.","Una mujer a mi lado lee un libro sobre el mar.","Cuando llegamos, el sol ya está alto."]];
-const TITLES=["La cafetería nueva","Un día de lluvia","El mercado del domingo","Noche de partido","La sopa de la abuela","En el tren"];
+["Mañana salgo de viaje en tren.","Tengo que levantarme muy temprano.","Me gusta mirar por la ventana mientras el tren avanza.","Veo campos, pueblos pequeños y montañas.","Una mujer a mi lado lee un libro sobre el mar.","Cuando llegamos, el sol ya está alto."],
+["¿Otra vez tú?","Necesito la escalera.","Ya tienes mi escalera.","Necesito otra.","¿Para qué?","Hay un gato.","¿Qué gato?","Está en el techo.","Ese gato es mío.","No baja.","Tu gato tiene mi cena.","La escalera también está en el techo."],
+["La llave no entra.","Qué raro.","Hay luz dentro.","Oigo música.","¿Quién está en mi casa?","Alguien viene.","La puerta se abre.","Es una mujer mayor.","¿Buscas a alguien?","Esta es mi casa.","Huele a sopa.","Tu casa está arriba, Diego."],
+["¿Dónde está el pastel?","Era para hoy.","Yo no fui.","Tienes chocolate en la camisa.","No es chocolate.","Es café.","Tú no tomas café.","Está bien, fui yo.","Solo un trozo.","Tenía hambre.","¿Para quién era?","El pastel era para ti, Luis."],
+["Suena el teléfono.","Es un mensaje.","No conozco este número.","Ya estoy aquí.","¿Aquí dónde?","Estoy en la puerta.","No oigo nada.","¿Quién eres?","Soy yo, mamá.","No soy tu mamá.","Perdón, número equivocado.","Llama a tu mamá, es tarde."],
+["Clara espera en la mesa siete.", "Clara mira la puerta y luego el reloj.", "¿Está libre esta silla?", "¡Por fin! ¿Eres Pablo?", "Andrés tarda un poco en contestar.", "Sí, soy Pablo.", "Los dos hablan y ríen durante una hora.", "Un hombre con una flor entra en el restaurante.", "Hola, soy Pablo.", "Clara mira a los dos hombres.", "¿Y tú quién eres?", "Soy Andrés. Solo quería la silla.", "Clara le pide otra silla al camarero."]];
+// who says each line, for sets written like a script; an empty name is the narrator (shown in italics)
+const WHO={10:["", "", "Andrés", "Clara", "", "Andrés", "", "", "Pablo", "", "Clara", "Andrés", ""]};
+const TITLES=["La cafetería nueva","Un día de lluvia","El mercado del domingo","Noche de partido","La sopa de la abuela","En el tren","El vecino y la escalera","La puerta de Diego","El pastel de Ana","Un mensaje a las tres","La mesa siete"];
 const GW={esta:"this",tarde:"afternoon",llueve:"it's raining",y:"and",no:"not",tengo:"I have",ganas:"desire",de:"of",salir:"to go out",mi:"my",amigo:"friend",carlos:"Carlos (name)",me:"me",llama:"calls",por:"by",teléfono:"phone",dice:"says",que:"that",acaba:"finishes",abrir:"to open",una:"a",cafetería:"café",cerca:"near",su:"his / her",casa:"house",quiere:"wants",vaya:"(that) I go",a:"to",probar:"to try",el:"the",café:"coffee",porque:"because",necesita:"needs",saber:"to know",qué:"what",piensa:"thinks",la:"the",gente:"people",le:"(to) him / her",digo:"I say",hoy:"today",puedo:"I can",pero:"but",lo:"the",mejor:"best / better",mañana:"tomorrow",después:"after",colgar:"hanging up",miro:"I look",ventana:"window",otra:"another",vez:"time",repente:"sudden",sale:"comes out",sol:"sun",calle:"street",se:"itself",llena:"fills",luz:"light",eso:"that",pongo:"I put",chaqueta:"jacket",salgo:"I go out / I leave",mucho:"a lot",en:"in",ciudad:"city",camina:"walks",rápido:"fast",yo:"I",espero:"I wait for",autobús:"bus",con:"with",paraguas:"umbrella",un:"a",perro:"dog",mojado:"wet",sienta:"sits",lado:"side",cuando:"when",llega:"arrives",sube:"gets on",también:"too",nadie:"nobody",nada:"nothing",todos:"everyone",sonríen:"smile",los:"the",domingos:"Sundays",voy:"I go",al:"to the",mercado:"market",madre:"mother",ella:"she",compra:"buys",fruta:"fruit",pan:"bread",para:"for",toda:"all",semana:"week",prefiero:"I prefer",mirar:"to look at",puestos:"stalls",flores:"flowers",señor:"man",nos:"us",regala:"gives (as a gift)",dos:"two",naranjas:"oranges",da:"gives",las:"the",gracias:"thanks",sigue:"keeps on",caminando:"walking",final:"end",siempre:"always",compramos:"we buy",más:"more",necesitamos:"we need",noche:"night",hay:"there is",partido:"match",importante:"important",mis:"my",amigos:"friends",vienen:"come",verlo:"to watch it",preparamos:"we prepare",comida:"food",abrimos:"we open",unas:"some",bebidas:"drinks",primer:"first",tiempo:"half / time",marca:"scores",gol:"goal",nuestro:"our",equipo:"team",gritan:"shout",vecinos:"neighbours",golpean:"bang on",pared:"wall",importa:"matters",abuela:"grandmother",cocina:"cooks",cada:"each",sábado:"Saturday",hacemos:"we make",sopa:"soup",juntos:"together",verduras:"vegetables",cortar:"to cut",nunca:"never",usa:"uses",recetas:"recipes",todo:"everything",está:"is",cabeza:"head",huele:"smells",ajo:"garlic",cebolla:"onion",comemos:"we eat",despacio:"slowly",hablamos:"we talk",familia:"family",viaje:"trip",tren:"train",levantarme:"to get up",muy:"very",temprano:"early",gusta:"pleases",mientras:"while",avanza:"moves along",veo:"I see",campos:"fields",pueblos:"towns",pequeños:"small",montañas:"mountains",mujer:"woman",lee:"reads",libro:"book",sobre:"about",mar:"sea",llegamos:"we arrive",ya:"already",alto:"high"};
 const GP={"tengo ganas de":"I feel like","esta tarde":"this afternoon","por teléfono":"on the phone","acaba de":"has just","cerca de":"near","quiere que vaya":"wants me to go","a lo mejor":"maybe","después de":"after","por la ventana":"out the window","otra vez":"again","de repente":"suddenly","se llena de":"fills with","por eso":"that's why","me pongo":"I put on","le digo":"I tell him","a mi lado":"next to me","los domingos":"on Sundays","toda la semana":"all week","nos regala":"gives us","da las gracias":"says thanks","al final":"in the end","más de lo que":"more than","esta noche":"tonight","primer tiempo":"first half","marca un gol":"scores a goal","no nos importa":"we don't care","mejor que nadie":"better than anyone","tengo que":"I have to","huele a":"smells of","de viaje":"on a trip","me gusta":"I like","sobre el mar":"about the sea"};
+Object.assign(GW,{clara:"name",pablo:"name",andrés:"name",mira:"looks at",espera:"waits",mesa:"table",siete:"seven",luego:"then",reloj:"clock",libre:"free",silla:"chair",fin:"end",tarda:"takes time",poco:"little",contestar:"to answer",sí:"yes",hablan:"talk",ríen:"laugh",durante:"for",hora:"hour",hombre:"man",hombres:"men",flor:"flower",restaurante:"restaurant",hola:"hi",quería:"I wanted",pide:"asks for",camarero:"waiter",tú:"you",necesito:"I need",escalera:"ladder",tienes:"you have",gato:"cat",techo:"roof",ese:"that",es:"is",mío:"mine",baja:"comes down",tu:"your",tiene:"has",cena:"dinner",llave:"key",entra:"goes in",raro:"strange",dentro:"inside",oigo:"I hear",música:"music",quién:"who",alguien:"someone",viene:"is coming",puerta:"door",abre:"opens",mayor:"older",buscas:"you're looking for",arriba:"upstairs",diego:"Diego (name)",dónde:"where",pastel:"cake",era:"was",fui:"I was",chocolate:"chocolate",camisa:"shirt",tomas:"you drink",bien:"well",solo:"only",trozo:"piece",tenía:"I had",hambre:"hunger",ti:"you",luis:"Luis (name)",suena:"rings",mensaje:"message",conozco:"I know",este:"this",número:"number",estoy:"I am",aquí:"here",eres:"are you",soy:"I am",mamá:"mom",perdón:"sorry",equivocado:"wrong"});
+Object.assign(GP,{"por fin":"finally","los dos":"the two of them","tarda un poco en":"takes a moment to","para qué":"what for","qué raro":"how strange","se abre":"opens","yo no fui":"it wasn't me","fui yo":"it was me","está bien":"all right","tenía hambre":"I was hungry","soy yo":"it's me","número equivocado":"wrong number","llama a tu mamá":"call your mom","es tarde":"it's late"});
 const GLUE=new Set("el la los las un una unos unas lo al del a de en por para con sin sobre desde hasta entre hacia y o e ni que pero porque si como cuando me te se nos le les mi mis tu tus su sus nuestro no muy más este esta estos estas ese esa otro otra mucho cada todo toda todos dos".split(" "));
 const UNITS=Object.keys(GP).sort((a,b)=>b.split(" ").length-a.split(" ").length).map(p=>({w:p.split(" "),g:GP[p]}));
 const STARTER="de la que el en y a los se del las un por con no una su para es al lo como más pero sus le ya o este sí porque esta entre cuando muy sin sobre también me hasta hay donde quien desde todo nos todos uno les ni otros ese eso ellos esto mí antes unos yo otro otras otra él tanto esa estos mucho nada muchos poco ella estar estas algo nosotros mi mis tú te tu tus ellas son está están era fue ser tiene tener hace hacer hoy día días casa vamos voy va ir quiere querer dice decir sé saber puedo puede bien aquí ahora siempre bueno buena grande año años vez veces tiempo cosa hombre mujer mundo vida mañana noche agua comer comida dos tres primero así solo después entonces mejor gracias hola qué cómo dónde cuándo amigo amiga padre madre hermano hermana familia calle ciudad gente pan sol".split(/\s+/);
@@ -354,6 +366,8 @@ function sndHTML(s){
     return `<span class="pw"><span class="lb">${sp?`<small>${esc(GW[w]||"")}</small>${esc(s.parts[2*k+1])}`:""}</span><span class="w tok${kn?" k":r?" t":""}" data-w="${esc(w)}" data-i="${k}" tabindex="0" role="button" aria-label="Word ${k+1}${sp?": "+esc(s.parts[2*k+1]):""}" style="--n:${Math.min(w.length,10)}">${SHAPES[hash(w)%SHAPES.length]}</span><button class="nt" data-i="${k}" aria-label="Hear word ${k+1}">${NT_ICON}</button></span>`}).join("");
 }
 const body=s=>mode==="audio"?tokHTML(s):html(s);
+const isNar=(k,n)=>!!WHO[k]&&!WHO[k][n],who=(k,n)=>WHO[k]&&WHO[k][n]?`<span class="who">${esc(WHO[k][n])}</span>`:"";
+const voiced=(k,n,h)=>WHO[k]?`<span class="${isNar(k,n)?"nar":""}">${who(k,n)}${h}</span>`:h; // feed, start screen and lists
 const SAY='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 14.5c0-3.2 1.6-5.6 4.4-6.9l.8 1.4C7.6 10 6.9 11.2 6.8 12.6H9v5.4H4z" fill="currentColor"/><path d="M14.3 9.2a5 5 0 0 1 0 5.6M17 7a8.4 8.4 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
 const NT_ICON='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
@@ -373,12 +387,13 @@ let cs=0,bag=[],i=0,hist=[],clock=0,lastAct=0,shist=[],view="card",reveal=0;
 let playing=false,checking=false,elapsed=0,dur=1e9,last=0,checkEnd=0,cur=null,wasPlaying=false;
 let lp=null,lpFired=false,tipT=null,pages=[],ai=-1,ft=0,fdur=1e9;
 const inFlow=()=>!$("flow").hidden;
-function draw(){const n=SETS[cs].s.length;if(!bag.length){bag=[...Array(n).keys()].sort(()=>Math.random()-.5);if(n>1&&bag[0]===i)bag.push(bag.shift())}return bag.shift()}
+function draw(){const n=SETS[cs].s.length;if(rd.order)return (i+1)%n; // "In order": written order, looping
+  if(!bag.length){bag=[...Array(n).keys()].sort(()=>Math.random()-.5);if(n>1&&bag[0]===i)bag.push(bag.shift())}return bag.shift()}
 function paint(){
   if(!checking)$("tip").classList.remove("show");
   const s=analyse(SETS[cs].s[i]||"");
   const snd=checking&&mode==="audio";
-  $("sent").innerHTML=checking?(snd?sndHTML(s):html(s)):body(s);
+  $("sent").innerHTML=who(cs,i)+(checking?(snd?sndHTML(s):html(s)):body(s));$("sent").classList.toggle("nar",isNar(cs,i));
   $("cardv").className="cardv d"+s.lv+(checking?" on":"")+(snd?" snd":"");
   $("sndb").hidden=!snd;$("chk").textContent=mode==="audio"?"Sound":"Check";
   $("hint").textContent=snd?"Catch the yellow word by ear · tap the speaker under any shape to hear that word":(playing?"":"Paused");
@@ -386,7 +401,10 @@ function paint(){
   return s;
 }
 const meet=txt=>{(txt.match(/\p{L}+/gu)||[]).forEach(w=>{w=norm(w);met[w]=(met[w]||0)+1})};
-const stayMs=txt=>{const n=(txt.match(/\p{L}+/gu)||[]).length;return (BASE+PERW*n+(mode==="audio"?1200:0))*(JIT[0]+Math.random()*(JIT[1]-JIT[0]))/pace};
+const baseMs=txt=>BASE+PERW*(txt.match(/\p{L}+/gu)||[]).length+(mode==="audio"?1200:0);
+// a sentence stays at least long enough to read it, plus anything from nothing to SPREAD more: 5 words = about 3 to 12 seconds
+const SPREAD=8100,stayMs=txt=>(baseMs(txt)*JIT[0]+Math.random()*SPREAD)/pace;
+const echoMs=txt=>baseMs(txt)*(JIT[0]+Math.random()*(JIT[1]-JIT[0]))/pace; // reading aloud keeps its shorter pause
 const voice=()=>{try{return speechSynthesis.getVoices().find(v=>/^es/i.test(v.lang))}catch(e){return null}};
 let spId=0,spTimer=0;
 function hush(){spId++;clearInterval(spTimer);document.querySelectorAll(".tok.now").forEach(x=>x.classList.remove("now"));try{speechSynthesis.cancel()}catch(e){}}
@@ -423,7 +441,7 @@ function show(n,how){
     requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.transition="";el.classList.remove(b)}))},300);
 }
 function nextSent(){if(aloud){closeAChk(true);aPrev=null;aStep();return}hist.push(i);show(draw(),"fwd")}
-function prevSent(){if(aloud){closeAChk(true);aPrev=null;if(hist.length)i=hist.pop();aRun();return}if(hist.length)show(hist.pop(),"back")}
+function prevSent(){if(aloud){closeAChk(true);aPrev=null;if(hist.length)i=hist.pop();aRun();return}if(hist.length)show(hist.pop(),"back");else if(rd.order)show((i-1+SETS[cs].s.length)%SETS[cs].s.length,"back")}
 function enterCard(k,n){
   stopAloud();pvLive(false);
   cs=k;bag=[];hist=[];i=-1;view="card";
@@ -517,13 +535,13 @@ $("spk").onclick=e=>{e.stopPropagation();spkTap()};
 // ---------- feed (on demand) ----------
 const h0=()=>$("dash").offsetHeight; // the start screen is a little taller than the window, so Start can come to the middle
 function feedIndex(){const f=$("feed");if(f.scrollTop<h0()-f.clientHeight*.5)return -1;return Math.round((f.scrollTop-h0())/f.clientHeight)}
-function pageHTML(P){return `<div class="tt2">${esc(TITLES[P.k])}</div><div class="fs">${body(analyse(SETS[P.k].s[P.n]))}</div><div class="fhint">Tap a word you know · tap elsewhere to step in</div>`}
+function pageHTML(P){return `<div class="tt2">${esc(TITLES[P.k])}</div><div class="fs">${voiced(P.k,P.n,body(analyse(SETS[P.k].s[P.n])))}</div><div class="fhint">Tap a word you know · tap elsewhere to step in</div>`}
 function addPages(n){
   const f=$("feed");
   for(let j=0;j<n;j++){
     const from=pages.length?pages[pages.length-1].k:cs,k=pickSet(from,pick==="near"?.7:0);
     shist=[...shist,k].slice(-6);
-    const P={k,n:Math.random()*SETS[k].s.length|0,el:document.createElement("section")};P.el.className="pg";P.el.innerHTML=pageHTML(P);
+    const P={k,n:rd.order?0:Math.random()*SETS[k].s.length|0,el:document.createElement("section")};P.el.className="pg";P.el.innerHTML=pageHTML(P);
     pages.push(P);f.appendChild(P.el);
   }
 }
@@ -551,16 +569,16 @@ $("feed").addEventListener("click",e=>{
   const P=pages.find(x=>x.el===el);
   const w=e.target.closest(".w");
   if(w){const k=w.dataset.w;known.has(k)?known.delete(k):known.add(k);save();act();ft=Math.min(ft,Math.max(0,fdur-4500));
-    P.el.querySelector(".fs").innerHTML=body(analyse(SETS[P.k].s[P.n]));return}
+    P.el.querySelector(".fs").innerHTML=voiced(P.k,P.n,body(analyse(SETS[P.k].s[P.n])));return}
   enterCard(P.k,P.n);
 });
 $("handle").addEventListener("click",()=>{$("feed").scrollTo({top:h0(),behavior:"smooth"})});
 $("handle").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("handle").click()}});
 function feedSay(){const P=pages[ai];if(mode==="audio"&&view==="feed"&&P)speak(SETS[P.k].s[P.n],P.el.querySelector(".fs"))}
 function feedStep(){
-  const P=pages[ai];if(!P)return;const S=SETS[P.k].s;let n;do{n=Math.random()*S.length|0}while(n===P.n&&S.length>1);P.n=n;fdur=stayMs(S[n]);meet(S[n]);save();
+  const P=pages[ai];if(!P)return;const S=SETS[P.k].s;let n;if(rd.order)n=(P.n+1)%S.length;else do{n=Math.random()*S.length|0}while(n===P.n&&S.length>1);P.n=n;fdur=stayMs(S[n]);meet(S[n]);save();
   const fs=P.el.querySelector(".fs");fs.classList.add("out");
-  setTimeout(()=>{fs.innerHTML=body(analyse(S[n]));fs.classList.remove("out");feedSay()},300);
+  setTimeout(()=>{fs.innerHTML=voiced(P.k,n,body(analyse(S[n])));fs.classList.remove("out");feedSay()},300);
 }
 
 // ---------- shared ----------
@@ -611,10 +629,10 @@ let pvSound=false; // quiet every time the app opens; the speaker turns it on (L
 const SPK_ON='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',SPK_OFF='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 function sndUI(){const b=$("snd");b.hidden=true; /* the only sound switch is the card's speaker */b.innerHTML=pvSound?SPK_ON:SPK_OFF;b.setAttribute("aria-pressed",pvSound);b.setAttribute("aria-label",pvSound?"Turn sound off":"Turn sound on")}
 const onHome=()=>!inFlow()&&ai<0&&$("sheet").hidden&&$("gsheet").hidden&&$("load").hidden;
-function pvRender(n){pvN=n;$("pvs").innerHTML="<div>"+body(analyse(SETS[pvSet].s[n]))+"</div>"}
+function pvRender(n){pvN=n;$("pvs").innerHTML="<div>"+voiced(pvSet,n,body(analyse(SETS[pvSet].s[n])))+"</div>"}
 function pvShow(){ // only runs while the screen is alive
   if(!pvOn)return;
-  const S=SETS[pvSet];let n;do{n=Math.random()*S.s.length|0}while(n===pvN&&S.s.length>1);
+  const S=SETS[pvSet];let n;if(rd.order)n=(pvN+1)%S.s.length;else do{n=Math.random()*S.s.length|0}while(n===pvN&&S.s.length>1);
   const el=$("pvs");el.classList.add("out");
   setTimeout(()=>{if(!pvOn)return;pvRender(n);el.classList.remove("out");if(mode==="audio"&&pvSound&&onHome())speak(S.s[n],$("pvs"))},350);
   clearTimeout(pvT);pvT=setTimeout(pvShow,350+stayMs(S.s[n]));
@@ -632,7 +650,7 @@ function checkAlive(){ // as soon as Start reaches the middle of the screen
 function startPv(){pvN=-1;$("bkt").textContent=TITLES[pvSet];pvRender(seen[pvSet]??0);sndUI();checkAlive()}
 $("snd").addEventListener("click",e=>{e.stopPropagation();pvSound=!pvSound;sndUI();if(pvSound&&pvOn)speak(SETS[pvSet].s[Math.max(pvN,0)],$("pvs"));else if(!pvSound)hush()});
 function enter(k,n){ // the set slides up into the feed, then steps forward as the card
-  if(n==null||n<0)n=Math.random()*SETS[k].s.length|0;
+  if(n==null||n<0)n=rd.order?0:Math.random()*SETS[k].s.length|0;
   pvLive(false);fillFeed(k,n);const f=$("feed");f.scrollTo({top:h0(),behavior:"smooth"});
   setTimeout(()=>enterCard(k,n),650);
 }
@@ -681,7 +699,7 @@ function search(){
     const en=q.length>=3&&t.split(WRE).some((p,k)=>k%2&&GW[norm(p)]&&deacc(GW[norm(p)]).split(/[^a-z']+/).some(x=>x.startsWith(q)));
     if(deacc(t).includes(q)||en)out.push({k:S.id,n});
   }));
-  $("res").innerHTML=q.length<2?recentHTML():out.length?out.map(o=>`<button class="hit" data-k="${o.k}" data-n="${o.n}">${html(analyse(SETS[o.k].s[o.n]))}</button>`).join(""):`<p class="note">Nothing matches that yet.</p>`;
+  $("res").innerHTML=q.length<2?recentHTML():out.length?out.map(o=>`<button class="hit" data-k="${o.k}" data-n="${o.n}">${voiced(o.k,o.n,html(analyse(SETS[o.k].s[o.n])))}</button>`).join(""):`<p class="note">Nothing matches that yet.</p>`;
 }
 $("q").oninput=search;
 const hitClick=e=>{const b=e.target.closest("button[data-k]");if(b)enter(+b.dataset.k,+b.dataset.n)};
@@ -695,7 +713,7 @@ let recentN=4;
 function recentHTML(){ // this place's recent sets, like a search engine's recent list
   const trail=T();if(!trail.length)return "";
   const list=trail.slice(0,recentN);
-  return `<h3 class="rh">Recent sets</h3>${list.map((k,j)=>{const n=seen[k]??0;return `<button class="hit" data-k="${k}" data-n="${n}" style="opacity:${Math.max(.5,1-j*.15)}">${html(analyse(SETS[k].s[n]))}</button>`}).join("")}${trail.length>recentN?`<button class="more" id="moreR">See more</button>`:""}`;
+  return `<h3 class="rh">Recent sets</h3>${list.map((k,j)=>{const n=seen[k]??0;return `<button class="hit" data-k="${k}" data-n="${n}" style="opacity:${Math.max(.5,1-j*.15)}">${voiced(k,n,html(analyse(SETS[k].s[n])))}</button>`}).join("")}${trail.length>recentN?`<button class="more" id="moreR">See more</button>`:""}`;
 }
 function renderDash(){segs();search();$("kc").textContent=`${known.size} words marked known.`}
 let kAct=null;
@@ -755,7 +773,7 @@ function phrases(s){
   const a=analyse(s),gs=[];let g=null;
   a.ch.forEach(c=>{if(g&&c.b-g.a+1>4){gs.push(g);g=null}g=g?{a:g.a,b:c.b}:{a:c.a,b:c.b};if(/[,;:.!?]/.test(a.parts[2*c.b+2]||"")){gs.push(g);g=null}});
   if(g)gs.push(g);
-  return gs.map(g=>{let h="",ms=0;const lens=[];
+  return gs.map(g=>{let h=g.a===0?esc(a.parts[0].trim()):"",ms=0;const lens=[];
     for(let k=g.a;k<=g.b;k++){const t=a.parts[2*k+1],w=norm(t),tail=a.parts[2*k+2]||"";lens.push(w.length);
       h+=`<span class="${known.has(w)?"k":""}">${esc(t)}</span>`+esc(k<g.b?tail:tail.trim());ms+=(340+30*w.length)*(.92+Math.random()*.16)/pace}
     return{h,ms,lens}});
@@ -766,7 +784,7 @@ function aRun(){
   aClr();aPh="run";closeAChk(true);const fl=rd.ahead&&aPrev!=null,e=$("echo"),sr=$("ser");
   if(!fl){e.classList.remove("on","leaving","up");sr.classList.remove("low")}
   $("chk").disabled=!fl;seen[cs]=i;meet(SETS[cs].s[i]);save();cur=paint();
-  let t=250;phrases(SETS[cs].s[i]).forEach(p=>{aLater(()=>{sr.innerHTML=`<span class="u">${p.h}</span>`;sr.classList.remove("out")},t);t+=p.ms+160});
+  let t=250;phrases(SETS[cs].s[i]).forEach(p=>{aLater(()=>{sr.innerHTML=who(cs,i)+`<span class="u">${p.h}</span>`;sr.classList.toggle("nar",isNar(cs,i));sr.classList.remove("out")},t);t+=p.ms+160});
   aLater(()=>sr.classList.add("out"),t);aLater(aRest,t+300);
 }
 function aStep(){hist.push(i);i=aNext();aRun()}
@@ -775,7 +793,7 @@ function aRest(){
   e.innerHTML=phrases(SETS[cs].s[i]).map(p=>`<span class="eg">${p.lens.map(n=>`<i style="width:${n*6+10}px"></i>`).join("")}</span>`).join("");
   e.classList.remove("leaving");e.classList.add("on");$("chk").disabled=false;
   if(rd.ahead){aPrev=i;e.classList.add("up");$("ser").classList.add("low");aLater(aStep,450);return}
-  aPrev=null;e.classList.remove("up");$("ser").classList.remove("low");aFade(stayMs(SETS[cs].s[i]));
+  aPrev=null;e.classList.remove("up");$("ser").classList.remove("low");aFade(echoMs(SETS[cs].s[i]));
 }
 function aFade(d){const e=$("echo");aLater(()=>e.classList.add("leaving"),Math.max(0,d-LEAVE));aLater(()=>{e.classList.remove("on","leaving");aLater(aStep,500)},d)}
 function startAloud(){
@@ -803,7 +821,7 @@ function closeAChk(silent){
   const e=$("echo");e.classList.add("on");
   if(aWasRun){aRun();return}
   if(rd.ahead){aPrev=i;e.classList.add("up");aLater(aStep,450);return}
-  aFade(stayMs(SETS[cs].s[i])*.6);
+  aFade(echoMs(SETS[cs].s[i])*.6);
 }
 $("aHear").onclick=e=>{e.stopPropagation();aArm();speak(SETS[cs].s[i],false,.85)};
 $("depth").addEventListener("click",e=>{if(e.target.closest("#dbtn")){e.stopPropagation();toggleAloud()}});

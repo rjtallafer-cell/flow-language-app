@@ -1,0 +1,310 @@
+{
+ "id": "es-0011",
+ "language": "es",
+ "topic": "A train journey",
+ "title": "En el tren",
+ "description": "Alguien sale de viaje en tren y mira el campo por la ventana.",
+ "meaning_style": "word-by-word",
+ "source": "Flow 2.2 sample set, imported at Robert's request on Dec 24, 2026",
+ "sentences": [
+  {
+   "text": "Mañana salgo de viaje en tren.",
+   "words": [
+    {
+     "word": "Mañana",
+     "lemma": "mañana",
+     "meaning": "tomorrow"
+    },
+    {
+     "word": "salgo",
+     "lemma": "salir",
+     "meaning": "I go out / I leave"
+    },
+    {
+     "word": "de",
+     "lemma": "de",
+     "meaning": "of"
+    },
+    {
+     "word": "viaje",
+     "lemma": "viaje",
+     "meaning": "trip"
+    },
+    {
+     "word": "en",
+     "lemma": "en",
+     "meaning": "in"
+    },
+    {
+     "word": "tren",
+     "lemma": "tren",
+     "meaning": "train"
+    }
+   ],
+   "phrases": [
+    {
+     "start": 2,
+     "end": 3,
+     "text": "de viaje",
+     "meaning": "on a trip"
+    }
+   ]
+  },
+  {
+   "text": "Tengo que levantarme muy temprano.",
+   "words": [
+    {
+     "word": "Tengo",
+     "lemma": "tener",
+     "meaning": "I have"
+    },
+    {
+     "word": "que",
+     "lemma": "que",
+     "meaning": "that"
+    },
+    {
+     "word": "levantarme",
+     "lemma": "levantar",
+     "meaning": "to get up"
+    },
+    {
+     "word": "muy",
+     "lemma": "muy",
+     "meaning": "very"
+    },
+    {
+     "word": "temprano",
+     "lemma": "temprano",
+     "meaning": "early"
+    }
+   ],
+   "phrases": [
+    {
+     "start": 0,
+     "end": 1,
+     "text": "Tengo que",
+     "meaning": "I have to"
+    }
+   ]
+  },
+  {
+   "text": "Me gusta mirar por la ventana mientras el tren avanza.",
+   "words": [
+    {
+     "word": "Me",
+     "lemma": "me",
+     "meaning": "me"
+    },
+    {
+     "word": "gusta",
+     "lemma": "gustar",
+     "meaning": "pleases"
+    },
+    {
+     "word": "mirar",
+     "lemma": "mirar",
+     "meaning": "to look at"
+    },
+    {
+     "word": "por",
+     "lemma": "por",
+     "meaning": "by"
+    },
+    {
+     "word": "la",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "ventana",
+     "lemma": "ventana",
+     "meaning": "window"
+    },
+    {
+     "word": "mientras",
+     "lemma": "mientras",
+     "meaning": "while"
+    },
+    {
+     "word": "el",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "tren",
+     "lemma": "tren",
+     "meaning": "train"
+    },
+    {
+     "word": "avanza",
+     "lemma": "avanzar",
+     "meaning": "moves along"
+    }
+   ],
+   "phrases": [
+    {
+     "start": 0,
+     "end": 1,
+     "text": "Me gusta",
+     "meaning": "I like"
+    },
+    {
+     "start": 3,
+     "end": 5,
+     "text": "por la ventana",
+     "meaning": "out the window"
+    }
+   ]
+  },
+  {
+   "text": "Veo campos, pueblos pequeños y montañas.",
+   "words": [
+    {
+     "word": "Veo",
+     "lemma": "ver",
+     "meaning": "I see"
+    },
+    {
+     "word": "campos",
+     "lemma": "campo",
+     "meaning": "fields"
+    },
+    {
+     "word": "pueblos",
+     "lemma": "pueblo",
+     "meaning": "towns"
+    },
+    {
+     "word": "pequeños",
+     "lemma": "pequeño",
+     "meaning": "small"
+    },
+    {
+     "word": "y",
+     "lemma": "y",
+     "meaning": "and"
+    },
+    {
+     "word": "montañas",
+     "lemma": "montaña",
+     "meaning": "mountains"
+    }
+   ]
+  },
+  {
+   "text": "Una mujer a mi lado lee un libro sobre el mar.",
+   "words": [
+    {
+     "word": "Una",
+     "lemma": "un",
+     "meaning": "a"
+    },
+    {
+     "word": "mujer",
+     "lemma": "mujer",
+     "meaning": "woman"
+    },
+    {
+     "word": "a",
+     "lemma": "a",
+     "meaning": "to"
+    },
+    {
+     "word": "mi",
+     "lemma": "mi",
+     "meaning": "my"
+    },
+    {
+     "word": "lado",
+     "lemma": "lado",
+     "meaning": "side"
+    },
+    {
+     "word": "lee",
+     "lemma": "leer",
+     "meaning": "reads"
+    },
+    {
+     "word": "un",
+     "lemma": "uno",
+     "meaning": "a"
+    },
+    {
+     "word": "libro",
+     "lemma": "libro",
+     "meaning": "book"
+    },
+    {
+     "word": "sobre",
+     "lemma": "sobre",
+     "meaning": "about"
+    },
+    {
+     "word": "el",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "mar",
+     "lemma": "mar",
+     "meaning": "sea"
+    }
+   ],
+   "phrases": [
+    {
+     "start": 2,
+     "end": 4,
+     "text": "a mi lado",
+     "meaning": "next to me"
+    },
+    {
+     "start": 8,
+     "end": 10,
+     "text": "sobre el mar",
+     "meaning": "about the sea"
+    }
+   ]
+  },
+  {
+   "text": "Cuando llegamos, el sol ya está alto.",
+   "words": [
+    {
+     "word": "Cuando",
+     "lemma": "cuando",
+     "meaning": "when"
+    },
+    {
+     "word": "llegamos",
+     "lemma": "llegar",
+     "meaning": "we arrive"
+    },
+    {
+     "word": "el",
+     "lemma": "el",
+     "meaning": "the"
+    },
+    {
+     "word": "sol",
+     "lemma": "sol",
+     "meaning": "sun"
+    },
+    {
+     "word": "ya",
+     "lemma": "ya",
+     "meaning": "already"
+    },
+    {
+     "word": "está",
+     "lemma": "estar",
+     "meaning": "is"
+    },
+    {
+     "word": "alto",
+     "lemma": "alto",
+     "meaning": "high"
+    }
+   ]
+  }
+ ]
+}
